@@ -13,6 +13,7 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import helper.TiledMapHelper;
+import objects.player.Player;
 
 import static helper.Constants.PPM;
 
@@ -22,10 +23,13 @@ public class GameScreen extends ScreenAdapter {
     private World world;
     private Box2DDebugRenderer box2DDebugRenderer;
     // extra
-    FitViewport viewport;
+    // FitViewport viewport;
 
     private OrthogonalTiledMapRenderer orthogonalTiledMapRenderer;
     private TiledMapHelper tiledMapHelper;
+
+    // game objects
+    private Player player;
 
     public GameScreen(OrthographicCamera camera) {
         this.camera = camera;
@@ -37,7 +41,7 @@ public class GameScreen extends ScreenAdapter {
         this.orthogonalTiledMapRenderer = tiledMapHelper.setupMap();
 
         // extra
-        this.viewport = new FitViewport(512, 512);
+        // this.viewport = new FitViewport(512, 512);
     }
 
     private void update() {
@@ -46,6 +50,7 @@ public class GameScreen extends ScreenAdapter {
 
         batch.setProjectionMatrix(camera.combined);
         orthogonalTiledMapRenderer.setView(camera);
+        player.update();
 
         if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
             Gdx.app.exit();
@@ -53,14 +58,10 @@ public class GameScreen extends ScreenAdapter {
     }
 
     private void cameraUpdate() {
-        // experiment
-        camera.setToOrtho(false, 512, 512);
-        //camera.translate(256, 0);
-        viewport = new FitViewport(512, 512, camera);
-        camera.update();
-
-        // real
-        // camera.position.set(new Vector3(0, 0, 0));
+        Vector3 position = camera.position;
+        position.x = Math.round(player.getBody().getPosition().x * PPM * 10) / 10f;
+        position.y = Math.round(player.getBody().getPosition().y * PPM * 10) / 10f;
+        camera.position.set(position);
         camera.update();
     }
 
@@ -74,20 +75,20 @@ public class GameScreen extends ScreenAdapter {
         // makes screen move with player
         // correct speed can be set later
 
-        if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            viewport.getCamera().translate(20, 0, 0);
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            viewport.getCamera().translate(-20, 0, 0);
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.W)) {
-            viewport.getCamera().translate(0, 20, 0);
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-            viewport.getCamera().translate(0, -20, 0);
-        }
-        viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        float deltaTime = Gdx.graphics.getDeltaTime();
+        // if (Gdx.input.isKeyPressed(Input.Keys.D)) {
+        //     viewport.getCamera().translate(20, 0, 0);
+        // }
+        // if (Gdx.input.isKeyPressed(Input.Keys.A)) {
+        //     viewport.getCamera().translate(-20, 0, 0);
+        // }
+        // if (Gdx.input.isKeyPressed(Input.Keys.W)) {
+        //     viewport.getCamera().translate(0, 20, 0);
+        // }
+        // if (Gdx.input.isKeyPressed(Input.Keys.S)) {
+        //     viewport.getCamera().translate(0, -20, 0);
+        // }
+        // viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        // float deltaTime = Gdx.graphics.getDeltaTime();
 
         orthogonalTiledMapRenderer.render();
 
@@ -99,6 +100,10 @@ public class GameScreen extends ScreenAdapter {
 
     public World getWorld() {
         return world;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 
 }
