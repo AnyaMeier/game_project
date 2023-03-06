@@ -23,13 +23,13 @@ public class GameScreen extends ScreenAdapter {
     private World world;
     private Box2DDebugRenderer box2DDebugRenderer;
     // extra
-    FitViewport viewport;
-
-    // game objects
-    private Player player;
+    // FitViewport viewport;
 
     private OrthogonalTiledMapRenderer orthogonalTiledMapRenderer;
     private TiledMapHelper tiledMapHelper;
+
+    // game objects
+    private Player player;
 
     public GameScreen(OrthographicCamera camera) {
         this.camera = camera;
