@@ -20,20 +20,11 @@ public class MyGdxGame extends Game {
     private int widthScreen, heightScreen;
     private OrthographicCamera orthographicCamera;
 
-    private Client client;
-
 
     public MyGdxGame() {
         INSTANCE = this;
     }
 
-    public void setClient(Client client) {
-        this.client = client;
-    }
-
-    public Client getClient() {
-        return client;
-    }
 
     @Override
     public void create() {
@@ -42,9 +33,5 @@ public class MyGdxGame extends Game {
         this.orthographicCamera = new OrthographicCamera();
         this.orthographicCamera.setToOrtho(false, widthScreen, heightScreen);
         setScreen(new GameScreen(orthographicCamera));
-    }
-
-    public static MyGdxGame getInstance() {
-        return (MyGdxGame) Gdx.app.getApplicationListener();
     }
 }

@@ -69,7 +69,7 @@ public class GameScreen extends ScreenAdapter {
     public void render(float delta) {
         this.update();
 
-        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClearColor((float) 0.5, (float) 0.5, (float) 0.5, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         // makes screen move with player
@@ -93,9 +93,11 @@ public class GameScreen extends ScreenAdapter {
         orthogonalTiledMapRenderer.render();
 
         batch.begin();
-
+        // render all the objects
+        player.render(batch);
         batch.end();
-        box2DDebugRenderer.render(world, camera.combined.scl(PPM));
+        // For debugging hitboxes
+        // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
     }
 
     public World getWorld() {
