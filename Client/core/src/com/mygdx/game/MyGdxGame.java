@@ -11,6 +11,7 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.esotericsoftware.kryonet.Client;
 import sun.security.mscapi.CPublicKey;
 
 public class MyGdxGame extends Game {
@@ -19,9 +20,11 @@ public class MyGdxGame extends Game {
     private int widthScreen, heightScreen;
     private OrthographicCamera orthographicCamera;
 
+
     public MyGdxGame() {
         INSTANCE = this;
     }
+
 
     @Override
     public void create() {

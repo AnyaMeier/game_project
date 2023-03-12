@@ -2,6 +2,8 @@ package objects.player;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.physics.box2d.Body;
 import objects.GameEntity;
@@ -9,6 +11,7 @@ import objects.GameEntity;
 import static helper.Constants.PPM;
 
 public class Player extends GameEntity {
+    private Sprite sprite = new Sprite(new Texture("Client/assets/Images/test_sprite_panda_no_bg.png"));
 
     public Player(float width, float height, Body body) {
         super(width, height, body);
@@ -25,7 +28,11 @@ public class Player extends GameEntity {
 
     @Override
     public void render(SpriteBatch batch) {
-
+        x = body.getPosition().x * PPM - 19;
+        y = body.getPosition().y * PPM - 19;
+        sprite.setSize(40, 40);
+        sprite.setPosition(x, y);
+        sprite.draw(batch);
     }
 
     private void checkUserInput() {
