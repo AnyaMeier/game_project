@@ -8,6 +8,7 @@ public class Register {
         Kryo kryo = endPoint.getKryo();
         kryo.register(Packet.class);
         kryo.register(Packet1Connection.class);
+        kryo.register(Packet2ClientIdConfirmed.class);
         kryo.register(Packet3ClientConnected.class);
         kryo.register(Packet4ClientDisconnected.class);
     }

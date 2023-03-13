@@ -1,14 +1,23 @@
 package Network;
 
 import Network.Packets.*;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
+import com.mygdx.game.GameScreen;
 import com.sun.tools.javac.comp.Todo;
+import objects.player.OtherPlayer;
+import objects.player.Player;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.*;
 
@@ -17,12 +26,20 @@ public class NetworkMain {
 
     private final Client client;
 
-    private int clientId;
+    // Default value of id that will be changed when connection is received
+    private int clientId = 0;
 
-    public NetworkMain() {
+    private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
+
+    private Texture img;
+
+    public NetworkMain(Texture img) {
+        this.img = img;
+
         // Create client instance
         client = new Client(100000, 100000);
         client.start();
+        Register.register(client);
 
         try {
             client.connect(5000, "127.0.0.1", 54555, 54777);
@@ -43,28 +60,41 @@ public class NetworkMain {
                         Packet2ClientIdConfirmed p2 = (Packet2ClientIdConfirmed) object;
                         Packet3ClientConnected p3 = new Packet3ClientConnected();
                         clientId = p2.id;
-                        p3.id = clientId;
-                        //TODO
-                        client.sendTCP(p3);
                     } else if (object instanceof Packet3ClientConnected) {
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
-                        // add player or move him
-                        //TODO
+                        if (playerIdAndPlayerInstance.containsKey(p3.id)) {
+                            OtherPlayer player = playerIdAndPlayerInstance.get(p3.id);
+                            player.setX(p3.x);
+                            player.setY(p3.y);
+                        } else {
+                            OtherPlayer player = new OtherPlayer(img, p3.x, p3.y);
+                            playerIdAndPlayerInstance.put(p3.id, player);
+                        }
                     } else if (object instanceof Packet4ClientDisconnected) {
                         Packet4ClientDisconnected p4 = (Packet4ClientDisconnected) object;
                         // remove player sprite
-                        //TODO
+                        System.out.println("3");
                     }
                 }
             }
         });
-
     }
 
-    public static void main(String[] args) {
-        new NetworkMain();
+    public int getClientId() {
+        return clientId;
     }
 
+    public void sendPlayerMovement(float x, float y) {
+        Packet3ClientConnected p3 = new Packet3ClientConnected();
+        p3.id = clientId;
+        p3.x = x;
+        p3.y = y;
+        client.sendTCP(p3);
+    }
 
-
+    public List<OtherPlayer> getListOfOtherPlayers() {
+        List<OtherPlayer> listOfOtherPlayers= new ArrayList<>();
+        listOfOtherPlayers.addAll(playerIdAndPlayerInstance.values());
+        return listOfOtherPlayers;
+    }
 }

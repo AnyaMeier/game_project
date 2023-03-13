@@ -1,28 +1,33 @@
 package objects.player;
 
+import Network.NetworkMain;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.physics.box2d.Body;
+import com.esotericsoftware.kryonet.Client;
 import objects.GameEntity;
 
 import static helper.Constants.PPM;
 
 public class Player extends GameEntity {
-    private Sprite sprite = new Sprite(new Texture("Client/assets/Images/test_sprite_panda_no_bg.png"));
 
-    public Player(float width, float height, Body body) {
+    private Sprite sprite = new Sprite(new Texture("Images/test_sprite_panda_no_bg.png"));
+
+    private NetworkMain clientNetwork;
+    public Player(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
         this.speed = 400;
+        this.clientNetwork = clientNetwork;
     }
 
     @Override
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
-
+        clientNetwork.sendPlayerMovement(x, y);
         checkUserInput();
     }
 
