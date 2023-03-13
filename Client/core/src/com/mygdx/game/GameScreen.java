@@ -109,8 +109,8 @@ public class GameScreen extends ScreenAdapter {
         player.render(batch);
         /*
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
-            for (OtherPlayer player : clientNetwork.getListOfOtherPlayers()) {
-                player.render(batch);
+            for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
+                otherPlayer.render(batch);
             }
         }
         */
