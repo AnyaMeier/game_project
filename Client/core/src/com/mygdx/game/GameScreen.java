@@ -1,10 +1,13 @@
 package com.mygdx.game;
 
+import Network.NetworkMain;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Vector2;
@@ -13,13 +16,17 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import helper.TiledMapHelper;
+import objects.player.OtherPlayer;
 import objects.player.Player;
+
+import java.util.HashMap;
 
 import static helper.Constants.PPM;
 
 public class GameScreen extends ScreenAdapter {
     private OrthographicCamera camera;
     private SpriteBatch batch;
+    private Texture img;
     private World world;
     private Box2DDebugRenderer box2DDebugRenderer;
     // extra
@@ -31,13 +38,18 @@ public class GameScreen extends ScreenAdapter {
     // game objects
     private Player player;
 
-    public GameScreen(OrthographicCamera camera) {
+    private NetworkMain clientNetwork;
+
+
+    public GameScreen(OrthographicCamera camera, NetworkMain clientNetwork, SpriteBatch batch, Texture img) {
+        this.clientNetwork = clientNetwork;
         this.camera = camera;
-        this.batch = new SpriteBatch();
+        this.batch = batch;
+        this.img = img;
         this.world = new World(new Vector2(0, 0), false);
         this.box2DDebugRenderer = new Box2DDebugRenderer();
 
-        this.tiledMapHelper = new TiledMapHelper(this);
+        this.tiledMapHelper = new TiledMapHelper(this, clientNetwork);
         this.orthogonalTiledMapRenderer = tiledMapHelper.setupMap();
 
         // extra
@@ -92,9 +104,18 @@ public class GameScreen extends ScreenAdapter {
 
         orthogonalTiledMapRenderer.render();
 
-        batch.begin();
         // render all the objects
+        batch.begin();
+        // render client player
         player.render(batch);
+        // render other players
+        if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
+            for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
+                batch.draw(img, otherPlayer.getX() - 19, otherPlayer.getY() -19,
+                        40, 40);
+            }
+        }
+
         batch.end();
         // For debugging hitboxes
         // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
@@ -107,5 +128,4 @@ public class GameScreen extends ScreenAdapter {
     public void setPlayer(Player player) {
         this.player = player;
     }
-
 }

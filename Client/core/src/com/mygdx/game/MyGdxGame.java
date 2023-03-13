@@ -1,9 +1,11 @@
 package com.mygdx.game;
 
+import Network.NetworkMain;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -20,6 +22,8 @@ public class MyGdxGame extends Game {
     private int widthScreen, heightScreen;
     private OrthographicCamera orthographicCamera;
 
+    private SpriteBatch batch;
+    private Texture img;
 
     public MyGdxGame() {
         INSTANCE = this;
@@ -32,6 +36,12 @@ public class MyGdxGame extends Game {
         this.heightScreen = Gdx.graphics.getHeight();
         this.orthographicCamera = new OrthographicCamera();
         this.orthographicCamera.setToOrtho(false, widthScreen, heightScreen);
-        setScreen(new GameScreen(orthographicCamera));
+        this.batch = new SpriteBatch();
+        this.img = new Texture("Images/test_sprite_panda_no_bg.png");
+        NetworkMain clientNetwork = new NetworkMain();
+        GameScreen gameScreen = new GameScreen(orthographicCamera, clientNetwork, batch, img);
+        // Screen is set when connection is confirmed
+        if (clientNetwork.getClientId() != 0)
+            setScreen(gameScreen);
     }
 }
