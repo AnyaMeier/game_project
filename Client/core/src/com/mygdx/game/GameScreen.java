@@ -104,16 +104,18 @@ public class GameScreen extends ScreenAdapter {
 
         orthogonalTiledMapRenderer.render();
 
-        batch.begin();
         // render all the objects
+        batch.begin();
+        // render client player
         player.render(batch);
-        /*
+        // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
-                otherPlayer.render(batch);
+                batch.draw(img, otherPlayer.getX() - 19, otherPlayer.getY() -19,
+                        40, 40);
             }
         }
-        */
+
         batch.end();
         // For debugging hitboxes
         // box2DDebugRenderer.render(world, camera.combined.scl(PPM));

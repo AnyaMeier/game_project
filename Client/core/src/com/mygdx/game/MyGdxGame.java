@@ -38,7 +38,7 @@ public class MyGdxGame extends Game {
         this.orthographicCamera.setToOrtho(false, widthScreen, heightScreen);
         this.batch = new SpriteBatch();
         this.img = new Texture("Images/test_sprite_panda_no_bg.png");
-        NetworkMain clientNetwork = new NetworkMain(img);
+        NetworkMain clientNetwork = new NetworkMain();
         GameScreen gameScreen = new GameScreen(orthographicCamera, clientNetwork, batch, img);
         // Screen is set when connection is confirmed
         if (clientNetwork.getClientId() != 0)

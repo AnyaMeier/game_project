@@ -29,7 +29,7 @@ public class TiledMapHelper {
     private NetworkMain clientNetwork;
     // Predefined id's with corresponding user body rectangle names
     Map<Integer, String> clientIdsAndBodyNames = Map.of(1, "Player 1",
-            2, "Player 1",
+            2, "Player 2",
             3, "Player 3",
             4, "Murderer");
 

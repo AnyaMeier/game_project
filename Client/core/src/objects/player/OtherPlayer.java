@@ -15,23 +15,9 @@ import static helper.Constants.PPM;
 public class OtherPlayer {
 
     protected float x, y;
-    private Texture img;
-
-    private Sprite sprite = new Sprite(img);
-    public OtherPlayer(Texture img, float x, float y) {
-        //this.sprite = sprite;
+    public OtherPlayer(float x, float y) {
         this.x = x;
         this.y = y;
-    }
-
-    public void render(SpriteBatch batch) {
-        x = x - 19;
-        y = y - 19;
-        /*
-        sprite.setSize(40, 40);
-        sprite.setPosition(x, y);
-        sprite.draw(batch);
-         */
     }
 
     public void setX(float x) {
@@ -40,5 +26,13 @@ public class OtherPlayer {
 
     public void setY(float y) {
         this.y = y;
+    }
+
+    public float getX() {
+        return x;
+    }
+
+    public float getY() {
+        return y;
     }
 }

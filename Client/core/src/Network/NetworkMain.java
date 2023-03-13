@@ -3,6 +3,7 @@ package Network;
 import Network.Packets.*;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.esotericsoftware.kryo.NotNull;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
@@ -31,11 +32,8 @@ public class NetworkMain {
 
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
 
-    private Texture img;
 
-    public NetworkMain(Texture img) {
-        this.img = img;
-
+    public NetworkMain() {
         // Create client instance
         client = new Client(100000, 100000);
         client.start();
@@ -67,7 +65,7 @@ public class NetworkMain {
                             player.setX(p3.x);
                             player.setY(p3.y);
                         } else {
-                            OtherPlayer player = new OtherPlayer(img, p3.x, p3.y);
+                            OtherPlayer player = new OtherPlayer(p3.x, p3.y);
                             playerIdAndPlayerInstance.put(p3.id, player);
                         }
                     } else if (object instanceof Packet4ClientDisconnected) {
