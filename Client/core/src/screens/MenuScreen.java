@@ -53,17 +53,17 @@ public class MenuScreen implements Screen {
         TextButton optionsButton = new TextButton("Options", skin);
         TextButton exitButton = new TextButton("Exit", skin);
 
-        startButton.getLabel().setFontScale(1.12F, 1.12F);
-        exitButton.getLabel().setFontScale(1.12F, 1.12F);
-        optionsButton.getLabel().setFontScale(1.12F, 1.12F);
+        startButton.getLabel().setFontScale(2F, 2F);
+        exitButton.getLabel().setFontScale(2F, 2F);
+        optionsButton.getLabel().setFontScale(2F, 2F);
 
         // Add button listeners later
 
-        menuTable.add(startButton).width(startButton.getWidth() * 0.28F).height(startButton.getHeight() * 0.28F).padTop(256);
+        menuTable.add(startButton).width(startButton.getWidth() * 0.3F).height(startButton.getHeight() * 0.3F).padTop(256);
         menuTable.row();
-        menuTable.add(optionsButton).width(optionsButton.getWidth() * 0.28F).height(optionsButton.getHeight() * 0.28F).padTop(32);
+        menuTable.add(optionsButton).width(optionsButton.getWidth() * 0.3F).height(optionsButton.getHeight() * 0.3F).padTop(40);
         menuTable.row();
-        menuTable.add(exitButton).width(exitButton.getWidth() * 0.28F).height(exitButton.getHeight() * 0.28F).padTop(32);
+        menuTable.add(exitButton).width(exitButton.getWidth() * 0.3F).height(exitButton.getHeight() * 0.3F).padTop(40);
 
         stage.addActor(menuTable);
     }
