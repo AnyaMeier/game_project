@@ -10,9 +10,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
@@ -45,7 +43,7 @@ public class MenuScreen implements Screen {
         Gdx.input.setInputProcessor(stage);
 
         Table menuTable = new Table();
-        // NEED A BACKGROUND PIC
+        // NEED A BACKGROUND PIC, rn there is a test one
         menuTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
         menuTable.setFillParent(true);
 
@@ -53,17 +51,22 @@ public class MenuScreen implements Screen {
         TextButton optionsButton = new TextButton("Options", skin);
         TextButton exitButton = new TextButton("Exit", skin);
 
+        Label title = new Label("Spooky game", skin);
+
         startButton.getLabel().setFontScale(2F, 2F);
         exitButton.getLabel().setFontScale(2F, 2F);
         optionsButton.getLabel().setFontScale(2F, 2F);
+        title.setFontScale(4F, 4F);
 
         // Add button listeners later
 
-        menuTable.add(startButton).width(startButton.getWidth() * 0.3F).height(startButton.getHeight() * 0.3F).padTop(256);
+        menuTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
         menuTable.row();
-        menuTable.add(optionsButton).width(optionsButton.getWidth() * 0.3F).height(optionsButton.getHeight() * 0.3F).padTop(40);
+        menuTable.add(startButton).width(startButton.getWidth() * 0.3F).height(startButton.getHeight() * 0.3F).padTop(-600);
         menuTable.row();
-        menuTable.add(exitButton).width(exitButton.getWidth() * 0.3F).height(exitButton.getHeight() * 0.3F).padTop(40);
+        menuTable.add(optionsButton).width(optionsButton.getWidth() * 0.3F).height(optionsButton.getHeight() * 0.3F).padTop(-500);
+        menuTable.row();
+        menuTable.add(exitButton).width(exitButton.getWidth() * 0.3F).height(exitButton.getHeight() * 0.3F).padTop(-400);
 
         stage.addActor(menuTable);
     }
