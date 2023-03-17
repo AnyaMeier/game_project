@@ -1,0 +1,108 @@
+package screens;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.viewport.StretchViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import com.mygdx.game.MyGdxGame;
+
+public class MenuScreen implements Screen {
+
+    private final MyGdxGame game;
+    protected Stage stage;
+    private Viewport viewport;
+    private OrthographicCamera camera;
+    protected Skin skin;
+    private final TextureAtlas textureAtlas;
+
+    public MenuScreen(MyGdxGame game) {
+        this.game = game;
+
+        camera = new OrthographicCamera();
+        viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
+        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
+        stage = new Stage(viewport, game.batch);
+
+        textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
+        skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
+    }
+
+    @Override
+    public void show() {
+        Gdx.input.setInputProcessor(stage);
+
+        Table menuTable = new Table();
+        // NEED A BACKGROUND PIC
+        menuTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
+        menuTable.setFillParent(true);
+
+        TextButton startButton = new TextButton("Start", skin);
+        TextButton optionsButton = new TextButton("Options", skin);
+        TextButton exitButton = new TextButton("Exit", skin);
+
+        startButton.getLabel().setFontScale(1.12F, 1.12F);
+        exitButton.getLabel().setFontScale(1.12F, 1.12F);
+        optionsButton.getLabel().setFontScale(1.12F, 1.12F);
+
+        // Add button listeners later
+
+        menuTable.add(startButton).width(startButton.getWidth() * 0.28F).height(startButton.getHeight() * 0.28F).padTop(256);
+        menuTable.row();
+        menuTable.add(optionsButton).width(optionsButton.getWidth() * 0.28F).height(optionsButton.getHeight() * 0.28F).padTop(32);
+        menuTable.row();
+        menuTable.add(exitButton).width(exitButton.getWidth() * 0.28F).height(exitButton.getHeight() * 0.28F).padTop(32);
+
+        stage.addActor(menuTable);
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(.1f, .12f, .16f, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        stage.act();
+        stage.draw();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height);
+        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
+        camera.update();
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+
+    }
+
+    @Override
+    public void dispose() {
+        skin.dispose();
+        textureAtlas.dispose();
+        stage.dispose();
+    }
+}
