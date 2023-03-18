@@ -40,8 +40,8 @@ public class TiledMapHelper {
     }
 
     public OrthogonalTiledMapRenderer setupMap() {
-        tiledMap = new TmxMapLoader().load("Maps/testing_map_collision.tmx");
-        parseMapObjects(tiledMap.getLayers().get("object").getObjects());
+        tiledMap = new TmxMapLoader().load("Maps/final_rooms_map.tmx");
+        parseMapObjects(tiledMap.getLayers().get("Objects layer").getObjects());
         return new OrthogonalTiledMapRenderer(tiledMap);
     }
 
