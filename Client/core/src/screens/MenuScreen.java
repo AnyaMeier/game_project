@@ -1,5 +1,6 @@
 package screens;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
@@ -15,6 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.mygdx.game.GameScreen;
 import com.mygdx.game.MyGdxGame;
 
 public class MenuScreen implements Screen {
@@ -58,7 +60,13 @@ public class MenuScreen implements Screen {
         optionsButton.getLabel().setFontScale(2F, 2F);
         title.setFontScale(4F, 4F);
 
-        // Add button listeners later
+        // Add all button listeners later
+//        startButton.addListener(new ClickListener() {
+//            @Override
+//            public void clicked(InputEvent event, float x, float y) {
+//                ((Game)Gdx.app.getApplicationListener()).setScreen(new GameScreen());
+//            }
+//        });
 
         menuTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
         menuTable.row();
