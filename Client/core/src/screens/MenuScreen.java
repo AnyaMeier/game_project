@@ -1,5 +1,6 @@
 package screens;
 
+import Network.NetworkMain;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -27,6 +28,11 @@ public class MenuScreen implements Screen {
     private OrthographicCamera camera;
     protected Skin skin;
     private final TextureAtlas textureAtlas;
+    private int widthScreen, heightScreen;
+
+    private Texture img;
+    public static final int width = 1440;
+    public static final int height = 900;
 
     public MenuScreen(MyGdxGame game) {
         this.game = game;
@@ -61,12 +67,18 @@ public class MenuScreen implements Screen {
         title.setFontScale(4F, 4F);
 
         // Add all button listeners later
-//        startButton.addListener(new ClickListener() {
-//            @Override
-//            public void clicked(InputEvent event, float x, float y) {
-//                ((Game)Gdx.app.getApplicationListener()).setScreen(new GameScreen());
-//            }
-//        });
+        startButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                img = new Texture("Images/test_sprite_panda_no_bg.png");
+                NetworkMain clientNetwork = new NetworkMain();
+                GameScreen gameScreen = new GameScreen(clientNetwork, game.batch, img);
+                // Screen is set when connection is confirmed
+                if (clientNetwork.getClientId() != 0) {
+                    ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
+                }
+            }
+        });
 
         menuTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
         menuTable.row();

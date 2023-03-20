@@ -41,9 +41,10 @@ public class GameScreen extends ScreenAdapter {
     private NetworkMain clientNetwork;
 
 
-    public GameScreen(OrthographicCamera camera, NetworkMain clientNetwork, SpriteBatch batch, Texture img) {
+    public GameScreen(NetworkMain clientNetwork, SpriteBatch batch, Texture img) {
         this.clientNetwork = clientNetwork;
-        this.camera = camera;
+        this.camera = new OrthographicCamera();
+        this.camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         this.batch = batch;
         this.img = img;
         this.world = new World(new Vector2(0, 0), false);
