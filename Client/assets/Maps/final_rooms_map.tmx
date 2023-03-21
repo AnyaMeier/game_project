@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="120" height="100" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="113">
- <tileset firstgid="1" source="Tarkvaraarenduse projekt/Dungeon_Tileset.tsx"/>
+ <tileset firstgid="1" source="Dungeon_Tileset.tsx"/>
  <tileset firstgid="321" source="Forest Tileset.tsx"/>
  <tileset firstgid="644" source="Inside_C.tsx"/>
  <tileset firstgid="1220" source="Inside_D.tsx"/>
