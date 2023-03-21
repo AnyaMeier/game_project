@@ -56,7 +56,6 @@ public class NetworkMain {
                 if (object instanceof Packet) {
                     if (object instanceof Packet2ClientIdConfirmed) {
                         Packet2ClientIdConfirmed p2 = (Packet2ClientIdConfirmed) object;
-                        Packet3ClientConnected p3 = new Packet3ClientConnected();
                         clientId = p2.id;
                     } else if (object instanceof Packet3ClientConnected) {
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
@@ -71,7 +70,9 @@ public class NetworkMain {
                     } else if (object instanceof Packet4ClientDisconnected) {
                         Packet4ClientDisconnected p4 = (Packet4ClientDisconnected) object;
                         // remove player sprite
-                        System.out.println("3");
+                        if (playerIdAndPlayerInstance.containsKey(p4.id)) {
+                            playerIdAndPlayerInstance.remove(p4.id);
+                        }
                     }
                 }
             }
