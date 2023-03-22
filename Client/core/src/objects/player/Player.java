@@ -5,7 +5,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -15,14 +14,14 @@ import static helper.Constants.PPM;
 
 public class Player extends GameEntity {
 
-    private Sprite sprite = new Sprite();
     Texture runningRightFrames;
     Texture runningLeftFrames;
     Texture idleRightFrames;
     Texture idleLeftFrames;
     private static final int RUN_FRAME_COLS = 8, IDLE_FRAME_COLS = 2, FRAME_ROWS = 1;
-    public String direction = "right";
-    public String lastDirection = "right";
+    private String direction = "right";
+    private String lastDirection = "right";
+    private String isMoving = "no";
     SpriteBatch spriteBatch;
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
@@ -103,14 +102,27 @@ public class Player extends GameEntity {
         x = body.getPosition().x * PPM - 19;
         y = body.getPosition().y * PPM - 19;
 
-        switch (direction) {
-            case "right":
-                currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x, y, 40, 40);
-                break;
-            case "left":
-                currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x, y, 40, 40);
+        if (isMoving.equals("yes")){
+            switch (direction) {
+                case "right":
+                    currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x, y, 40, 40);
+                    break;
+                case "left":
+                    currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x, y, 40, 40);
+            }
+        }
+        if (isMoving.equals("no")) {
+            switch (direction) {
+                case "right":
+                    currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x, y, 40, 40);
+                    break;
+                case "left":
+                    currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x, y, 40, 40);
+            }
         }
 
     }
@@ -120,21 +132,28 @@ public class Player extends GameEntity {
         velY = 0;
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
             direction = "right";
+            isMoving = "yes";
             lastDirection = direction;
             velX = 1;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
             direction = "left";
+            isMoving = "yes";
             lastDirection = direction;
             velX = -1;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
             direction = lastDirection;
+            isMoving = "yes";
             velY = 1;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
             direction = lastDirection;
+            isMoving = "yes";
             velY = -1;
+        }
+        if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
+            isMoving = "no";
         }
 
         body.setLinearVelocity(velX * speed * Gdx.graphics.getDeltaTime(),
