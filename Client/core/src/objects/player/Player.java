@@ -3,14 +3,12 @@ package objects.player;
 import Network.NetworkMain;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.physics.box2d.Body;
-import com.esotericsoftware.kryonet.Client;
 import objects.GameEntity;
 
 import static helper.Constants.PPM;
@@ -18,14 +16,18 @@ import static helper.Constants.PPM;
 public class Player extends GameEntity {
 
     private Sprite sprite = new Sprite();
-    Texture sprites;
-    private static final int FRAME_COLS = 8, FRAME_ROWS = 1;
+    Texture runningRightFrames;
+    Texture runningLeftFrames;
+    Texture idleRightFrames;
+    Texture idleLeftFrames;
+    private static final int RUN_FRAME_COLS = 8, IDLE_FRAME_COLS = 2, FRAME_ROWS = 1;
     public String direction = "right";
-    public String lastDirection = direction;
+    public String lastDirection = "right";
     SpriteBatch spriteBatch;
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
-    Animation<TextureRegion> idleAnimation;
+    Animation<TextureRegion> idleRightAnimation;
+    Animation<TextureRegion> idleLeftAnimation;
     TextureRegion currentSprite;
     float stateTime;
 
@@ -38,23 +40,50 @@ public class Player extends GameEntity {
     }
 
     private void createRunningAnimations() {
-        // Creating sprites, will have to move to a different class in the future.
+        // Creating frames, will have to move to a different class in the future.
         // Also, it was all taken from LibGDX documentation.
-        sprites = new Texture(Gdx.files.internal("Images/running_frames.png"));
+        runningRightFrames = new Texture(Gdx.files.internal("Images/running_right_frames.png"));
+        runningLeftFrames = new Texture(Gdx.files.internal("Images/running_left_frames.png"));
+        idleRightFrames = new Texture(Gdx.files.internal("Images/idle_right_frames.png"));
+        idleLeftFrames = new Texture(Gdx.files.internal("Images/idle_left_frames.png"));
 
-        TextureRegion[][] textureRegions = TextureRegion.split(sprites,
-                sprites.getWidth() / FRAME_COLS,
-                sprites.getHeight() / FRAME_ROWS);
+        TextureRegion[][] runningRightTR = TextureRegion.split(runningRightFrames,
+                runningRightFrames.getWidth() / RUN_FRAME_COLS,
+                runningRightFrames.getHeight() / FRAME_ROWS);
 
-        TextureRegion[] runningSprites = new TextureRegion[FRAME_COLS];
-        int index = 0;
-        for (int i = 0; i < FRAME_COLS; i++) {
-            runningSprites[index++] = textureRegions[0][i];
+        TextureRegion[][] runningLeftTR = TextureRegion.split(runningLeftFrames,
+                runningLeftFrames.getWidth() / RUN_FRAME_COLS,
+                runningLeftFrames.getHeight() / FRAME_ROWS);
+
+        TextureRegion[][] idleRightTR = TextureRegion.split(idleRightFrames,
+                idleRightFrames.getWidth() / IDLE_FRAME_COLS,
+                idleRightFrames.getHeight() / FRAME_ROWS);
+
+        TextureRegion[][] idleLeftTR = TextureRegion.split(idleLeftFrames,
+                idleLeftFrames.getWidth() / IDLE_FRAME_COLS,
+                idleLeftFrames.getHeight() / FRAME_ROWS);
+
+        TextureRegion[] runningRightSprites = new TextureRegion[RUN_FRAME_COLS];
+        TextureRegion[] runningLeftSprites = new TextureRegion[RUN_FRAME_COLS];
+        TextureRegion[] idleRightSprites = new TextureRegion[IDLE_FRAME_COLS];
+        TextureRegion[] idleLeftSprites = new TextureRegion[IDLE_FRAME_COLS];
+        int runRightIndex = 0;
+        int runLeftIndex = 0;
+        for (int i = 0; i < RUN_FRAME_COLS; i++) {
+            runningRightSprites[runRightIndex++] = runningRightTR[0][i];
+            runningLeftSprites[runLeftIndex++] = runningLeftTR[0][i];
+        }
+        int idleRightIndex = 0;
+        int idleLeftIndex = 0;
+        for (int i = 0; i < IDLE_FRAME_COLS; i++) {
+            idleRightSprites[idleRightIndex++] = idleRightTR[0][i];
+            idleLeftSprites[idleLeftIndex++] = idleLeftTR[0][i];
         }
 
-        runningRightAnimation = new Animation<TextureRegion>(0.1f, runningSprites);
-
-        spriteBatch = new SpriteBatch();
+        runningRightAnimation = new Animation<TextureRegion>(0.1f, runningRightSprites);
+        runningLeftAnimation = new Animation<TextureRegion>(0.1f, runningLeftSprites);
+        idleRightAnimation = new Animation<TextureRegion>(0.1f, idleRightSprites);
+        idleLeftAnimation = new Animation<TextureRegion>(0.1f, idleLeftSprites);
 
         stateTime = 0f;
     }
@@ -69,36 +98,29 @@ public class Player extends GameEntity {
 
     @Override
     public void render(SpriteBatch batch) {
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         stateTime += Gdx.graphics.getDeltaTime();
 
         x = body.getPosition().x * PPM - 19;
         y = body.getPosition().y * PPM - 19;
 
-        currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
+        switch (direction) {
+            case "right":
+                currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case "left":
+                currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+        }
 
-//        batch.begin();
-        batch.draw(currentSprite, x, y);
-//        batch.end();
-//
-//        switch (direction) {
-//            case "right":
-//                TextureRegion currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
-//                break;
-//            case "left":
-//                TextureRegion currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
-//        }
-//
-//        sprite.setSize(40, 40);
-//        sprite.setPosition(x, y);
-//        sprite.draw(batch);
     }
 
     private void checkUserInput() {
         velX = 0;
         velY = 0;
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            direction = lastDirection;
+            direction = "right";
+            lastDirection = direction;
             velX = 1;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
@@ -111,8 +133,7 @@ public class Player extends GameEntity {
             velY = 1;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-            direction = "right";
-            lastDirection = direction;
+            direction = lastDirection;
             velY = -1;
         }
 
