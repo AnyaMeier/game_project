@@ -24,7 +24,6 @@ public class MyGdxGame extends Game {
     private OrthographicCamera orthographicCamera;
 
     public SpriteBatch batch;
-    private Texture img;
     public static final int width = 1440;
     public static final int height = 900;
 
