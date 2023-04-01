@@ -1,25 +1,24 @@
 package com.mygdx.game;
 
 import Network.NetworkMain;
+import box2dLight.PointLight;
+import box2dLight.RayHandler;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import helper.TiledMapHelper;
 import objects.player.OtherPlayer;
 import objects.player.Player;
-
-import java.util.HashMap;
 
 import static helper.Constants.PPM;
 
@@ -40,6 +39,9 @@ public class GameScreen extends ScreenAdapter {
 
     private NetworkMain clientNetwork;
 
+    // Ray handler and point light for lights.
+    private RayHandler rayHandler;
+    private PointLight spriteLight;
 
     public GameScreen(NetworkMain clientNetwork, SpriteBatch batch, Texture img) {
         this.clientNetwork = clientNetwork;
@@ -53,15 +55,33 @@ public class GameScreen extends ScreenAdapter {
         this.tiledMapHelper = new TiledMapHelper(this, clientNetwork);
         this.orthogonalTiledMapRenderer = tiledMapHelper.setupMap();
 
+        // Lights
+        rayHandler = new RayHandler(world);
+        rayHandler.setAmbientLight(0f);
+        rayHandler.useDiffuseLight(true);
+
+        spriteLight = new PointLight(rayHandler, 50, Color.WHITE, 6, 0, 0);
+        spriteLight.setSoftnessLength(5f);
+        spriteLight.attachToBody(player.getBody());
+
         // extra
         // this.viewport = new FitViewport(512, 512);
     }
 
     private void update() {
         world.step(1 / 60f, 6, 2);
+
+        // Lights
+        rayHandler.update();
+
         cameraUpdate();
 
         batch.setProjectionMatrix(camera.combined);
+
+        // Lights
+        batch.setProjectionMatrix(camera.combined);
+        rayHandler.setCombinedMatrix(camera.combined.cpy().scl(PPM));
+
         orthogonalTiledMapRenderer.setView(camera);
         player.update();
 
@@ -118,6 +138,8 @@ public class GameScreen extends ScreenAdapter {
         }
 
         batch.end();
+        // Lights
+        rayHandler.render();
         // For debugging hitboxes
         // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
     }
@@ -132,6 +154,9 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void dispose() {
+        // Lights
+        rayHandler.dispose();
+
         super.dispose();
     }
 }
