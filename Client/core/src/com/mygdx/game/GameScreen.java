@@ -139,6 +139,7 @@ public class GameScreen extends ScreenAdapter {
             }
         }
         batch.end();
+        orthogonalTiledMapRenderer.render(upperLayers);
         // Lights
         rayHandler.render();
         // For debugging hitboxes
