@@ -102,9 +102,11 @@ public class GameScreen extends ScreenAdapter {
         // }
         // viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         // float deltaTime = Gdx.graphics.getDeltaTime();
-
-        orthogonalTiledMapRenderer.render();
-
+        int[] floorLayer = {0, 1};
+        int[] playerLayer = {2};
+        int[] upperLayers = {3, 4, 5, 6, 7, 8};
+        orthogonalTiledMapRenderer.render(floorLayer);
+        orthogonalTiledMapRenderer.render(playerLayer);
         // render all the objects
         batch.begin();
         // render client player
@@ -116,8 +118,9 @@ public class GameScreen extends ScreenAdapter {
                         40, 40);
             }
         }
-
         batch.end();
+        orthogonalTiledMapRenderer.render(upperLayers);
+
         // For debugging hitboxes
         // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
     }
