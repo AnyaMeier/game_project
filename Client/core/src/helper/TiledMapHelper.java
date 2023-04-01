@@ -42,6 +42,7 @@ public class TiledMapHelper {
     public OrthogonalTiledMapRenderer setupMap() {
         tiledMap = new TmxMapLoader().load("Maps/final_rooms_map.tmx");
         parseMapObjects(tiledMap.getLayers().get("Objects layer").getObjects());
+        parseMapObjects(tiledMap.getLayers().get("Player layer").getObjects());
         return new OrthogonalTiledMapRenderer(tiledMap);
     }
 
