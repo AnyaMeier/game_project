@@ -1,4 +1,4 @@
-package com.mygdx.game;
+package screens;
 
 import Network.NetworkMain;
 import box2dLight.PointLight;
@@ -16,6 +16,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
+import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
 import objects.player.OtherPlayer;
 import objects.player.Player;
@@ -23,6 +24,8 @@ import objects.player.Player;
 import static helper.Constants.PPM;
 
 public class GameScreen extends ScreenAdapter {
+
+    private final MyGdxGame game;
     private OrthographicCamera camera;
     private SpriteBatch batch;
     private Texture img;
@@ -43,12 +46,13 @@ public class GameScreen extends ScreenAdapter {
     private RayHandler rayHandler;
     private PointLight spriteLight;
 
-    public GameScreen(NetworkMain clientNetwork, SpriteBatch batch, Texture img) {
-        this.clientNetwork = clientNetwork;
+    public GameScreen(MyGdxGame game) {
+        this.game = game;
+        this.clientNetwork = game.getClientNetwork();
         this.camera = new OrthographicCamera();
         this.camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        this.batch = batch;
-        this.img = img;
+        this.batch = game.getBatch();
+        this.img = new Texture("assets/Images/test_sprite_panda_no_bg.png");
         this.world = new World(new Vector2(0, 0), false);
         this.box2DDebugRenderer = new Box2DDebugRenderer();
 

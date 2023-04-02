@@ -13,11 +13,10 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
-import com.mygdx.game.GameScreen;
+import screens.GameScreen;
 import com.badlogic.gdx.physics.box2d.Shape;
 import objects.player.Player;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import static helper.Constants.PPM;

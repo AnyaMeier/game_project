@@ -1,13 +1,11 @@
 package screens;
 
-import Network.NetworkMain;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -17,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import com.mygdx.game.GameScreen;
 import com.mygdx.game.MyGdxGame;
 
 public class MenuScreen implements Screen {
@@ -28,9 +25,7 @@ public class MenuScreen implements Screen {
     private OrthographicCamera camera;
     protected Skin skin;
     private final TextureAtlas textureAtlas;
-    private int widthScreen, heightScreen;
 
-    private Texture img;
     public static final int width = 1440;
     public static final int height = 900;
 
@@ -40,7 +35,7 @@ public class MenuScreen implements Screen {
         camera = new OrthographicCamera();
         viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
         camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
-        stage = new Stage(viewport, game.batch);
+        stage = new Stage(viewport, game.getBatch());
 
         textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
         skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
@@ -70,11 +65,9 @@ public class MenuScreen implements Screen {
         startButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                img = new Texture("Images/test_sprite_panda_no_bg.png");
-                NetworkMain clientNetwork = new NetworkMain();
-                GameScreen gameScreen = new GameScreen(clientNetwork, game.batch, img);
+                GameScreen gameScreen = new GameScreen(game);
                 // Screen is set when connection is confirmed
-                if (clientNetwork.getClientId() != 0) {
+                if (game.getClientNetwork().getClientId() != 0) {
                     ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
                 }
             }

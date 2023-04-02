@@ -1,19 +1,11 @@
 package Network;
 
 import Network.Packets.*;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.esotericsoftware.kryo.NotNull;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
-import com.mygdx.game.GameScreen;
-import com.sun.tools.javac.comp.Todo;
 import objects.player.OtherPlayer;
-import objects.player.Player;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
