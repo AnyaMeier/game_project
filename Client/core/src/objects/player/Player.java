@@ -22,7 +22,6 @@ public class Player extends GameEntity {
     private String direction = "right";
     private String lastDirection = "right";
     private String isMoving = "no";
-    SpriteBatch spriteBatch;
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
     Animation<TextureRegion> idleRightAnimation;
