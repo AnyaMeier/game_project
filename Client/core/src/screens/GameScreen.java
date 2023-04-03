@@ -53,7 +53,7 @@ public class GameScreen extends ScreenAdapter {
         this.camera = new OrthographicCamera();
         this.camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         this.batch = game.getBatch();
-        this.img = new Texture("assets/Images/test_sprite_panda_no_bg.png");
+        this.img = new Texture("Images/test_sprite_panda_no_bg.png");
         this.world = new World(new Vector2(0, 0), false);
         this.box2DDebugRenderer = new Box2DDebugRenderer();
 
