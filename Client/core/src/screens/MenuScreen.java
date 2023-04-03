@@ -72,6 +72,7 @@ public class MenuScreen implements Screen {
                 GameScreen gameScreen = new GameScreen(game);
                 // Screen is set when connection is confirmed
                 if (game.getClientNetwork().getClientId() != 0) {
+                    dispose();
                     ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
                 }
             }
