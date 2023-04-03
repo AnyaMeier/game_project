@@ -17,9 +17,10 @@ public class MyGdxGame extends Game {
 
     @Override
     public void create() {
-        this.clientNetwork = new NetworkMain(this);
         this.batch = new SpriteBatch();
+        // Initialize moving animations
         MovingAnimations.createRunningAnimations();
+        this.clientNetwork = new NetworkMain(this);
         setScreen(new MenuScreen(this));
     }
 
