@@ -1,9 +1,10 @@
-package Network;
+package network;
 
-import Network.Packets.*;
+import network.packet.*;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
+import com.mygdx.game.MyGdxGame;
 import objects.player.OtherPlayer;
 
 import java.io.IOException;
@@ -16,7 +17,7 @@ import javax.swing.*;
 
 
 public class NetworkMain {
-
+    private MyGdxGame game;
     private final Client client;
 
     // Default value of id that will be changed when connection is received
@@ -25,7 +26,8 @@ public class NetworkMain {
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
 
 
-    public NetworkMain() {
+    public NetworkMain(MyGdxGame game) {
+        this.game = game;
         // Create client instance
         client = new Client(100000, 100000);
         client.start();
@@ -55,8 +57,9 @@ public class NetworkMain {
                             OtherPlayer player = playerIdAndPlayerInstance.get(p3.id);
                             player.setX(p3.x);
                             player.setY(p3.y);
+                            player.setAnimationMovement(p3.animationMovement);
                         } else {
-                            OtherPlayer player = new OtherPlayer(p3.x, p3.y);
+                            OtherPlayer player = new OtherPlayer(p3.x, p3.y, p3.animationMovement);
                             playerIdAndPlayerInstance.put(p3.id, player);
                         }
                     } else if (object instanceof Packet4ClientDisconnected) {
@@ -75,11 +78,12 @@ public class NetworkMain {
         return clientId;
     }
 
-    public void sendPlayerMovement(float x, float y) {
+    public void sendPlayerMovement(float x, float y, String animationMovement) {
         Packet3ClientConnected p3 = new Packet3ClientConnected();
         p3.id = clientId;
         p3.x = x;
         p3.y = y;
+        p3.animationMovement = animationMovement;
         client.sendTCP(p3);
     }
 

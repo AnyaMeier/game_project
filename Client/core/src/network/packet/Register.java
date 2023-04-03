@@ -1,4 +1,4 @@
-package Network.Packets;
+package network.packet;
 
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryonet.EndPoint;

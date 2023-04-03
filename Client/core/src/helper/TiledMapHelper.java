@@ -1,6 +1,6 @@
 package helper;
 
-import Network.NetworkMain;
+import network.NetworkMain;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.PolygonMapObject;
