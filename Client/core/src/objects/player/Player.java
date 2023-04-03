@@ -22,9 +22,11 @@ public class Player extends GameEntity {
     Animation<TextureRegion> idleRightAnimation;
     Animation<TextureRegion> idleLeftAnimation;
     TextureRegion currentSprite;
+    private String animationMovement;
     float stateTime;
 
     private NetworkMain clientNetwork;
+
     public Player(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
         this.speed = 400;
@@ -40,7 +42,30 @@ public class Player extends GameEntity {
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
-        clientNetwork.sendPlayerMovement(x, y);
+        if (isMoving.equals("yes")) {
+            switch (direction) {
+                case "right":
+                    animationMovement = "runningRight";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+                case "left":
+                    animationMovement = "runningLeft";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+            }
+        }
+        if (isMoving.equals("no")) {
+            switch (direction) {
+                case "right":
+                    animationMovement = "idleRight";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+                case "left":
+                    animationMovement = "idleLeft";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+            }
+        }
         checkUserInput();
     }
 
@@ -51,30 +76,26 @@ public class Player extends GameEntity {
         x = body.getPosition().x * PPM - 19;
         y = body.getPosition().y * PPM - 19;
 
-        if (isMoving.equals("yes")){
-            switch (direction) {
-                case "right":
-                    currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
-                    batch.draw(currentSprite, x, y, 40, 40);
-                    break;
-                case "left":
-                    currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
-                    batch.draw(currentSprite, x, y, 40, 40);
-            }
+        switch (animationMovement) {
+            case "runningRight":
+                currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case "runningLeft":
+                currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case ("idleRight"):
+                currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case ("idleLeft"):
+                currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
         }
-        if (isMoving.equals("no")) {
-            switch (direction) {
-                case "right":
-                    currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
-                    batch.draw(currentSprite, x, y, 40, 40);
-                    break;
-                case "left":
-                    currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
-                    batch.draw(currentSprite, x, y, 40, 40);
-            }
-        }
-
     }
+
 
     private void checkUserInput() {
         velX = 0;

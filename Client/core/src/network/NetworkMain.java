@@ -57,8 +57,9 @@ public class NetworkMain {
                             OtherPlayer player = playerIdAndPlayerInstance.get(p3.id);
                             player.setX(p3.x);
                             player.setY(p3.y);
+                            player.setAnimationMovement(p3.animationMovement);
                         } else {
-                            OtherPlayer player = new OtherPlayer(p3.x, p3.y);
+                            OtherPlayer player = new OtherPlayer(p3.x, p3.y, p3.animationMovement);
                             playerIdAndPlayerInstance.put(p3.id, player);
                         }
                     } else if (object instanceof Packet4ClientDisconnected) {
@@ -77,11 +78,12 @@ public class NetworkMain {
         return clientId;
     }
 
-    public void sendPlayerMovement(float x, float y) {
+    public void sendPlayerMovement(float x, float y, String animationMovement) {
         Packet3ClientConnected p3 = new Packet3ClientConnected();
         p3.id = clientId;
         p3.x = x;
         p3.y = y;
+        p3.animationMovement = animationMovement;
         client.sendTCP(p3);
     }
 
