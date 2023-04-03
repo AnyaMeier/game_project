@@ -1,5 +1,6 @@
 package screens;
 
+import animations.MovingAnimations;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -72,6 +73,14 @@ public class MenuScreen implements Screen {
                 if (game.getClientNetwork().getClientId() != 0) {
                     ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
                 }
+            }
+        });
+
+        exitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                // Exit the game
+                Gdx.app.exit();
             }
         });
 

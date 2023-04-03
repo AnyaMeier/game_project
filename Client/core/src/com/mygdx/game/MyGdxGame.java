@@ -1,6 +1,7 @@
 package com.mygdx.game;
 
-import Network.NetworkMain;
+import animations.MovingAnimations;
+import network.NetworkMain;
 import com.badlogic.gdx.*;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -16,8 +17,10 @@ public class MyGdxGame extends Game {
 
     @Override
     public void create() {
-        this.clientNetwork = new NetworkMain();
         this.batch = new SpriteBatch();
+        // Initialize moving animations
+        MovingAnimations.createRunningAnimations();
+        this.clientNetwork = new NetworkMain(this);
         setScreen(new MenuScreen(this));
     }
 

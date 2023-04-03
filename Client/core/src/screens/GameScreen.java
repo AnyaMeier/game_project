@@ -1,6 +1,7 @@
 package screens;
 
-import Network.NetworkMain;
+import animations.MovingAnimations;
+import network.NetworkMain;
 import box2dLight.PointLight;
 import box2dLight.RayHandler;
 import com.badlogic.gdx.Gdx;
@@ -133,15 +134,14 @@ public class GameScreen extends ScreenAdapter {
         orthogonalTiledMapRenderer.render(playerLayer);
         // render all the objects
         batch.begin();
-        // render client player
-        player.render(batch);
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
-                batch.draw(img, otherPlayer.getX() - 19, otherPlayer.getY() -19,
-                        40, 40);
+                otherPlayer.render(batch);
             }
         }
+        // render client player
+        player.render(batch);
         batch.end();
         orthogonalTiledMapRenderer.render(upperLayers);
         // Lights
@@ -162,7 +162,6 @@ public class GameScreen extends ScreenAdapter {
     public void dispose() {
         // Lights
         rayHandler.dispose();
-
-        super.dispose();
+        batch.dispose();
     }
 }
