@@ -14,7 +14,6 @@ import static helper.Constants.PPM;
 
 public class OtherPlayer {
     private float x, y;
-    private boolean playerInitialized = false;
     private float lastX, lastY;
     private String direction = "right";
     private String lastDirection = "right";
@@ -36,7 +35,6 @@ public class OtherPlayer {
         this.idleRightAnimation = MovingAnimations.getIdleRightAnimation();
         this.idleLeftAnimation = MovingAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
-        this.playerInitialized = true;
     }
 
     public void setX(float x) {
@@ -109,9 +107,5 @@ public class OtherPlayer {
                     batch.draw(currentSprite, x - 19, y - 19, 40, 40);
             }
         }
-    }
-
-    public boolean isPlayerInitialized() {
-        return playerInitialized;
     }
 }
