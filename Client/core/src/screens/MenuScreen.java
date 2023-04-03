@@ -77,6 +77,14 @@ public class MenuScreen implements Screen {
             }
         });
 
+        exitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                // Exit the game
+                Gdx.app.exit();
+            }
+        });
+
         menuTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
         menuTable.row();
         menuTable.add(startButton).width(startButton.getWidth() * 0.3F).height(startButton.getHeight() * 0.3F).padTop(-600);
