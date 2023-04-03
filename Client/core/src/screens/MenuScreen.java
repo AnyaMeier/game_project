@@ -21,7 +21,6 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
 
 public class MenuScreen implements Screen {
-
     private final MyGdxGame game;
     protected Stage stage;
     private Viewport viewport;
@@ -68,10 +67,10 @@ public class MenuScreen implements Screen {
         startButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                GameScreen gameScreen = new GameScreen(game);
+                LobbyScreen lobbyScreen = new LobbyScreen(game);
                 // Screen is set when connection is confirmed
                 if (game.getClientNetwork().getClientId() != 0) {
-                    ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
+                    ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
                 }
             }
         });
