@@ -134,14 +134,14 @@ public class GameScreen extends ScreenAdapter {
         orthogonalTiledMapRenderer.render(playerLayer);
         // render all the objects
         batch.begin();
-        // render client player
-        player.render(batch);
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
                 otherPlayer.render(batch);
             }
         }
+        // render client player
+        player.render(batch);
         batch.end();
         orthogonalTiledMapRenderer.render(upperLayers);
         // Lights
