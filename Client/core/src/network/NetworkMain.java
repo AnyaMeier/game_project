@@ -1,9 +1,10 @@
-package Network;
+package network;
 
-import Network.Packets.*;
+import network.packet.*;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
+import com.mygdx.game.MyGdxGame;
 import objects.player.OtherPlayer;
 
 import java.io.IOException;
@@ -16,7 +17,7 @@ import javax.swing.*;
 
 
 public class NetworkMain {
-
+    private MyGdxGame game;
     private final Client client;
 
     // Default value of id that will be changed when connection is received
@@ -25,7 +26,8 @@ public class NetworkMain {
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
 
 
-    public NetworkMain() {
+    public NetworkMain(MyGdxGame game) {
+        this.game = game;
         // Create client instance
         client = new Client(100000, 100000);
         client.start();

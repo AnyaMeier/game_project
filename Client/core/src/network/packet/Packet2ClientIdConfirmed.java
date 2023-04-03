@@ -1,4 +1,4 @@
-package Network.Packets;
+package network.packet;
 
 public class Packet2ClientIdConfirmed extends Packet{
     public int id;
