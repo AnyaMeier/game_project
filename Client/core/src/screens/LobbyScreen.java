@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
 
+import java.util.List;
 import java.util.Set;
 
 public class LobbyScreen implements Screen {
@@ -32,6 +33,8 @@ public class LobbyScreen implements Screen {
 
     public static final int width = 1440;
     public static final int height = 900;
+
+
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
 
@@ -42,11 +45,15 @@ public class LobbyScreen implements Screen {
 
         textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
         skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
+
     }
 
     @Override
     public void show() {
         Gdx.input.setInputProcessor(stage);
+
+        Label title = new Label("Lobby", skin);
+        title.setFontScale(4F, 4F);
 
         Table playersTable = new Table();
         playersTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
@@ -57,9 +64,7 @@ public class LobbyScreen implements Screen {
         buttonTable.setFillParent(true);
 
         TextButton startGameButton = new TextButton("Start", skin);
-
         TextButton goBackButton = new TextButton("Back", skin);
-
 
         startGameButton.getLabel().setFontScale(2F, 2F);
         goBackButton.getLabel().setFontScale(2F, 2F);
@@ -83,42 +88,34 @@ public class LobbyScreen implements Screen {
             }
         });
 
-        Label title = new Label("Lobby", skin);
-        title.setFontScale(4F, 4F);
-
-        // Get player id onto lobby screen
-        String player1id = "";
-
-        if (game.getClientNetwork().getClientId() != 0) {
-            player1id = String.valueOf(game.getClientNetwork().getClientId());
-        }
-        Label player1 = new Label("Player 1 id: " + player1id, skin);
-        player1.setFontScale(2F, 2F);
-
-        String player2id = "";
-
-        if (game.getClientNetwork().getClientId() > 1) {
-            player2id = String.valueOf(game.getClientNetwork().getClientId());
-        }
-        Label player2 = new Label("Player 2 id: " + player2id, skin);
-        player2.setFontScale(2F, 2F);
-
         playersTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
         playersTable.row();
 
-        playersTable.add(player1).width(player1.getWidth() * 0.3F).height(player1.getHeight() * 0.3F).padTop(-600);
-        playersTable.row();
-
-        playersTable.add(player2).width(player2.getWidth() * 0.3F).height(player2.getHeight() * 0.3F).padTop(-500);
-        playersTable.row();
+        List<Integer> players = game.getClientNetwork().getPlayersInLobby();
+        // Get player id onto lobby screen
+        if (!players.isEmpty()) {
+            playersTable.clear();
+            for (Integer id : players) {
+                Label playerlabel = makePlayerLabel(id);
+                playersTable.add(playerlabel).width(playerlabel.getWidth() * 0.3F).height(playerlabel.getHeight() * 0.3F).padTop(-400);
+                playersTable.row();
+            }
+        }
 
         playersTable.add(startGameButton).width(startGameButton.getWidth() * 0.3F).height(startGameButton.getHeight() * 0.3F).padTop(-400);
         playersTable.row();
 
-        playersTable.add(goBackButton).width(goBackButton.getWidth() * 0.3F).height(goBackButton.getHeight() * 0.3F).padTop(-300);
-        playersTable.row();
+        buttonTable.add(goBackButton).width(goBackButton.getWidth() * 0.3F).height(goBackButton.getHeight() * 0.3F).padTop(-300);
+        buttonTable.row();
 
         stage.addActor(playersTable);
+        stage.addActor(buttonTable);
+    }
+
+    private Label makePlayerLabel(int id) {
+        Label playerIdLabel = new Label("Player id: " + id, skin);
+        playerIdLabel.setFontScale(2F, 2F);
+        return playerIdLabel;
     }
 
     @Override

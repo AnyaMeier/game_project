@@ -4,6 +4,7 @@ import com.esotericsoftware.kryonet.Listener;
 import com.esotericsoftware.kryonet.Server;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
@@ -24,7 +25,6 @@ public class ServerLogic {
         RegisterPacket.register(server);
         server.start();
         server.bind(54555, 54777);
-        Packet5LobbyInfo p5 = new Packet5LobbyInfo();
 
 
 
@@ -41,8 +41,10 @@ public class ServerLogic {
                         connections.put(p2.id, connection);
                         server.sendToTCP(connection.getID(), p2);
                         // Send new lobby state
-                        p5.connectedIds = connections.keySet();
-                        server.sendToAllTCP(p5);
+                        Packet5LobbyInfo p5 = new Packet5LobbyInfo();
+                        p5.id = p2.id;
+                        server.sendToAllExceptTCP(connection.getID(), p5);
+                        sendAllPlayersFromPlayerList(connection);
                     } else if (object instanceof Packet3ClientConnected) {
                         System.out.println("p3 received");
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
@@ -71,8 +73,13 @@ public class ServerLogic {
                     p4.id = disconnectedClientId;
                     server.sendToAllExceptTCP(connection.getID(), p4);
                     connections.remove(p4.id);
-                    p5.connectedIds = connections.keySet();
-                    server.sendToAllTCP(p5);
+                }
+            }
+            public void sendAllPlayersFromPlayerList(Connection connection) {
+                for (Integer id : connections.keySet()) {
+                    Packet5LobbyInfo p5 = new Packet5LobbyInfo();
+                    p5.id = id;
+                    server.sendToTCP(connection.getID(), p5);
                 }
             }
         });
