@@ -35,8 +35,8 @@ public class LobbyScreen implements Screen {
     public static final int width = 1440;
     public static final int height = 900;
     private Table buttonTable;
-
     private Table playerTable;
+    private Table titleTable;
 
 
     private List<Integer> players;
@@ -53,6 +53,7 @@ public class LobbyScreen implements Screen {
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
         this.buttonTable = new Table();
         this.playerTable = new Table();
+        this.titleTable = new Table();
 
         this.players = new ArrayList<>();
     }
@@ -66,7 +67,9 @@ public class LobbyScreen implements Screen {
         Label title = new Label("Lobby", skin);
         title.setFontScale(4F, 4F);
 
-        buttonTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
+        titleTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
+        titleTable.setFillParent(true);
+        playerTable.setFillParent(true);
         buttonTable.setFillParent(true);
 
 
@@ -95,13 +98,17 @@ public class LobbyScreen implements Screen {
             }
         });
 
+        titleTable.setWidth(stage.getWidth());
+        titleTable.align(Align.center | Align.top);
+
+        titleTable.add(title);
+        titleTable.row();
+        titleTable.pad(90);
+
         buttonTable.setWidth(stage.getWidth());
-        buttonTable.align(Align.center | Align.top);
+        buttonTable.align(Align.center | Align.bottom);
 
         buttonTable.pad(100);
-
-        buttonTable.add(title);
-        buttonTable.row();
 
         buttonTable.add(startGameButton);
         buttonTable.row();
@@ -110,11 +117,12 @@ public class LobbyScreen implements Screen {
         buttonTable.row();
 
         playerTable.setWidth(stage.getWidth());
-        playerTable.align(Align.center | Align.bottom);
-        playerTable.pad(0,0,100,0);
+        playerTable.align(Align.center | Align.top);
+        playerTable.pad(200,0,0,0);
 
-        stage.addActor(buttonTable);
+        stage.addActor(titleTable);
         stage.addActor(playerTable);
+        stage.addActor(buttonTable);
     }
 
     private void updatePlayers() {
