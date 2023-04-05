@@ -127,6 +127,20 @@ public class LobbyScreen implements Screen {
         return playerIdLabel;
     }
 
+    private void updateTable() {
+        updatePlayers();
+        // Get player id onto lobby screen
+        if (!players.isEmpty()) {
+            playerTable.clear();
+            for (Integer id : players) {
+                Label playerlabel = makePlayerLabel(id);
+                playerTable.add(playerlabel);
+                playerTable.row();
+            }
+        }
+    }
+
+
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(.1f, .12f, .16f, 1);
