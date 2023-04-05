@@ -16,6 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
@@ -33,6 +34,7 @@ public class LobbyScreen implements Screen {
 
     public static final int width = 1440;
     public static final int height = 900;
+    private Table table;
 
 
     public LobbyScreen(MyGdxGame game) {
@@ -45,6 +47,7 @@ public class LobbyScreen implements Screen {
 
         textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
         skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
+        this.table = new Table();
 
     }
 
@@ -55,13 +58,9 @@ public class LobbyScreen implements Screen {
         Label title = new Label("Lobby", skin);
         title.setFontScale(4F, 4F);
 
-        Table playersTable = new Table();
-        playersTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
-        playersTable.setFillParent(true);
+        table.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
+        table.setFillParent(true);
 
-        Table buttonTable = new Table();
-        buttonTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
-        buttonTable.setFillParent(true);
 
         TextButton startGameButton = new TextButton("Start", skin);
         TextButton goBackButton = new TextButton("Back", skin);
@@ -88,28 +87,30 @@ public class LobbyScreen implements Screen {
             }
         });
 
-        playersTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
-        playersTable.row();
+        table.setWidth(stage.getWidth());
+        table.align(Align.center|Align.top);
+
+        table.add(title);
+        table.row();
+
 
         List<Integer> players = game.getClientNetwork().getPlayersInLobby();
         // Get player id onto lobby screen
         if (!players.isEmpty()) {
-            playersTable.clear();
             for (Integer id : players) {
                 Label playerlabel = makePlayerLabel(id);
-                playersTable.add(playerlabel).width(playerlabel.getWidth() * 0.3F).height(playerlabel.getHeight() * 0.3F).padTop(-400);
-                playersTable.row();
+                table.add(playerlabel);
+                table.row();
             }
         }
 
-        playersTable.add(startGameButton).width(startGameButton.getWidth() * 0.3F).height(startGameButton.getHeight() * 0.3F).padTop(-400);
-        playersTable.row();
+        table.add(startGameButton);
+        table.row();
 
-        buttonTable.add(goBackButton).width(goBackButton.getWidth() * 0.3F).height(goBackButton.getHeight() * 0.3F).padTop(-300);
-        buttonTable.row();
+        table.add(goBackButton);
+        table.row();
 
-        stage.addActor(playersTable);
-        stage.addActor(buttonTable);
+        stage.addActor(table);
     }
 
     private Label makePlayerLabel(int id) {
