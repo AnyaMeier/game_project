@@ -21,8 +21,8 @@ import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 public class LobbyScreen implements Screen {
     private final MyGdxGame game;
@@ -34,32 +34,40 @@ public class LobbyScreen implements Screen {
 
     public static final int width = 1440;
     public static final int height = 900;
-    private Table table;
+    private Table buttonTable;
 
+    private Table playerTable;
+
+
+    private List<Integer> players;
 
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
 
-        camera = new OrthographicCamera();
-        viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
-        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
-        stage = new Stage(viewport, game.getBatch());
+        this.camera = new OrthographicCamera();
+        this.viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
+        this.camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
+        this.stage = new Stage(viewport, game.getBatch());
 
-        textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
-        skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
-        this.table = new Table();
+        this.textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
+        this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
+        this.buttonTable = new Table();
+        this.playerTable = new Table();
 
+        this.players = new ArrayList<>();
     }
 
     @Override
     public void show() {
+        viewport.apply();
+        camera.update();
         Gdx.input.setInputProcessor(stage);
 
         Label title = new Label("Lobby", skin);
         title.setFontScale(4F, 4F);
 
-        table.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
-        table.setFillParent(true);
+        buttonTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
+        buttonTable.setFillParent(true);
 
 
         TextButton startGameButton = new TextButton("Start", skin);
@@ -87,30 +95,30 @@ public class LobbyScreen implements Screen {
             }
         });
 
-        table.setWidth(stage.getWidth());
-        table.align(Align.center|Align.top);
+        buttonTable.setWidth(stage.getWidth());
+        buttonTable.align(Align.center | Align.top);
 
-        table.add(title);
-        table.row();
+        buttonTable.pad(100);
 
+        buttonTable.add(title);
+        buttonTable.row();
 
-        List<Integer> players = game.getClientNetwork().getPlayersInLobby();
-        // Get player id onto lobby screen
-        if (!players.isEmpty()) {
-            for (Integer id : players) {
-                Label playerlabel = makePlayerLabel(id);
-                table.add(playerlabel);
-                table.row();
-            }
-        }
+        buttonTable.add(startGameButton);
+        buttonTable.row();
 
-        table.add(startGameButton);
-        table.row();
+        buttonTable.add(goBackButton);
+        buttonTable.row();
 
-        table.add(goBackButton);
-        table.row();
+        playerTable.setWidth(stage.getWidth());
+        playerTable.align(Align.center | Align.bottom);
+        playerTable.pad(0,0,100,0);
 
-        stage.addActor(table);
+        stage.addActor(buttonTable);
+        stage.addActor(playerTable);
+    }
+
+    private void updatePlayers() {
+        players = game.getClientNetwork().getPlayersInLobby();
     }
 
     private Label makePlayerLabel(int id) {
@@ -123,9 +131,9 @@ public class LobbyScreen implements Screen {
     public void render(float delta) {
         Gdx.gl.glClearColor(.1f, .12f, .16f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
         stage.act();
         stage.draw();
+        updateTable();
     }
 
     @Override
