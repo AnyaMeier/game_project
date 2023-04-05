@@ -84,11 +84,35 @@ public class LobbyScreen implements Screen {
         Label title = new Label("Lobby", skin);
         title.setFontScale(4F, 4F);
 
+        // Get player id onto lobby screen
+        String player1id = "";
+
+        if (game.getClientNetwork().getClientId() != 0) {
+            player1id = String.valueOf(game.getClientNetwork().getClientId());
+        }
+        Label player1 = new Label("Player 1 id: " + player1id, skin);
+        player1.setFontScale(2F, 2F);
+
+        String player2id = "";
+
+        if (game.getClientNetwork().getClientId() > 1) {
+            player2id = String.valueOf(game.getClientNetwork().getClientId());
+        }
+        Label player2 = new Label("Player 2 id: " + player2id, skin);
+        player2.setFontScale(2F, 2F);
+
         playersTable.add(title).width(title.getWidth()).height(title.getHeight()).pad(0, 100, 600, 600);
+        playersTable.row();
+
+        playersTable.add(player1).width(player1.getWidth() * 0.3F).height(player1.getHeight() * 0.3F).padTop(-600);
+        playersTable.row();
+
+        playersTable.add(player2).width(player2.getWidth() * 0.3F).height(player2.getHeight() * 0.3F).padTop(-500);
         playersTable.row();
 
         playersTable.add(startGameButton).width(startGameButton.getWidth() * 0.3F).height(startGameButton.getHeight() * 0.3F).padTop(-400);
         playersTable.row();
+
         playersTable.add(goBackButton).width(goBackButton.getWidth() * 0.3F).height(goBackButton.getHeight() * 0.3F).padTop(-300);
         playersTable.row();
 
