@@ -6,12 +6,10 @@ import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.mygdx.game.MyGdxGame;
 import objects.player.OtherPlayer;
+import screens.LobbyScreen;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import javax.swing.*;
 
@@ -23,6 +21,7 @@ public class NetworkMain {
     // Default value of id that will be changed when connection is received
     private int clientId = 0;
 
+    private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
 
 
@@ -51,6 +50,9 @@ public class NetworkMain {
                     if (object instanceof Packet2ClientIdConfirmed) {
                         Packet2ClientIdConfirmed p2 = (Packet2ClientIdConfirmed) object;
                         clientId = p2.id;
+                    } else if (object instanceof Packet5LobbyInfo) {
+                        Packet5LobbyInfo p5 = (Packet5LobbyInfo) object;
+                        playersInLobby.add(p5.id);
                     } else if (object instanceof Packet3ClientConnected) {
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
                         if (playerIdAndPlayerInstance.containsKey(p3.id)) {
@@ -65,9 +67,7 @@ public class NetworkMain {
                     } else if (object instanceof Packet4ClientDisconnected) {
                         Packet4ClientDisconnected p4 = (Packet4ClientDisconnected) object;
                         // remove player sprite
-                        if (playerIdAndPlayerInstance.containsKey(p4.id)) {
-                            playerIdAndPlayerInstance.remove(p4.id);
-                        }
+                        playerIdAndPlayerInstance.remove(p4.id);
                     }
                 }
             }
@@ -76,6 +76,10 @@ public class NetworkMain {
 
     public int getClientId() {
         return clientId;
+    }
+
+    public List<Integer> getPlayersInLobby() {
+        return playersInLobby;
     }
 
     public void sendPlayerMovement(float x, float y, String animationMovement) {

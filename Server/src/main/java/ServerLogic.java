@@ -1,29 +1,31 @@
-package Packets;
-
+import Packets.*;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.esotericsoftware.kryonet.Server;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
-public class ServerMain {
+public class ServerLogic {
     // Hashmap for username and connection.
     private static HashMap<Integer, Connection> connections = new HashMap<>();
 
     private static int idCounter = 0;
+
     public static int getIdCounter() {
         idCounter++;
         return idCounter;
     }
 
-    public ServerMain() throws IOException {
+    public ServerLogic() throws IOException {
         Server server;
         server = new Server(1000000, 1000000);
-        Register.register(server);
+        RegisterPacket.register(server);
         server.start();
         server.bind(54555, 54777);
+
 
 
         server.addListener(new Listener() {
@@ -38,6 +40,11 @@ public class ServerMain {
                         p2.id = getIdCounter();
                         connections.put(p2.id, connection);
                         server.sendToTCP(connection.getID(), p2);
+                        // Send new lobby state
+                        Packet5LobbyInfo p5 = new Packet5LobbyInfo();
+                        p5.id = p2.id;
+                        server.sendToAllExceptTCP(connection.getID(), p5);
+                        sendAllPlayersFromPlayerList(connection);
                     } else if (object instanceof Packet3ClientConnected) {
                         System.out.println("p3 received");
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
@@ -65,8 +72,19 @@ public class ServerMain {
                 if (disconnectedClientId != 0) {
                     p4.id = disconnectedClientId;
                     server.sendToAllExceptTCP(connection.getID(), p4);
+                    connections.remove(p4.id);
+                }
+            }
+            public void sendAllPlayersFromPlayerList(Connection connection) {
+                for (Integer id : connections.keySet()) {
+                    Packet5LobbyInfo p5 = new Packet5LobbyInfo();
+                    p5.id = id;
+                    server.sendToTCP(connection.getID(), p5);
                 }
             }
         });
+    }
+    public boolean gameCanBeStarted() {
+        return 2 <= connections.size() && connections.size() <=4;
     }
 }
