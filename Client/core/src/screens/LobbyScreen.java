@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
+import network.NetworkMain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +44,7 @@ public class LobbyScreen implements Screen {
 
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
-
+        game.setClientNetwork(new NetworkMain(game));
         this.camera = new OrthographicCamera();
         this.viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
         this.camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
