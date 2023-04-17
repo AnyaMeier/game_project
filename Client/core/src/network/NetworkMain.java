@@ -52,7 +52,7 @@ public class NetworkMain {
                         clientId = p2.id;
                     } else if (object instanceof Packet5LobbyInfo) {
                         Packet5LobbyInfo p5 = (Packet5LobbyInfo) object;
-                        playersInLobby.add(p5.id);
+                        playersInLobby = p5.ids;
                     } else if (object instanceof Packet3ClientConnected) {
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
                         if (playerIdAndPlayerInstance.containsKey(p3.id)) {
@@ -95,5 +95,11 @@ public class NetworkMain {
         List<OtherPlayer> listOfOtherPlayers= new ArrayList<>();
         listOfOtherPlayers.addAll(playerIdAndPlayerInstance.values());
         return listOfOtherPlayers;
+    }
+
+    public void disconnectPlayer() {
+        playerIdAndPlayerInstance.clear();
+        playersInLobby.clear();
+        client.stop();
     }
 }

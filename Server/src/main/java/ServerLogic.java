@@ -14,6 +14,8 @@ public class ServerLogic {
 
     private static int idCounter = 0;
 
+    private static Packet5LobbyInfo lobbyInfo = new Packet5LobbyInfo();
+
     public static int getIdCounter() {
         if (connections.size() <= 4) {
             for (int i = 1; i < 5; i++) {
@@ -52,10 +54,8 @@ public class ServerLogic {
                         connections.put(p2.id, connection);
                         server.sendToTCP(connection.getID(), p2);
                         // Send new lobby state
-                        Packet5LobbyInfo p5 = new Packet5LobbyInfo();
-                        p5.id = p2.id;
-                        server.sendToAllExceptTCP(connection.getID(), p5);
-                        sendAllPlayersFromPlayerList(connection);
+                        lobbyInfo.ids = new ArrayList<>(connections.keySet());
+                        server.sendToAllTCP(lobbyInfo);
                     } else if (object instanceof Packet3ClientConnected) {
                         System.out.println("p3 received");
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
@@ -65,6 +65,8 @@ public class ServerLogic {
                         Packet4ClientDisconnected p4 = (Packet4ClientDisconnected) object;
                         connections.remove(p4.id);
                         server.sendToAllExceptTCP(connection.getID(), p4);
+                        lobbyInfo.ids = new ArrayList<>(connections.keySet());
+                        server.sendToAllTCP(lobbyInfo);
                     }
                 }
             }
@@ -84,13 +86,8 @@ public class ServerLogic {
                     p4.id = disconnectedClientId;
                     server.sendToAllExceptTCP(connection.getID(), p4);
                     connections.remove(p4.id);
-                }
-            }
-            public void sendAllPlayersFromPlayerList(Connection connection) {
-                for (Integer id : connections.keySet()) {
-                    Packet5LobbyInfo p5 = new Packet5LobbyInfo();
-                    p5.id = id;
-                    server.sendToTCP(connection.getID(), p5);
+                    lobbyInfo.ids = new ArrayList<>(connections.keySet());
+                    server.sendToAllTCP(lobbyInfo);
                 }
             }
         });

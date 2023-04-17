@@ -12,5 +12,6 @@ public class Register {
         kryo.register(Packet3ClientConnected.class);
         kryo.register(Packet4ClientDisconnected.class);
         kryo.register(Packet5LobbyInfo.class);
+        kryo.register(java.util.ArrayList.class);
     }
 }

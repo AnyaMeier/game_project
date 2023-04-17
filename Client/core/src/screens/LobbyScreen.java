@@ -44,7 +44,6 @@ public class LobbyScreen implements Screen {
 
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
-        game.setClientNetwork(new NetworkMain(game));
         this.camera = new OrthographicCamera();
         this.viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
         this.camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
@@ -93,6 +92,7 @@ public class LobbyScreen implements Screen {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 MenuScreen menuScreen = new MenuScreen(game);
+                game.getClientNetwork().disconnectPlayer();
                 ((Game) Gdx.app.getApplicationListener()).setScreen(menuScreen);
             }
         });
