@@ -15,8 +15,15 @@ public class ServerLogic {
     private static int idCounter = 0;
 
     public static int getIdCounter() {
-        idCounter++;
-        return idCounter;
+        if (connections.size() <= 4) {
+            for (int i = 1; i < 5; i++) {
+                if (!connections.containsKey(i)) {
+                    return i;
+                }
+            }
+        }
+        // Not enough room exception ...
+        return 0;
     }
 
     public ServerLogic() throws IOException {
@@ -36,8 +43,12 @@ public class ServerLogic {
                         Packet1Connection p1 = (Packet1Connection) object;
                         System.out.println("p1 received");
                         // Give connection unique id
+                        int newId = getIdCounter();
+                        if (newId == 0) {
+                            return;
+                        }
                         Packet2ClientIdConfirmed p2 = new Packet2ClientIdConfirmed();
-                        p2.id = getIdCounter();
+                        p2.id = newId;
                         connections.put(p2.id, connection);
                         server.sendToTCP(connection.getID(), p2);
                         // Send new lobby state
