@@ -68,9 +68,12 @@ public class MenuScreen implements Screen {
         startButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                game.setClientNetwork(new NetworkMain(game));
                 LobbyScreen lobbyScreen = new LobbyScreen(game);
                 // Lobby screen is set
-                ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
+                if (game.getClientNetwork().getClientId() != 0) {
+                    ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
+                }
             }
         });
 
