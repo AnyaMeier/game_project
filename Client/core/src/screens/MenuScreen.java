@@ -20,6 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
+import network.NetworkMain;
 
 public class MenuScreen implements Screen {
     private final MyGdxGame game;
@@ -34,7 +35,6 @@ public class MenuScreen implements Screen {
 
     public MenuScreen(MyGdxGame game) {
         this.game = game;
-
         camera = new OrthographicCamera();
         viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
         camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
@@ -69,10 +69,8 @@ public class MenuScreen implements Screen {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 LobbyScreen lobbyScreen = new LobbyScreen(game);
-                // Screen is set when connection is confirmed
-                if (game.getClientNetwork().getClientId() != 0) {
-                    ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
-                }
+                // Lobby screen is set
+                ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
             }
         });
 

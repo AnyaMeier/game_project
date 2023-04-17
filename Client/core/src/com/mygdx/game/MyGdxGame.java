@@ -20,7 +20,6 @@ public class MyGdxGame extends Game {
         this.batch = new SpriteBatch();
         // Initialize moving animations
         MovingAnimations.createRunningAnimations();
-        this.clientNetwork = new NetworkMain(this);
         setScreen(new MenuScreen(this));
     }
 
@@ -30,6 +29,10 @@ public class MyGdxGame extends Game {
 
     public SpriteBatch getBatch() {
         return batch;
+    }
+
+    public void setClientNetwork(NetworkMain clientNetwork) {
+        this.clientNetwork = clientNetwork;
     }
 }
 
