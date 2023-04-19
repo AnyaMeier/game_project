@@ -9,7 +9,7 @@ import com.mygdx.game.MyGdxGame;
 public class DesktopLauncher {
 	public static void main (String[] arg) {
 		Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-		config.setTitle("My GDX Game");
+		config.setTitle("Spooky game");
 		new Lwjgl3Application(new MyGdxGame(), config);
 		Gdx.graphics.setWindowedMode(1440, 900);
 	}

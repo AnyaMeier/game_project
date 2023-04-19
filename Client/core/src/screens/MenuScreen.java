@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
@@ -36,7 +37,7 @@ public class MenuScreen implements Screen {
     public MenuScreen(MyGdxGame game) {
         this.game = game;
         camera = new OrthographicCamera();
-        viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
+        viewport = new FitViewport(1920, 1080, camera);
         camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
         stage = new Stage(viewport, game.getBatch());
 
@@ -107,9 +108,9 @@ public class MenuScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        viewport.update(width, height);
-        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
-        camera.update();
+        viewport.update(width, (int) (width * ((float) height / (float) width)));
+//        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
+//        camera.update();
     }
 
     @Override

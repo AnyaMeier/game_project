@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
@@ -45,7 +46,7 @@ public class LobbyScreen implements Screen {
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
         this.camera = new OrthographicCamera();
-        this.viewport = new StretchViewport(MyGdxGame.width, MyGdxGame.height, camera);
+        this.viewport = new FitViewport(1920, 1080, camera);
         this.camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
         this.stage = new Stage(viewport, game.getBatch());
 
@@ -159,9 +160,9 @@ public class LobbyScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        viewport.update(width, height);
-        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
-        camera.update();
+        viewport.update(width, (int) (width * ((float) height / (float) width)));
+//        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
+//        camera.update();
     }
 
     @Override
