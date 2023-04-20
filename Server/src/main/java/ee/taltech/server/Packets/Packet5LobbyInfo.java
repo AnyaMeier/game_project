@@ -1,7 +1,6 @@
-package Packets;
+package ee.taltech.server.Packets;
 
 import java.util.List;
-import java.util.Set;
 
 public class Packet5LobbyInfo extends Packet {
     public List<Integer> ids;

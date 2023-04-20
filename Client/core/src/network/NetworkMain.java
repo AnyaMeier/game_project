@@ -33,7 +33,7 @@ public class NetworkMain {
         Register.register(client);
 
         try {
-            client.connect(5000, "127.0.0.1", 54555, 54777);
+            client.connect(5000, "193.40.156.184", 8080, 8090);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Can not connect to server!");
             return;

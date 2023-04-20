@@ -1,4 +1,4 @@
-package Packets;
+package ee.taltech.server.Packets;
 
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryonet.EndPoint;
