@@ -1,7 +1,9 @@
-import Packets.*;
+package ee.taltech.server;
+
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.esotericsoftware.kryonet.Server;
+import ee.taltech.server.Packets.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -33,7 +35,7 @@ public class ServerLogic {
         server = new Server(1000000, 1000000);
         RegisterPacket.register(server);
         server.start();
-        server.bind(54555, 54777);
+        server.bind(8080, 8090);
 
 
 

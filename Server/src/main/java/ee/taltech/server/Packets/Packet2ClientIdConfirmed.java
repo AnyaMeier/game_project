@@ -1,4 +1,4 @@
-package Packets;
+package ee.taltech.server.Packets;
 
 public class Packet2ClientIdConfirmed extends Packet{
     public int id;

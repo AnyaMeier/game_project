@@ -1,3 +1,5 @@
+package ee.taltech.server;
+
 import java.io.IOException;
 
 public class Main {

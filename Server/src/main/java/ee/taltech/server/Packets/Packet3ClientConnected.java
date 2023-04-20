@@ -1,4 +1,4 @@
-package Packets;
+package ee.taltech.server.Packets;
 
 public class Packet3ClientConnected extends Packet {
     public int id;
