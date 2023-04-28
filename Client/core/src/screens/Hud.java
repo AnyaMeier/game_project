@@ -10,11 +10,8 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import com.mygdx.game.MyGdxGame;
 
 public class Hud implements Screen {
 
@@ -81,14 +78,14 @@ public class Hud implements Screen {
             }
         }
         layout.setText(font, String.valueOf(timeLimit));
-        font.draw(batchHUD, layout, (viewport.getWorldWidth() / 2) - (layout.width / 2), viewport.getWorldHeight() - 30);
+        font.draw(batchHUD, layout, (viewport.getWorldWidth() / 2) - (layout.width / 2), viewport.getWorldHeight() - 20);
 //        stage.act(delta);
 //        stage.draw();
     }
 
     @Override
     public void resize(int width, int height) {
-        stage.getViewport().update(width, height);
+        viewport.update(width, (int) (width * ((float) height / (float) width)));
     }
 
     @Override

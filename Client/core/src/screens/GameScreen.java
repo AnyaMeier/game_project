@@ -91,7 +91,7 @@ public class GameScreen implements Screen {
 
         // Lights
         batch.setProjectionMatrix(viewport.getCamera().combined);
-//        rayHandler.setCombinedMatrix(camera.combined.cpy().scl(PPM));
+        rayHandler.setCombinedMatrix(camera.combined.cpy().scl(PPM));
 
         orthogonalTiledMapRenderer.setView(camera);
         player.update();
@@ -99,9 +99,6 @@ public class GameScreen implements Screen {
         if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
             Gdx.app.exit();
         }
-
-        // HUD
-        // hud.update(Gdx.graphics.getDeltaTime());
     }
 
     private void cameraUpdate() {
