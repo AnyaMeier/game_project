@@ -59,7 +59,7 @@ public class TimeOutEndingScreen implements Screen {
         timeOut.setFontScale(2F, 2F);
         Label byeBye = new Label("goodbye...", skin);
         byeBye.setFontScale(2F, 2F);
-        Label tapToContinue = new Label("Tap anywhere to continue", skin);
+        Label tapToContinue = new Label("Click anywhere to continue", skin);
         tapToContinue.setFontScale(1.2F, 1.2F);
 
         timeOutTable.setWidth(stage.getWidth());
@@ -102,9 +102,9 @@ public class TimeOutEndingScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        viewport.update(width, height);
-        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
-        camera.update();
+        viewport.update(width, (int) (width * ((float) height / (float) width)));
+//        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
+//        camera.update();
     }
 
     @Override
