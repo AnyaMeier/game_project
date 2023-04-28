@@ -90,9 +90,10 @@ public class LobbyScreen implements Screen {
         readyGameButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                GameScreen gameScreen = new GameScreen(game);
+//                GameScreen gameScreen = new GameScreen(game);
                 if (game.getClientNetwork().getClientId() != 0) {
-                    ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
+                    readyGameButton.setDisabled(!readyGameButton.isDisabled());
+//                    ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
                 }
             }
         });
