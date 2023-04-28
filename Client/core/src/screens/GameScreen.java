@@ -96,6 +96,8 @@ public class GameScreen implements Screen {
         orthogonalTiledMapRenderer.setView(camera);
         player.update();
 
+        hud.update(Gdx.graphics.getDeltaTime());
+
         if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
             Gdx.app.exit();
         }
@@ -128,11 +130,8 @@ public class GameScreen implements Screen {
         int[] upperLayers = {5, 6, 7, 8, 9, 10};
         orthogonalTiledMapRenderer.render(floorLayer);
         orthogonalTiledMapRenderer.render(playerLayer);
+
         // render all the objects
-
-//        batch.setProjectionMatrix(hud.stage.getCamera().combined);
-//        hud.stage.getViewport().apply();
-
         batch.begin();
 
         // render other players
@@ -141,21 +140,20 @@ public class GameScreen implements Screen {
                 otherPlayer.render(batch);
             }
         }
+
         // render client player
         player.render(batch);
         batch.end();
         orthogonalTiledMapRenderer.render(upperLayers);
+
         // Lights
         rayHandler.render();
         // For debugging hitboxes
         // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
 
         // HUD
-        hud.getBatchHUD().begin();
-        hud.render(delta);
-        hud.getBatchHUD().end();
-//        batch.setProjectionMatrix(hud.stage.getCamera().combined);
-//        hud.stage.draw();
+        batch.setProjectionMatrix(hud.stage.getCamera().combined);
+        hud.stage.draw();
 
         if (hud.isTimeUp()) {
             game.setScreen(new TimeOutEndingScreen(game));
