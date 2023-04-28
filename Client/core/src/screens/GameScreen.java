@@ -75,7 +75,7 @@ public class GameScreen implements Screen {
         spriteLight.attachToBody(player.getBody());
 
         // HUD
-        this.hud = new Hud(batch);
+        this.hud = new Hud();
 
         // extra
         // this.viewport = new FitViewport(512, 512);
@@ -91,7 +91,7 @@ public class GameScreen implements Screen {
 
         // Lights
         batch.setProjectionMatrix(viewport.getCamera().combined);
-        rayHandler.setCombinedMatrix(camera.combined.cpy().scl(PPM));
+//        rayHandler.setCombinedMatrix(camera.combined.cpy().scl(PPM));
 
         orthogonalTiledMapRenderer.setView(camera);
         player.update();
@@ -101,7 +101,7 @@ public class GameScreen implements Screen {
         }
 
         // HUD
-        hud.update(Gdx.graphics.getDeltaTime());
+        // hud.update(Gdx.graphics.getDeltaTime());
     }
 
     private void cameraUpdate() {
@@ -126,30 +126,18 @@ public class GameScreen implements Screen {
         Gdx.gl.glClearColor((float) 0.5, (float) 0.5, (float) 0.5, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        // makes screen move with player
-        // correct speed can be set later
-
-        // if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-        //     viewport.getCamera().translate(20, 0, 0);
-        // }
-        // if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-        //     viewport.getCamera().translate(-20, 0, 0);
-        // }
-        // if (Gdx.input.isKeyPressed(Input.Keys.W)) {
-        //     viewport.getCamera().translate(0, 20, 0);
-        // }
-        // if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-        //     viewport.getCamera().translate(0, -20, 0);
-        // }
-        // viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        // float deltaTime = Gdx.graphics.getDeltaTime();
         int[] floorLayer = {0, 1, 2, 3};
         int[] playerLayer = {4};
         int[] upperLayers = {5, 6, 7, 8, 9, 10};
         orthogonalTiledMapRenderer.render(floorLayer);
         orthogonalTiledMapRenderer.render(playerLayer);
         // render all the objects
+
+//        batch.setProjectionMatrix(hud.stage.getCamera().combined);
+//        hud.stage.getViewport().apply();
+
         batch.begin();
+
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
@@ -166,8 +154,11 @@ public class GameScreen implements Screen {
         // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
 
         // HUD
-        batch.setProjectionMatrix(hud.stage.getCamera().combined);
-        hud.stage.draw();
+        hud.getBatchHUD().begin();
+        hud.render(delta);
+        hud.getBatchHUD().end();
+//        batch.setProjectionMatrix(hud.stage.getCamera().combined);
+//        hud.stage.draw();
 
         if (hud.isTimeUp()) {
             game.setScreen(new TimeOutEndingScreen(game));
