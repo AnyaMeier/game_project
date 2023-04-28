@@ -41,7 +41,6 @@ public class LobbyScreen implements Screen {
     private Table titleTable;
 
     private Table counterTable;
-
     int playersReady = 0;
 
     private List<Integer> players;
