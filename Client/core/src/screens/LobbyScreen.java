@@ -40,6 +40,9 @@ public class LobbyScreen implements Screen {
     private Table playerTable;
     private Table titleTable;
 
+    private Table counterTable;
+
+    int playersReady = 0;
 
     private List<Integer> players;
 
@@ -55,6 +58,7 @@ public class LobbyScreen implements Screen {
         this.buttonTable = new Table();
         this.playerTable = new Table();
         this.titleTable = new Table();
+        this.counterTable = new Table();
 
         this.players = new ArrayList<>();
     }
@@ -67,20 +71,23 @@ public class LobbyScreen implements Screen {
 
         Label title = new Label("Lobby", skin);
         title.setFontScale(4F, 4F);
+        Label playerCounter = new Label("Players ready: " + playersReady + "/4", skin);
+        playerCounter.setFontScale(2F, 2F);
 
         titleTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
         titleTable.setFillParent(true);
+        counterTable.setFillParent(true);
         playerTable.setFillParent(true);
         buttonTable.setFillParent(true);
 
 
-        TextButton startGameButton = new TextButton("Start", skin);
+        TextButton readyGameButton = new TextButton("Ready", skin);
         TextButton goBackButton = new TextButton("Back", skin);
 
-        startGameButton.getLabel().setFontScale(2F, 2F);
+        readyGameButton.getLabel().setFontScale(2F, 2F);
         goBackButton.getLabel().setFontScale(2F, 2F);
 
-        startGameButton.addListener(new ClickListener() {
+        readyGameButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 GameScreen gameScreen = new GameScreen(game);
@@ -105,12 +112,18 @@ public class LobbyScreen implements Screen {
         titleTable.row();
         titleTable.pad(90);
 
+
+        counterTable.add(playerCounter);
+        counterTable.row();
+        counterTable.align(Align.center | Align.top);
+        counterTable.pad(200);
+
+
         buttonTable.setWidth(stage.getWidth());
         buttonTable.align(Align.center | Align.bottom);
-
         buttonTable.pad(100);
 
-        buttonTable.add(startGameButton);
+        buttonTable.add(readyGameButton);
         buttonTable.row();
 
         buttonTable.add(goBackButton);
@@ -118,9 +131,10 @@ public class LobbyScreen implements Screen {
 
         playerTable.setWidth(stage.getWidth());
         playerTable.align(Align.center | Align.top);
-        playerTable.pad(200,0,0,0);
+        playerTable.pad(300, 0, 0, 0);
 
         stage.addActor(titleTable);
+        stage.addActor(counterTable);
         stage.addActor(playerTable);
         stage.addActor(buttonTable);
     }
