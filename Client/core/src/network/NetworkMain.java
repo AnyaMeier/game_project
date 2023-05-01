@@ -20,7 +20,7 @@ public class NetworkMain {
 
     // Default value of id that will be changed when connection is received
     private int clientId = 0;
-
+    private int playersReady = 0;
     private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
 
@@ -33,7 +33,7 @@ public class NetworkMain {
         Register.register(client);
 
         try {
-            client.connect(5000, "193.40.156.184", 8080, 8090);
+            client.connect(5000, "127.0.0.1", 8080, 8090);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Can not connect to server!");
             return;
@@ -53,6 +53,7 @@ public class NetworkMain {
                     } else if (object instanceof Packet5LobbyInfo) {
                         Packet5LobbyInfo p5 = (Packet5LobbyInfo) object;
                         playersInLobby = p5.ids;
+                        playersReady = p5.playersReady;
                     } else if (object instanceof Packet3ClientConnected) {
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
                         if (playerIdAndPlayerInstance.containsKey(p3.id)) {
@@ -82,6 +83,10 @@ public class NetworkMain {
         return playersInLobby;
     }
 
+    public int getPlayersReady() {
+        return playersReady;
+    }
+
     public void sendPlayerMovement(float x, float y, String animationMovement) {
         Packet3ClientConnected p3 = new Packet3ClientConnected();
         p3.id = clientId;
@@ -101,5 +106,11 @@ public class NetworkMain {
         playerIdAndPlayerInstance.clear();
         playersInLobby.clear();
         client.stop();
+    }
+
+    public void sendPlayerReadyStatus(boolean value) {
+        Packet6PlayerReady p6 = new Packet6PlayerReady();
+        p6.playerReady = value;
+        client.sendTCP(p6);
     }
 }

@@ -18,6 +18,7 @@ public class ServerLogic {
 
     private static Packet5LobbyInfo lobbyInfo = new Packet5LobbyInfo();
 
+
     public static int getIdCounter() {
         if (connections.size() <= 4) {
             for (int i = 1; i < 5; i++) {
@@ -36,7 +37,6 @@ public class ServerLogic {
         RegisterPacket.register(server);
         server.start();
         server.bind(8080, 8090);
-
 
 
         server.addListener(new Listener() {
@@ -69,6 +69,16 @@ public class ServerLogic {
                         server.sendToAllExceptTCP(connection.getID(), p4);
                         lobbyInfo.ids = new ArrayList<>(connections.keySet());
                         server.sendToAllTCP(lobbyInfo);
+                    } else if (object instanceof Packet6PlayerReady) {
+                        Packet6PlayerReady p6 = (Packet6PlayerReady) object;
+                        System.out.println("p6");
+                        if (p6.playerReady) {
+                            lobbyInfo.playersReady++;
+                            server.sendToAllTCP(lobbyInfo);
+                        } else {
+                            lobbyInfo.playersReady--;
+                            server.sendToAllTCP(lobbyInfo);
+                        }
                     }
                 }
             }
@@ -94,7 +104,8 @@ public class ServerLogic {
             }
         });
     }
+
     public boolean gameCanBeStarted() {
-        return 2 <= connections.size() && connections.size() <=4;
+        return 2 <= connections.size() && connections.size() <= 4;
     }
 }
