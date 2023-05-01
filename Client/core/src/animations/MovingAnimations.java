@@ -66,8 +66,8 @@ public class MovingAnimations {
         for (int i = 0; i < FRAME_COLS; i++) {
             runningRightSprites[rightIndex] = runningRightTR[0][i];
             runningLeftSprites[leftIndex] = runningLeftTR[0][i];
-            deathLeftSprites[leftIndex++] = deathLeftTR[0][i];
             deathRightSprites[rightIndex++] = deathRightTR[0][i];
+            deathLeftSprites[leftIndex++] = deathLeftTR[0][i];
         }
         int idleRightIndex = 0;
         int idleLeftIndex = 0;
