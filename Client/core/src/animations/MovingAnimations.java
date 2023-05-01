@@ -17,8 +17,8 @@ public class MovingAnimations {
 
     static Animation<TextureRegion> runningRightAnimation;
     static Animation<TextureRegion> runningLeftAnimation;
-    static Animation<TextureRegion> deathLeftAnimation;
     static Animation<TextureRegion> deathRightAnimation;
+    static Animation<TextureRegion> deathLeftAnimation;
     static Animation<TextureRegion> idleRightAnimation;
     static Animation<TextureRegion> idleLeftAnimation;
 
@@ -26,8 +26,8 @@ public class MovingAnimations {
         // It was all taken from LibGDX documentation.
         runningRightFrames = new Texture(Gdx.files.internal("Images/running_right_frames.png"));
         runningLeftFrames = new Texture(Gdx.files.internal("Images/running_left_frames.png"));
-        deathLeftFrames = new Texture(Gdx.files.internal("Images/left_death_frames.png"));
         deathRightFrames = new Texture(Gdx.files.internal("Images/right_death_frames.png"));
+        deathLeftFrames = new Texture(Gdx.files.internal("Images/left_death_frames.png"));
         idleRightFrames = new Texture(Gdx.files.internal("Images/idle_right_frames.png"));
         idleLeftFrames = new Texture(Gdx.files.internal("Images/idle_left_frames.png"));
 
@@ -39,12 +39,13 @@ public class MovingAnimations {
                 runningLeftFrames.getWidth() / FRAME_COLS,
                 runningLeftFrames.getHeight() / FRAME_ROWS);
 
-        TextureRegion[][] deathLeftTR = TextureRegion.split(deathLeftFrames,
-                deathLeftFrames.getWidth() / FRAME_COLS,
-                deathLeftFrames.getHeight() / FRAME_ROWS);
         TextureRegion[][] deathRightTR = TextureRegion.split(deathRightFrames,
                 deathRightFrames.getWidth() / FRAME_COLS,
                 deathRightFrames.getHeight() / FRAME_ROWS);
+
+        TextureRegion[][] deathLeftTR = TextureRegion.split(deathLeftFrames,
+                deathLeftFrames.getWidth() / FRAME_COLS,
+                deathLeftFrames.getHeight() / FRAME_ROWS);
 
         TextureRegion[][] idleRightTR = TextureRegion.split(idleRightFrames,
                 idleRightFrames.getWidth() / IDLE_FRAME_COLS,
@@ -56,15 +57,15 @@ public class MovingAnimations {
 
         TextureRegion[] runningRightSprites = new TextureRegion[FRAME_COLS];
         TextureRegion[] runningLeftSprites = new TextureRegion[FRAME_COLS];
-        TextureRegion[] deathLeftSprites = new TextureRegion[FRAME_COLS];
         TextureRegion[] deathRightSprites = new TextureRegion[FRAME_COLS];
+        TextureRegion[] deathLeftSprites = new TextureRegion[FRAME_COLS];
         TextureRegion[] idleRightSprites = new TextureRegion[IDLE_FRAME_COLS];
         TextureRegion[] idleLeftSprites = new TextureRegion[IDLE_FRAME_COLS];
         int rightIndex = 0;
         int leftIndex = 0;
         for (int i = 0; i < FRAME_COLS; i++) {
-            runningRightSprites[rightIndex++] = runningRightTR[0][i];
-            runningLeftSprites[leftIndex++] = runningLeftTR[0][i];
+            runningRightSprites[rightIndex] = runningRightTR[0][i];
+            runningLeftSprites[leftIndex] = runningLeftTR[0][i];
             deathLeftSprites[leftIndex++] = deathLeftTR[0][i];
             deathRightSprites[rightIndex++] = deathRightTR[0][i];
         }
@@ -77,8 +78,8 @@ public class MovingAnimations {
 
         runningRightAnimation = new Animation<TextureRegion>(0.1f, runningRightSprites);
         runningLeftAnimation = new Animation<TextureRegion>(0.1f, runningLeftSprites);
-        deathLeftAnimation = new Animation<TextureRegion>(0.1f, deathLeftSprites);
         deathRightAnimation = new Animation<TextureRegion>(0.1f, deathRightSprites);
+        deathLeftAnimation = new Animation<TextureRegion>(0.1f, deathLeftSprites);
         idleRightAnimation = new Animation<TextureRegion>(0.1f, idleRightSprites);
         idleLeftAnimation = new Animation<TextureRegion>(0.1f, idleLeftSprites);
     }
@@ -91,12 +92,12 @@ public class MovingAnimations {
         return runningLeftAnimation;
     }
 
-    public static Animation<TextureRegion> getDeathLeftAnimation() {
-        return deathLeftAnimation;
-    }
-
     public static Animation<TextureRegion> getDeathRightAnimation() {
         return deathRightAnimation;
+    }
+
+    public static Animation<TextureRegion> getDeathLeftAnimation() {
+        return deathLeftAnimation;
     }
 
     public static Animation<TextureRegion> getIdleRightAnimation() {
