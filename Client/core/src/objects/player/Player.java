@@ -19,6 +19,8 @@ public class Player extends GameEntity {
     private String isMoving = "no";
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
+    Animation<TextureRegion> deathRightAnimation;
+    Animation<TextureRegion> deathLeftAnimation;
     Animation<TextureRegion> idleRightAnimation;
     Animation<TextureRegion> idleLeftAnimation;
     TextureRegion currentSprite;
@@ -33,6 +35,8 @@ public class Player extends GameEntity {
         this.clientNetwork = clientNetwork;
         this.runningRightAnimation = MovingAnimations.getRunningRightAnimation();
         this.runningLeftAnimation = MovingAnimations.getRunningLeftAnimation();
+        this.deathRightAnimation = MovingAnimations.getDeathRightAnimation();
+        this.deathLeftAnimation = MovingAnimations.getDeathLeftAnimation();
         this.idleRightAnimation = MovingAnimations.getIdleRightAnimation();
         this.idleLeftAnimation = MovingAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
