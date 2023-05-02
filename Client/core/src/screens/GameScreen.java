@@ -75,7 +75,7 @@ public class GameScreen implements Screen {
         spriteLight.attachToBody(player.getBody());
 
         // HUD
-        this.hud = new Hud();
+        this.hud = new Hud(game);
 
         // extra
         // this.viewport = new FitViewport(512, 512);

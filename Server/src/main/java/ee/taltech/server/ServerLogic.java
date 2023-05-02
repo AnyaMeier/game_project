@@ -14,7 +14,10 @@ import java.util.Map;
 
 public class ServerLogic {
     // Hashmap for username and connection.
+    private Server server;
     private static HashMap<Integer, Connection> connections = new HashMap<>();
+
+    private CountdownTimer timer = new CountdownTimer(this);
 
     private static Map<Integer, Boolean> playersReadyStatus = new HashMap<>() {{
         put(1, false);
@@ -39,7 +42,6 @@ public class ServerLogic {
     }
 
     public ServerLogic() throws IOException {
-        Server server;
         server = new Server(1000000, 1000000);
         RegisterPacket.register(server);
         server.start();
@@ -110,11 +112,19 @@ public class ServerLogic {
                     server.sendToAllTCP(lobbyInfo);
                 }
             }
-        public void startMatch() {
-            Packet7MatchStart p7 = new Packet7MatchStart();
-            server.sendToAllTCP(p7);
-        }
         });
+    }
+
+    public void startMatch() {
+        Packet7MatchStart p7 = new Packet7MatchStart();
+        timer.startTimer();
+        server.sendToAllTCP(p7);
+    }
+
+    public void updateTime(int currentTime) {
+        Packet8Time p8 = new Packet8Time();
+        p8.time = currentTime;
+        server.sendToAllTCP(p8);
     }
 
     public int getNumberOfReadyPlayers() {
