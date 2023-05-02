@@ -9,7 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 public class Hud implements Screen {
@@ -28,7 +28,7 @@ public class Hud implements Screen {
     public Hud() {
         this.batchHUD = new SpriteBatch();
         this.camera = new OrthographicCamera();
-        this.viewport = new ScreenViewport(camera);
+        this.viewport = new ExtendViewport(350, 350, camera);
         this.stage = new Stage(viewport, batchHUD);
 
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
