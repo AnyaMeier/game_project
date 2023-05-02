@@ -24,6 +24,8 @@ public class NetworkMain {
     private int clientId = 0;
     private int playersReady = 0;
 
+    private int gameTime = 60;
+
     private boolean gameCanBeStarted = false;
     private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
@@ -37,7 +39,7 @@ public class NetworkMain {
         Register.register(client);
 
         try {
-            client.connect(5000, "193.40.156.184", 8080, 8090);
+            client.connect(5000, "127.0.0.1", 8080, 8090);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Can not connect to server!");
             return;
@@ -75,6 +77,9 @@ public class NetworkMain {
                         playerIdAndPlayerInstance.remove(p4.id);
                     } else if (object instanceof Packet7MatchStart) {
                         gameCanBeStarted = true;
+                    } else if (object instanceof Packet8Time) {
+                        Packet8Time p8 = (Packet8Time) object;
+                        gameTime = p8.time;
                     }
                 }
             }
@@ -93,6 +98,10 @@ public class NetworkMain {
         return playersReady;
     }
 
+    public int getGameTime() {
+        return gameTime;
+    }
+
     public boolean isGameCanBeStarted() {
         return gameCanBeStarted;
     }
@@ -107,7 +116,7 @@ public class NetworkMain {
     }
 
     public List<OtherPlayer> getListOfOtherPlayers() {
-        List<OtherPlayer> listOfOtherPlayers= new ArrayList<>();
+        List<OtherPlayer> listOfOtherPlayers = new ArrayList<>();
         listOfOtherPlayers.addAll(playerIdAndPlayerInstance.values());
         return listOfOtherPlayers;
     }

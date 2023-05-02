@@ -1,5 +1,6 @@
 package screens;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -11,9 +12,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.mygdx.game.MyGdxGame;
 
 public class Hud implements Screen {
-
+    private MyGdxGame game;
     private SpriteBatch batchHUD;
     public Stage stage;
     public Viewport viewport;
@@ -25,17 +27,14 @@ public class Hud implements Screen {
     private OrthographicCamera camera;
     private Table table;
 
-    public Hud() {
+    public Hud(MyGdxGame game) {
+        this.game = game;
         this.batchHUD = new SpriteBatch();
         this.camera = new OrthographicCamera();
         this.viewport = new ExtendViewport(350, 350, camera);
         this.stage = new Stage(viewport, batchHUD);
 
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
-
-        // time limit stuff
-        this.timeLimit = 60;
-        this.timeCount = 0;
 
         this.table = new Table();
         this.time = new Label(String.valueOf(timeLimit), skin);
@@ -54,16 +53,11 @@ public class Hud implements Screen {
     }
 
     public void update(float delta) {
-        timeCount += delta;
-        if (timeCount >= 1) {
-            if (timeLimit > 0) {
-                timeLimit--;
-                timeCount = 0;
-            } else {
-                timeUp = true;
-            }
-        }
+        timeLimit = game.getClientNetwork().getGameTime();
         time.setText(timeLimit);
+        if (timeLimit == 0) {
+            timeUp = true;
+        }
     }
 
     @Override
