@@ -1,12 +1,14 @@
 package network;
 
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import network.packet.*;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.mygdx.game.MyGdxGame;
 import objects.player.OtherPlayer;
-import screens.LobbyScreen;
+import screens.GameScreen;
 
 import java.io.IOException;
 import java.util.*;
@@ -21,6 +23,8 @@ public class NetworkMain {
     // Default value of id that will be changed when connection is received
     private int clientId = 0;
     private int playersReady = 0;
+
+    private boolean gameCanBeStarted = false;
     private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
 
@@ -69,6 +73,8 @@ public class NetworkMain {
                         Packet4ClientDisconnected p4 = (Packet4ClientDisconnected) object;
                         // remove player sprite
                         playerIdAndPlayerInstance.remove(p4.id);
+                    } else if (object instanceof Packet7MatchStart) {
+                        gameCanBeStarted = true;
                     }
                 }
             }
@@ -85,6 +91,10 @@ public class NetworkMain {
 
     public int getPlayersReady() {
         return playersReady;
+    }
+
+    public boolean isGameCanBeStarted() {
+        return gameCanBeStarted;
     }
 
     public void sendPlayerMovement(float x, float y, String animationMovement) {
@@ -111,6 +121,7 @@ public class NetworkMain {
     public void sendPlayerReadyStatus(boolean value) {
         Packet6PlayerReady p6 = new Packet6PlayerReady();
         p6.playerReady = value;
+        p6.id = clientId;
         client.sendTCP(p6);
     }
 }

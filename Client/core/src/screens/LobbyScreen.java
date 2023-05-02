@@ -176,6 +176,10 @@ public class LobbyScreen implements Screen {
         stage.act();
         stage.draw();
         updateTables();
+        if (game.getClientNetwork().isGameCanBeStarted()) {
+            GameScreen gameScreen = new GameScreen(game);
+            game.setScreen(gameScreen);
+        }
     }
 
     @Override
