@@ -18,10 +18,8 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
-import network.NetworkMain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +38,12 @@ public class LobbyScreen implements Screen {
     private Table playerTable;
     private Table titleTable;
 
+    private Table counterTable;
+    int playersReady = 0;
 
     private List<Integer> players;
+
+    Label playerCounterLabel;
 
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
@@ -55,6 +57,7 @@ public class LobbyScreen implements Screen {
         this.buttonTable = new Table();
         this.playerTable = new Table();
         this.titleTable = new Table();
+        this.counterTable = new Table();
 
         this.players = new ArrayList<>();
     }
@@ -67,25 +70,30 @@ public class LobbyScreen implements Screen {
 
         Label title = new Label("Lobby", skin);
         title.setFontScale(4F, 4F);
+        this.playerCounterLabel = new Label("Players ready: " + playersReady + "/4", skin);
+        playerCounterLabel.setFontScale(2F, 2F);
 
         titleTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
         titleTable.setFillParent(true);
+        counterTable.setFillParent(true);
         playerTable.setFillParent(true);
         buttonTable.setFillParent(true);
 
 
-        TextButton startGameButton = new TextButton("Start", skin);
+        TextButton readyGameButton = new TextButton("Ready", skin);
         TextButton goBackButton = new TextButton("Back", skin);
 
-        startGameButton.getLabel().setFontScale(2F, 2F);
+        readyGameButton.getLabel().setFontScale(2F, 2F);
         goBackButton.getLabel().setFontScale(2F, 2F);
 
-        startGameButton.addListener(new ClickListener() {
+        readyGameButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                GameScreen gameScreen = new GameScreen(game);
+//                GameScreen gameScreen = new GameScreen(game);
                 if (game.getClientNetwork().getClientId() != 0) {
-                    ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
+                    game.getClientNetwork().sendPlayerReadyStatus(!readyGameButton.isDisabled());
+                    readyGameButton.setDisabled(!readyGameButton.isDisabled());
+//                    ((Game) Gdx.app.getApplicationListener()).setScreen(gameScreen);
                 }
             }
         });
@@ -105,12 +113,18 @@ public class LobbyScreen implements Screen {
         titleTable.row();
         titleTable.pad(90);
 
+
+        counterTable.add(playerCounterLabel);
+        counterTable.row();
+        counterTable.align(Align.center | Align.top);
+        counterTable.pad(200);
+
+
         buttonTable.setWidth(stage.getWidth());
         buttonTable.align(Align.center | Align.bottom);
-
         buttonTable.pad(100);
 
-        buttonTable.add(startGameButton);
+        buttonTable.add(readyGameButton);
         buttonTable.row();
 
         buttonTable.add(goBackButton);
@@ -118,15 +132,17 @@ public class LobbyScreen implements Screen {
 
         playerTable.setWidth(stage.getWidth());
         playerTable.align(Align.center | Align.top);
-        playerTable.pad(200,0,0,0);
+        playerTable.pad(300, 0, 0, 0);
 
         stage.addActor(titleTable);
+        stage.addActor(counterTable);
         stage.addActor(playerTable);
         stage.addActor(buttonTable);
     }
 
     private void updatePlayers() {
         players = game.getClientNetwork().getPlayersInLobby();
+        playersReady = game.getClientNetwork().getPlayersReady();
     }
 
     private Label makePlayerLabel(int id) {
@@ -135,7 +151,7 @@ public class LobbyScreen implements Screen {
         return playerIdLabel;
     }
 
-    private void updateTable() {
+    private void updateTables() {
         updatePlayers();
         // Get player id onto lobby screen
         if (!players.isEmpty()) {
@@ -146,6 +162,10 @@ public class LobbyScreen implements Screen {
                 playerTable.row();
             }
         }
+        counterTable.clear();
+        this.playerCounterLabel.setText("Players ready: " + playersReady + "/4");
+        counterTable.add(playerCounterLabel);
+        counterTable.row();
     }
 
 
@@ -155,7 +175,11 @@ public class LobbyScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         stage.act();
         stage.draw();
-        updateTable();
+        updateTables();
+        if (game.getClientNetwork().isGameCanBeStarted()) {
+            GameScreen gameScreen = new GameScreen(game);
+            game.setScreen(gameScreen);
+        }
     }
 
     @Override

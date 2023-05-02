@@ -7,16 +7,24 @@ import ee.taltech.server.Packets.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Map;
 
 
 public class ServerLogic {
     // Hashmap for username and connection.
     private static HashMap<Integer, Connection> connections = new HashMap<>();
 
-    private static int idCounter = 0;
+    private static Map<Integer, Boolean> playersReadyStatus = new HashMap<>() {{
+        put(1, false);
+        put(2, false);
+        put(3, false);
+        put(4, false);
+    }};
 
     private static Packet5LobbyInfo lobbyInfo = new Packet5LobbyInfo();
+
 
     public static int getIdCounter() {
         if (connections.size() <= 4) {
@@ -36,7 +44,6 @@ public class ServerLogic {
         RegisterPacket.register(server);
         server.start();
         server.bind(8080, 8090);
-
 
 
         server.addListener(new Listener() {
@@ -69,6 +76,15 @@ public class ServerLogic {
                         server.sendToAllExceptTCP(connection.getID(), p4);
                         lobbyInfo.ids = new ArrayList<>(connections.keySet());
                         server.sendToAllTCP(lobbyInfo);
+                    } else if (object instanceof Packet6PlayerReady) {
+                        Packet6PlayerReady p6 = (Packet6PlayerReady) object;
+                        playersReadyStatus.put(p6.id, p6.playerReady);
+                        int numberOfReadyPlayers = getNumberOfReadyPlayers();
+                        if (numberOfReadyPlayers == 4) {
+                            startMatch();
+                        }
+                        lobbyInfo.playersReady = numberOfReadyPlayers;
+                        server.sendToAllTCP(lobbyInfo);
                     }
                 }
             }
@@ -86,15 +102,23 @@ public class ServerLogic {
                 }
                 if (disconnectedClientId != 0) {
                     p4.id = disconnectedClientId;
+                    playersReadyStatus.put(p4.id, false);
+                    lobbyInfo.playersReady = getNumberOfReadyPlayers();
                     server.sendToAllExceptTCP(connection.getID(), p4);
                     connections.remove(p4.id);
                     lobbyInfo.ids = new ArrayList<>(connections.keySet());
                     server.sendToAllTCP(lobbyInfo);
                 }
             }
+        public void startMatch() {
+            Packet7MatchStart p7 = new Packet7MatchStart();
+            server.sendToAllTCP(p7);
+        }
         });
     }
-    public boolean gameCanBeStarted() {
-        return 2 <= connections.size() && connections.size() <=4;
+
+    public int getNumberOfReadyPlayers() {
+        return Collections.frequency(playersReadyStatus.values(), true);
     }
+
 }
