@@ -435,7 +435,7 @@
   <object id="130" name="Player 8" x="1056" y="608" width="20.875" height="31.8877"/>
   <object id="131" name="Player 9" x="1024" y="672" width="20.875" height="31.8877"/>
   <object id="132" name="Player 10" x="1120" y="672" width="20.875" height="31.8877"/>
-  <object id="14" name="Murderer" x="1536" y="2048" width="20" height="32"/>
+  <object id="14" name="Murderer" x="1536" y="2035.55" width="31.8182" height="44.4545"/>
  </objectgroup>
  <layer id="7" name="Trees behind 1" width="120" height="100">
   <data encoding="csv">
