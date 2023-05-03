@@ -13,9 +13,10 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
+import objects.client_player.ClientMurderer;
+import objects.client_player.ClientSurvivor;
 import screens.GameScreen;
 import com.badlogic.gdx.physics.box2d.Shape;
-import objects.player.Player;
 
 import java.util.Map;
 
@@ -46,6 +47,8 @@ public class TiledMapHelper {
     }
 
     private void parseMapObjects(MapObjects mapObjects) {
+        String playerBodyName = findPlayerBodyName();
+
         for (MapObject mapObject : mapObjects) {
 
             if (mapObject instanceof PolygonMapObject) {
@@ -57,13 +60,17 @@ public class TiledMapHelper {
 
                 if (rectangleName.equals(findPlayerBodyName())) {
                     Body body = BodyHelperService.createBody(
-                    rectangle.getX() + rectangle.getWidth() / 2,
-                    rectangle.getY() + rectangle.getHeight() / 2,
-                    rectangle.getWidth(),
-                    rectangle.getHeight(),
-                    false,
-                    gameScreen.getWorld());
-                    gameScreen.setPlayer(new Player(rectangle.getWidth(), rectangle.getHeight(), body, clientNetwork));
+                            rectangle.getX() + rectangle.getWidth() / 2,
+                            rectangle.getY() + rectangle.getHeight() / 2,
+                            rectangle.getWidth(),
+                            rectangle.getHeight(),
+                            false,
+                            gameScreen.getWorld());
+                    if (playerBodyName.equals("Murderer")) {
+                        gameScreen.setPlayer(new ClientMurderer(rectangle.getWidth(), rectangle.getHeight(), body, clientNetwork));
+                    } else {
+                        gameScreen.setPlayer(new ClientSurvivor(rectangle.getWidth(), rectangle.getHeight(), body, clientNetwork));
+                    }
                 }
             }
         }

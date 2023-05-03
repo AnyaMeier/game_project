@@ -1,13 +1,11 @@
-package objects.murderer;
+package objects.other_players;
 
 import animations.MurdererMovementAnimations;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-public class OtherMurderer {
-    private float x, y;
-
+public class OtherMurderer  extends OtherPlayer {
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
     Animation<TextureRegion> idleRightAnimation;
@@ -15,12 +13,8 @@ public class OtherMurderer {
     TextureRegion currentSprite;
     float stateTime;
 
-    private String animationMovement;
-
     public OtherMurderer(float x, float y, String animationMovement) {
-        this.x = x;
-        this.y = y;
-        this.animationMovement = animationMovement;
+        super(x, y, animationMovement);
         this.runningRightAnimation = MurdererMovementAnimations.getRunningRightAnimation();
         this.runningLeftAnimation = MurdererMovementAnimations.getRunningLeftAnimation();
         this.idleRightAnimation = MurdererMovementAnimations.getIdleRightAnimation();
@@ -28,27 +22,7 @@ public class OtherMurderer {
         this.stateTime = 0f;
     }
 
-    public void setX(float x) {
-        this.x = x;
-    }
-
-    public void setY(float y) {
-        this.y = y;
-    }
-
-    public void setAnimationMovement(String animationMovement) {
-        this.animationMovement = animationMovement;
-    }
-
-    public float getX() {
-        return x;
-    }
-
-    public float getY() {
-        return y;
-    }
-
-
+    @Override
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
         switch (animationMovement) {
@@ -60,11 +34,11 @@ public class OtherMurderer {
                 currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 48, y - 48);
                 break;
-            case ("idleRight"):
+            case "idleRight":
                 currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 48, y - 48);
                 break;
-            case ("idleLeft"):
+            case "idleLeft":
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 48, y - 48);
                 break;

@@ -1,26 +1,22 @@
-package objects.player;
+package objects.client_player;
 
-import animations.MovingAnimations;
+import animations.MurdererMovementAnimations;
 import network.NetworkMain;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.physics.box2d.Body;
-import objects.GameEntity;
 
 import static helper.Constants.PPM;
 
-public class Player extends GameEntity {
+public class ClientMurderer extends ClientPlayer {
     private String direction = "right";
     private String lastDirection = "right";
     private String isMoving = "no";
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
-    Animation<TextureRegion> deathRightAnimation;
-    Animation<TextureRegion> deathLeftAnimation;
     Animation<TextureRegion> idleRightAnimation;
     Animation<TextureRegion> idleLeftAnimation;
     TextureRegion currentSprite;
@@ -29,16 +25,14 @@ public class Player extends GameEntity {
 
     private NetworkMain clientNetwork;
 
-    public Player(float width, float height, Body body, NetworkMain clientNetwork) {
+    public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
         this.speed = 400;
         this.clientNetwork = clientNetwork;
-        this.runningRightAnimation = MovingAnimations.getRunningRightAnimation();
-        this.runningLeftAnimation = MovingAnimations.getRunningLeftAnimation();
-        this.deathRightAnimation = MovingAnimations.getDeathRightAnimation();
-        this.deathLeftAnimation = MovingAnimations.getDeathLeftAnimation();
-        this.idleRightAnimation = MovingAnimations.getIdleRightAnimation();
-        this.idleLeftAnimation = MovingAnimations.getIdleLeftAnimation();
+        this.runningRightAnimation = MurdererMovementAnimations.getRunningRightAnimation();
+        this.runningLeftAnimation = MurdererMovementAnimations.getRunningLeftAnimation();
+        this.idleRightAnimation = MurdererMovementAnimations.getIdleRightAnimation();
+        this.idleLeftAnimation = MurdererMovementAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
     }
 
@@ -89,11 +83,11 @@ public class Player extends GameEntity {
                 currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x, y, 40, 40);
                 break;
-            case ("idleRight"):
+            case "idleRight":
                 currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x, y, 40, 40);
                 break;
-            case ("idleLeft"):
+            case "idleLeft":
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x, y, 40, 40);
                 break;

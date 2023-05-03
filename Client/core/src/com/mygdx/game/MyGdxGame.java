@@ -1,6 +1,8 @@
 package com.mygdx.game;
 
+import animations.KillingAnimations;
 import animations.MovingAnimations;
+import animations.MurdererMovementAnimations;
 import network.NetworkMain;
 import com.badlogic.gdx.*;
 
@@ -20,6 +22,8 @@ public class MyGdxGame extends Game {
         this.batch = new SpriteBatch();
         // Initialize moving animations
         MovingAnimations.createRunningAnimations();
+        KillingAnimations.createKillingAnimations();
+        MurdererMovementAnimations.createRunningAnimations();
         setScreen(new MenuScreen(this));
     }
 

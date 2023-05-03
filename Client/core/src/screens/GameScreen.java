@@ -1,6 +1,5 @@
 package screens;
 
-import animations.MovingAnimations;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -19,8 +18,9 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
-import objects.player.OtherPlayer;
-import objects.player.Player;
+import objects.client_player.ClientPlayer;
+import objects.other_players.OtherPlayer;
+import objects.other_players.OtherSurvivor;
 
 import static helper.Constants.PPM;
 
@@ -39,7 +39,7 @@ public class GameScreen implements Screen {
     private TiledMapHelper tiledMapHelper;
 
     // game objects
-    private Player player;
+    private ClientPlayer clientPlayer;
 
     private NetworkMain clientNetwork;
 
@@ -72,7 +72,7 @@ public class GameScreen implements Screen {
 
         spriteLight = new PointLight(rayHandler, 50, Color.WHITE, 6, 0, 0);
         spriteLight.setSoftnessLength(5f);
-        spriteLight.attachToBody(player.getBody());
+        spriteLight.attachToBody(clientPlayer.getBody());
 
         // HUD
         this.hud = new Hud(game);
@@ -94,7 +94,7 @@ public class GameScreen implements Screen {
         rayHandler.setCombinedMatrix(camera.combined.cpy().scl(PPM));
 
         orthogonalTiledMapRenderer.setView(camera);
-        player.update();
+        clientPlayer.update();
 
         hud.update(Gdx.graphics.getDeltaTime());
 
@@ -105,8 +105,8 @@ public class GameScreen implements Screen {
 
     private void cameraUpdate() {
         Vector3 position = camera.position;
-        position.x = Math.round(player.getBody().getPosition().x * PPM * 10) / 10f;
-        position.y = Math.round(player.getBody().getPosition().y * PPM * 10) / 10f;
+        position.x = Math.round(clientPlayer.getBody().getPosition().x * PPM * 10) / 10f;
+        position.y = Math.round(clientPlayer.getBody().getPosition().y * PPM * 10) / 10f;
         camera.position.set(position);
         camera.update();
     }
@@ -142,7 +142,7 @@ public class GameScreen implements Screen {
         }
 
         // render client player
-        player.render(batch);
+        clientPlayer.render(batch);
         batch.end();
         orthogonalTiledMapRenderer.render(upperLayers);
 
@@ -184,8 +184,8 @@ public class GameScreen implements Screen {
         return world;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
+    public void setPlayer(ClientPlayer clientSurvivor) {
+        this.clientPlayer = clientSurvivor;
     }
 
     @Override

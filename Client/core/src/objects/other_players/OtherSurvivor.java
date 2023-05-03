@@ -1,4 +1,4 @@
-package objects.player;
+package objects.other_players;
 
 
 import animations.MovingAnimations;
@@ -9,8 +9,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 
-public class OtherPlayer {
-    private float x, y;
+public class OtherSurvivor extends OtherPlayer {
 
     Animation<TextureRegion> runningRightAnimation;
     Animation<TextureRegion> runningLeftAnimation;
@@ -21,12 +20,8 @@ public class OtherPlayer {
     TextureRegion currentSprite;
     float stateTime;
 
-    private String animationMovement;
-
-    public OtherPlayer(float x, float y, String animationMovement) {
-        this.x = x;
-        this.y = y;
-        this.animationMovement = animationMovement;
+    public OtherSurvivor(float x, float y, String animationMovement) {
+        super(x, y, animationMovement);
         this.runningRightAnimation = MovingAnimations.getRunningRightAnimation();
         this.runningLeftAnimation = MovingAnimations.getRunningLeftAnimation();
         this.deathRightAnimation = MovingAnimations.getDeathRightAnimation();
@@ -36,27 +31,7 @@ public class OtherPlayer {
         this.stateTime = 0f;
     }
 
-    public void setX(float x) {
-        this.x = x;
-    }
-
-    public void setY(float y) {
-        this.y = y;
-    }
-
-    public void setAnimationMovement(String animationMovement) {
-        this.animationMovement = animationMovement;
-    }
-
-    public float getX() {
-        return x;
-    }
-
-    public float getY() {
-        return y;
-    }
-
-
+    @Override
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
         switch (animationMovement) {
@@ -68,11 +43,11 @@ public class OtherPlayer {
                 currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 19, y - 19, 40, 40);
                 break;
-            case ("idleRight"):
+            case "idleRight":
                 currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 19, y - 19, 40, 40);
                 break;
-            case ("idleLeft"):
+            case "idleLeft":
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 19, y - 19, 40, 40);
                 break;
