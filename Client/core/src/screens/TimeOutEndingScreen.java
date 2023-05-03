@@ -43,6 +43,7 @@ public class TimeOutEndingScreen implements Screen {
 
         textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
         skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
+        game.getClientNetwork().disconnectPlayer();
     }
 
     @Override
