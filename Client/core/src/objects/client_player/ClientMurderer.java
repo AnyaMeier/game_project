@@ -91,7 +91,6 @@ public class ClientMurderer extends ClientPlayer {
     @Override
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
-        attackTime += Gdx.graphics.getDeltaTime();
 
 
         x = body.getPosition().x * PPM - 48;
@@ -115,12 +114,14 @@ public class ClientMurderer extends ClientPlayer {
                 batch.draw(currentSprite, x, y);
                 break;
             case "swingRight":
-                currentSprite = killingRightAnimation.getKeyFrame(attackTime, true);
-                batch.draw(currentSprite, x, y);
+                attackTime += Gdx.graphics.getDeltaTime();
+                currentSprite = killingRightAnimation.getKeyFrame(attackTime, false);
+                batch.draw(currentSprite, x - 2, y - 7);
                 break;
             case "swingLeft":
-                currentSprite = killingLeftAnimation.getKeyFrame(attackTime, true);
-                batch.draw(currentSprite, x, y);
+                attackTime += Gdx.graphics.getDeltaTime();
+                currentSprite = killingLeftAnimation.getKeyFrame(attackTime, false);
+                batch.draw(currentSprite, x + 9, y - 8);
                 break;
         }
     }
@@ -166,9 +167,11 @@ public class ClientMurderer extends ClientPlayer {
     }
 
     private void isAttacking() {
-        if (attackTime > 0.9f) {
+        if (killingRightAnimation.isAnimationFinished(attackTime )
+                || killingLeftAnimation.isAnimationFinished(attackTime)) {
             attackTime = 0;
             isAttacking = false;
+            isMoving = "no";
         }
     }
 }
