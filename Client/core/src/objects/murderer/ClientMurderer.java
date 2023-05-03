@@ -1,0 +1,131 @@
+package objects.murderer;
+
+import animations.MurdererMovementAnimations;
+import network.NetworkMain;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.physics.box2d.Body;
+import objects.GameEntity;
+
+import static helper.Constants.PPM;
+
+public class ClientMurderer extends GameEntity {
+    private String direction = "right";
+    private String lastDirection = "right";
+    private String isMoving = "no";
+    Animation<TextureRegion> runningRightAnimation;
+    Animation<TextureRegion> runningLeftAnimation;
+    Animation<TextureRegion> idleRightAnimation;
+    Animation<TextureRegion> idleLeftAnimation;
+    TextureRegion currentSprite;
+    private String animationMovement;
+    float stateTime;
+
+    private NetworkMain clientNetwork;
+
+    public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
+        super(width, height, body);
+        this.speed = 400;
+        this.clientNetwork = clientNetwork;
+        this.runningRightAnimation = MurdererMovementAnimations.getRunningRightAnimation();
+        this.runningLeftAnimation = MurdererMovementAnimations.getRunningLeftAnimation();
+        this.idleRightAnimation = MurdererMovementAnimations.getIdleRightAnimation();
+        this.idleLeftAnimation = MurdererMovementAnimations.getIdleLeftAnimation();
+        this.stateTime = 0f;
+    }
+
+    @Override
+    public void update() {
+        x = body.getPosition().x * PPM;
+        y = body.getPosition().y * PPM;
+        if (isMoving.equals("yes")) {
+            switch (direction) {
+                case "right":
+                    animationMovement = "runningRight";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+                case "left":
+                    animationMovement = "runningLeft";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+            }
+        }
+        if (isMoving.equals("no")) {
+            switch (direction) {
+                case "right":
+                    animationMovement = "idleRight";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+                case "left":
+                    animationMovement = "idleLeft";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+            }
+        }
+        checkUserInput();
+    }
+
+    @Override
+    public void render(SpriteBatch batch) {
+        stateTime += Gdx.graphics.getDeltaTime();
+
+        x = body.getPosition().x * PPM - 19;
+        y = body.getPosition().y * PPM - 19;
+
+        switch (animationMovement) {
+            case "runningRight":
+                currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case "runningLeft":
+                currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case ("idleRight"):
+                currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case ("idleLeft"):
+                currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+        }
+    }
+
+
+    private void checkUserInput() {
+        velX = 0;
+        velY = 0;
+        if (Gdx.input.isKeyPressed(Input.Keys.D)) {
+            direction = "right";
+            isMoving = "yes";
+            lastDirection = direction;
+            velX = 1;
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.A)) {
+            direction = "left";
+            isMoving = "yes";
+            lastDirection = direction;
+            velX = -1;
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.W)) {
+            direction = lastDirection;
+            isMoving = "yes";
+            velY = 1;
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.S)) {
+            direction = lastDirection;
+            isMoving = "yes";
+            velY = -1;
+        }
+        if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
+            isMoving = "no";
+        }
+
+        body.setLinearVelocity(velX * speed * Gdx.graphics.getDeltaTime(),
+                velY * speed * Gdx.graphics.getDeltaTime());
+    }
+}
