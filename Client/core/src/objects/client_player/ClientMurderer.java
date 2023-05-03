@@ -28,7 +28,7 @@ public class ClientMurderer extends ClientPlayer {
 
     private boolean isAttacking = false;
 
-
+    private float attackTime = 0f;
     private NetworkMain clientNetwork;
 
     public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
@@ -61,6 +61,7 @@ public class ClientMurderer extends ClientPlayer {
                     clientNetwork.sendPlayerMovement(x, y, animationMovement);
                     break;
             }
+            isAttacking();
         } else if (isMoving.equals("yes")) {
             switch (direction) {
                 case "right":
@@ -90,6 +91,8 @@ public class ClientMurderer extends ClientPlayer {
     @Override
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
+        attackTime += Gdx.graphics.getDeltaTime();
+
 
         x = body.getPosition().x * PPM - 48;
         y = body.getPosition().y * PPM - 20;
@@ -112,11 +115,11 @@ public class ClientMurderer extends ClientPlayer {
                 batch.draw(currentSprite, x, y);
                 break;
             case "swingRight":
-                currentSprite = killingRightAnimation.getKeyFrame(stateTime, true);
+                currentSprite = killingRightAnimation.getKeyFrame(attackTime, true);
                 batch.draw(currentSprite, x, y);
                 break;
             case "swingLeft":
-                currentSprite = killingLeftAnimation.getKeyFrame(stateTime, true);
+                currentSprite = killingLeftAnimation.getKeyFrame(attackTime, true);
                 batch.draw(currentSprite, x, y);
                 break;
         }
@@ -152,7 +155,6 @@ public class ClientMurderer extends ClientPlayer {
             if (Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
                 direction = lastDirection;
                 isAttacking = true;
-                murdererAttack();
             }
             if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
                 isMoving = "no";
@@ -163,12 +165,10 @@ public class ClientMurderer extends ClientPlayer {
                 velY * speed * Gdx.graphics.getDeltaTime());
     }
 
-    private void murdererAttack() {
-        float animationTime = 0;
-        while (animationTime < 3) {
-            animationTime += Gdx.graphics.getDeltaTime();
+    private void isAttacking() {
+        if (attackTime > 0.9f) {
+            attackTime = 0;
+            isAttacking = false;
         }
-        isAttacking = false;
     }
-
 }
