@@ -28,19 +28,19 @@ public class OtherMurderer  extends OtherPlayer {
         switch (animationMovement) {
             case "runningRight":
                 currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 48, y - 48);
+                batch.draw(currentSprite, x - 48, y - 20);
                 break;
             case "runningLeft":
                 currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 48, y - 48);
+                batch.draw(currentSprite, x - 48, y - 20);
                 break;
             case "idleRight":
                 currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 48, y - 48);
+                batch.draw(currentSprite, x - 48, y - 20);
                 break;
             case "idleLeft":
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 48, y - 48);
+                batch.draw(currentSprite, x - 48, y - 20);
                 break;
         }
     }

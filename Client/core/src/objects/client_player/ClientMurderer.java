@@ -71,25 +71,25 @@ public class ClientMurderer extends ClientPlayer {
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
 
-        x = body.getPosition().x * PPM - 19;
-        y = body.getPosition().y * PPM - 19;
+        x = body.getPosition().x * PPM - 48;
+        y = body.getPosition().y * PPM - 20;
 
         switch (animationMovement) {
             case "runningRight":
                 currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x, y, 40, 40);
+                batch.draw(currentSprite, x, y);
                 break;
             case "runningLeft":
                 currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x, y, 40, 40);
+                batch.draw(currentSprite, x, y);
                 break;
             case "idleRight":
                 currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x, y, 40, 40);
+                batch.draw(currentSprite, x, y);
                 break;
             case "idleLeft":
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x, y, 40, 40);
+                batch.draw(currentSprite, x, y);
                 break;
         }
     }
