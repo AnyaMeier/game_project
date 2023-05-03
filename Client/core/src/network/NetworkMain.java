@@ -1,14 +1,13 @@
 package network;
 
-import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Gdx;
 import network.packet.*;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.mygdx.game.MyGdxGame;
-import objects.player.OtherPlayer;
-import screens.GameScreen;
+import objects.other_players.OtherMurderer;
+import objects.other_players.OtherPlayer;
+import objects.other_players.OtherSurvivor;
 
 import java.io.IOException;
 import java.util.*;
@@ -69,7 +68,12 @@ public class NetworkMain {
                             player.setY(p3.y);
                             player.setAnimationMovement(p3.animationMovement);
                         } else {
-                            OtherPlayer player = new OtherPlayer(p3.x, p3.y, p3.animationMovement);
+                            OtherPlayer player;
+                            if (p3.id == 4) {
+                                player = new OtherMurderer(p3.x, p3.y, p3.animationMovement);
+                            } else {
+                                player = new OtherSurvivor(p3.x, p3.y, p3.animationMovement);
+                            }
                             playerIdAndPlayerInstance.put(p3.id, player);
                         }
                     } else if (object instanceof Packet4ClientDisconnected) {
@@ -118,9 +122,9 @@ public class NetworkMain {
     }
 
     public List<OtherPlayer> getListOfOtherPlayers() {
-        List<OtherPlayer> listOfOtherPlayers = new ArrayList<>();
-        listOfOtherPlayers.addAll(playerIdAndPlayerInstance.values());
-        return listOfOtherPlayers;
+        List<OtherPlayer> listOfOtherSurvivors = new ArrayList<>();
+        listOfOtherSurvivors.addAll(playerIdAndPlayerInstance.values());
+        return listOfOtherSurvivors;
     }
 
     public void disconnectPlayer() {
