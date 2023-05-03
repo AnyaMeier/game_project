@@ -20,7 +20,6 @@ import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
 import objects.client_player.ClientPlayer;
 import objects.other_players.OtherPlayer;
-import objects.other_players.OtherSurvivor;
 
 import static helper.Constants.PPM;
 

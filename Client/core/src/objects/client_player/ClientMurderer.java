@@ -19,9 +19,15 @@ public class ClientMurderer extends ClientPlayer {
     Animation<TextureRegion> runningLeftAnimation;
     Animation<TextureRegion> idleRightAnimation;
     Animation<TextureRegion> idleLeftAnimation;
+    Animation<TextureRegion> killingRightAnimation;
+    Animation<TextureRegion> killingLeftAnimation;
+
     TextureRegion currentSprite;
     private String animationMovement;
-    float stateTime;
+    private float stateTime;
+
+    private boolean isAttacking = false;
+
 
     private NetworkMain clientNetwork;
 
@@ -51,8 +57,7 @@ public class ClientMurderer extends ClientPlayer {
                     clientNetwork.sendPlayerMovement(x, y, animationMovement);
                     break;
             }
-        }
-        if (isMoving.equals("no")) {
+        } else if (isMoving.equals("no")) {
             switch (direction) {
                 case "right":
                     animationMovement = "idleRight";
@@ -91,6 +96,14 @@ public class ClientMurderer extends ClientPlayer {
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x, y);
                 break;
+            case "swingRight":
+                currentSprite = killingRightAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y);
+                break;
+            case "swingLeft":
+                currentSprite = killingLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y);
+                break;
         }
     }
 
@@ -98,33 +111,49 @@ public class ClientMurderer extends ClientPlayer {
     private void checkUserInput() {
         velX = 0;
         velY = 0;
-        if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            direction = "right";
-            isMoving = "yes";
-            lastDirection = direction;
-            velX = 1;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            direction = "left";
-            isMoving = "yes";
-            lastDirection = direction;
-            velX = -1;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.W)) {
-            direction = lastDirection;
-            isMoving = "yes";
-            velY = 1;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-            direction = lastDirection;
-            isMoving = "yes";
-            velY = -1;
-        }
-        if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
-            isMoving = "no";
+        if (!isAttacking) {
+            if (Gdx.input.isKeyPressed(Input.Keys.D)) {
+                direction = "right";
+                isMoving = "yes";
+                lastDirection = direction;
+                velX = 1;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.A)) {
+                direction = "left";
+                isMoving = "yes";
+                lastDirection = direction;
+                velX = -1;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.W)) {
+                direction = lastDirection;
+                isMoving = "yes";
+                velY = 1;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.S)) {
+                direction = lastDirection;
+                isMoving = "yes";
+                velY = -1;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
+                direction = lastDirection;
+                isAttacking = true;
+                murdererAttack();
+            }
+            if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
+                isMoving = "no";
+            }
         }
 
         body.setLinearVelocity(velX * speed * Gdx.graphics.getDeltaTime(),
                 velY * speed * Gdx.graphics.getDeltaTime());
     }
+
+    private void murdererAttack() {
+        float animationTime = 0;
+        while (animationTime < 3) {
+            animationTime += Gdx.graphics.getDeltaTime();
+        }
+        isAttacking = false;
+    }
+
 }
