@@ -39,7 +39,8 @@ public class NetworkMain {
         Register.register(client);
 
         try {
-            client.connect(5000, "193.40.156.184", 8080, 8090);
+            //"193.40.156.184"
+            client.connect(5000, "127.0.0.1", 8080, 8090);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Can not connect to server!");
             return;
@@ -76,6 +77,7 @@ public class NetworkMain {
                         // remove player sprite
                         playerIdAndPlayerInstance.remove(p4.id);
                     } else if (object instanceof Packet7MatchStart) {
+                        gameTime = 60;
                         gameCanBeStarted = true;
                     } else if (object instanceof Packet8Time) {
                         Packet8Time p8 = (Packet8Time) object;

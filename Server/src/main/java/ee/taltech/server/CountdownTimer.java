@@ -4,7 +4,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class CountdownTimer {
-    private static int interval = 60;
+    private static int interval;
     private static Timer timer;
     private ServerLogic serverLogic;
 
@@ -14,6 +14,7 @@ public class CountdownTimer {
 
 
     public void startTimer() {
+        interval = 60;
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
