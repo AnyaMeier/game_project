@@ -1,6 +1,6 @@
 package objects.other_players;
 
-import animations.MurdererMovementAnimations;
+import animations.MurdererAnimations;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -10,15 +10,19 @@ public class OtherMurderer  extends OtherPlayer {
     Animation<TextureRegion> runningLeftAnimation;
     Animation<TextureRegion> idleRightAnimation;
     Animation<TextureRegion> idleLeftAnimation;
+    Animation<TextureRegion> killingRightAnimation;
+    Animation<TextureRegion> killingLeftAnimation;
     TextureRegion currentSprite;
     float stateTime;
 
     public OtherMurderer(float x, float y, String animationMovement) {
         super(x, y, animationMovement);
-        this.runningRightAnimation = MurdererMovementAnimations.getRunningRightAnimation();
-        this.runningLeftAnimation = MurdererMovementAnimations.getRunningLeftAnimation();
-        this.idleRightAnimation = MurdererMovementAnimations.getIdleRightAnimation();
-        this.idleLeftAnimation = MurdererMovementAnimations.getIdleLeftAnimation();
+        this.runningRightAnimation = MurdererAnimations.getRunningRightAnimation();
+        this.runningLeftAnimation = MurdererAnimations.getRunningLeftAnimation();
+        this.idleRightAnimation = MurdererAnimations.getIdleRightAnimation();
+        this.idleLeftAnimation = MurdererAnimations.getIdleLeftAnimation();
+        this.killingRightAnimation = MurdererAnimations.getKillingRightAnimation();
+        this.killingLeftAnimation = MurdererAnimations.getKillingLeftAnimation();
         this.stateTime = 0f;
     }
 

@@ -1,6 +1,6 @@
 package objects.client_player;
 
-import animations.MurdererMovementAnimations;
+import animations.MurdererAnimations;
 import network.NetworkMain;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -35,10 +35,14 @@ public class ClientMurderer extends ClientPlayer {
         super(width, height, body);
         this.speed = 400;
         this.clientNetwork = clientNetwork;
-        this.runningRightAnimation = MurdererMovementAnimations.getRunningRightAnimation();
-        this.runningLeftAnimation = MurdererMovementAnimations.getRunningLeftAnimation();
-        this.idleRightAnimation = MurdererMovementAnimations.getIdleRightAnimation();
-        this.idleLeftAnimation = MurdererMovementAnimations.getIdleLeftAnimation();
+        this.runningRightAnimation = MurdererAnimations.getRunningRightAnimation();
+        this.runningLeftAnimation = MurdererAnimations.getRunningLeftAnimation();
+        this.idleRightAnimation = MurdererAnimations.getIdleRightAnimation();
+        this.idleLeftAnimation = MurdererAnimations.getIdleLeftAnimation();
+        this.killingRightAnimation = MurdererAnimations.getKillingRightAnimation();
+        this.killingLeftAnimation = MurdererAnimations.getKillingLeftAnimation();
+
+
         this.stateTime = 0f;
     }
 
@@ -46,7 +50,18 @@ public class ClientMurderer extends ClientPlayer {
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
-        if (isMoving.equals("yes")) {
+        if (isAttacking) {
+            switch (direction) {
+                case "right":
+                    animationMovement = "swingRight";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+                case "left":
+                    animationMovement = "swingLeft";
+                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                    break;
+            }
+        } else if (isMoving.equals("yes")) {
             switch (direction) {
                 case "right":
                     animationMovement = "runningRight";

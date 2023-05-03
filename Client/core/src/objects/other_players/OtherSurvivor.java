@@ -1,7 +1,7 @@
 package objects.other_players;
 
 
-import animations.MovingAnimations;
+import animations.SurvivorAnimations;
 import com.badlogic.gdx.Gdx;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -22,12 +22,12 @@ public class OtherSurvivor extends OtherPlayer {
 
     public OtherSurvivor(float x, float y, String animationMovement) {
         super(x, y, animationMovement);
-        this.runningRightAnimation = MovingAnimations.getRunningRightAnimation();
-        this.runningLeftAnimation = MovingAnimations.getRunningLeftAnimation();
-        this.deathRightAnimation = MovingAnimations.getDeathRightAnimation();
-        this.deathLeftAnimation = MovingAnimations.getDeathLeftAnimation();
-        this.idleRightAnimation = MovingAnimations.getIdleRightAnimation();
-        this.idleLeftAnimation = MovingAnimations.getIdleLeftAnimation();
+        this.runningRightAnimation = SurvivorAnimations.getRunningRightAnimation();
+        this.runningLeftAnimation = SurvivorAnimations.getRunningLeftAnimation();
+        this.deathRightAnimation = SurvivorAnimations.getDeathRightAnimation();
+        this.deathLeftAnimation = SurvivorAnimations.getDeathLeftAnimation();
+        this.idleRightAnimation = SurvivorAnimations.getIdleRightAnimation();
+        this.idleLeftAnimation = SurvivorAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
     }
 
