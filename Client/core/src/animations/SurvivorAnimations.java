@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
-public class MovingAnimations {
+public class SurvivorAnimations {
 
     static Texture runningRightFrames;
     static Texture runningLeftFrames;

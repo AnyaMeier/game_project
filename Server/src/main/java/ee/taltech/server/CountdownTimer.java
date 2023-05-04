@@ -14,7 +14,7 @@ public class CountdownTimer {
 
 
     public void startTimer() {
-        interval = 60;
+        interval = 180;
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
