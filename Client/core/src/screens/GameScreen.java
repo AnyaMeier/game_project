@@ -149,7 +149,7 @@ public class GameScreen implements Screen {
         // Lights
         rayHandler.render();
         // For debugging hitboxes
-        box2DDebugRenderer.render(world, camera.combined.scl(PPM));
+        // box2DDebugRenderer.render(world, camera.combined.scl(PPM));
 
         // HUD
         batch.setProjectionMatrix(hud.stage.getCamera().combined);
