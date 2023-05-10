@@ -27,6 +27,7 @@ public class Hud implements Screen {
     private OrthographicCamera camera;
     private Table table;
 
+
     public Hud(MyGdxGame game) {
         this.game = game;
         this.batchHUD = new SpriteBatch();
@@ -35,7 +36,7 @@ public class Hud implements Screen {
         this.stage = new Stage(viewport, batchHUD);
 
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
-
+        this.timeLimit = 180;
         this.table = new Table();
         this.time = new Label(String.valueOf(timeLimit), skin);
         table.setFillParent(true);
@@ -53,10 +54,16 @@ public class Hud implements Screen {
     }
 
     public void update(float delta) {
-        timeLimit = game.getClientNetwork().getGameTime();
-        time.setText(timeLimit);
-        if (timeLimit == 0) {
-            timeUp = true;
+        timeCount += delta;
+        if (timeCount >= 1) {
+            if (timeLimit > 0) {
+                timeLimit--;
+                time.setText(timeLimit);
+                timeCount = 0;
+            } else {
+                time.setText(timeLimit);
+                timeUp = true;
+            }
         }
     }
 
