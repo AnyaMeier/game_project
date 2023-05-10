@@ -13,7 +13,7 @@ public class MurdererAnimations {
     static Texture idleFramesLeft;
     static Texture killingRightFrames;
     static Texture killingLeftFrames;
-    private static final int FRAME_ROWS = 1, IDLE_FRAME_COLS = 5, RUN_FRAME_COLS= 8, KILL_FRAME_COLS = 9;
+    private static final int FRAME_ROWS = 1, IDLE_FRAME_COLS = 5, RUN_FRAME_COLS= 8, KILL_FRAME_COLS = 10;
 
     static Animation<TextureRegion> runningRightAnimation;
     static Animation<TextureRegion> runningLeftAnimation;
@@ -48,11 +48,11 @@ public class MurdererAnimations {
                 idleFramesRight.getHeight() / FRAME_ROWS);
 
         TextureRegion[][] killingRightTR = TextureRegion.split(killingRightFrames,
-                killingRightFrames.getWidth() / KILL_FRAME_COLS,
+                killingRightFrames.getWidth() / (KILL_FRAME_COLS - 1),
                 killingRightFrames.getHeight() / FRAME_ROWS);
 
         TextureRegion[][] killingLeftTR = TextureRegion.split(killingLeftFrames,
-                killingLeftFrames.getWidth() / KILL_FRAME_COLS,
+                killingLeftFrames.getWidth() / (KILL_FRAME_COLS - 1),
                 killingLeftFrames.getHeight() / FRAME_ROWS);
 
         TextureRegion[] runningRightSprites = new TextureRegion[RUN_FRAME_COLS];
@@ -76,7 +76,11 @@ public class MurdererAnimations {
         }
         int killRightIndex = 0;
         int killLeftIndex = 0;
-        for (int i = 0; i < KILL_FRAME_COLS; i++) {
+        for (int i = 0; i < KILL_FRAME_COLS - 1; i++) {
+            if (i == 0) {
+                killingRightSprites[killRightIndex++] = killingRightTR[0][8];
+                killingLeftSprites[killLeftIndex++] = killingLeftTR[0][8];
+            }
             killingRightSprites[killRightIndex++] = killingRightTR[0][i];
             killingLeftSprites[killLeftIndex++] = killingLeftTR[0][i];
         }

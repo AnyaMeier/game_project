@@ -28,7 +28,7 @@ public class ClientMurderer extends ClientPlayer {
 
     private boolean isAttacking = false;
 
-    private float attackTime = 0f;
+    private float attackTime;
     private NetworkMain clientNetwork;
 
     public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
@@ -42,7 +42,7 @@ public class ClientMurderer extends ClientPlayer {
         this.killingRightAnimation = MurdererAnimations.getKillingRightAnimation();
         this.killingLeftAnimation = MurdererAnimations.getKillingLeftAnimation();
 
-
+        this.attackTime = 0f;
         this.stateTime = 0f;
     }
 
@@ -91,7 +91,6 @@ public class ClientMurderer extends ClientPlayer {
     @Override
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
-
 
         x = body.getPosition().x * PPM - 48;
         y = body.getPosition().y * PPM - 20;
