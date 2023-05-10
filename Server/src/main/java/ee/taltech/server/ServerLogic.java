@@ -17,8 +17,6 @@ public class ServerLogic {
     private Server server;
     private static HashMap<Integer, Connection> connections = new HashMap<>();
 
-    private CountdownTimer timer = new CountdownTimer(this);
-
     private static Map<Integer, Boolean> playersReadyStatus = new HashMap<>() {{
         put(1, false);
         put(2, false);
@@ -117,14 +115,7 @@ public class ServerLogic {
 
     public void startMatch() {
         Packet7MatchStart p7 = new Packet7MatchStart();
-        timer.startTimer();
         server.sendToAllTCP(p7);
-    }
-
-    public void updateTime(int currentTime) {
-        Packet8Time p8 = new Packet8Time();
-        p8.time = currentTime;
-        server.sendToAllTCP(p8);
     }
 
     public int getNumberOfReadyPlayers() {
