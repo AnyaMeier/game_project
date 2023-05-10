@@ -137,12 +137,16 @@ public class GameScreen implements Screen {
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
                 otherPlayer.render(batch);
+                otherPlayer.getFootsteps().setVolume(otherPlayer.getId(),
+                        otherPlayer.calculateFootstepVolume(clientPlayer.getBody().getPosition().x, clientPlayer.getBody().getPosition().y));
             }
         }
 
         // render client player
         clientPlayer.render(batch);
+
         batch.end();
+
         orthogonalTiledMapRenderer.render(upperLayers);
 
         // Lights
@@ -193,5 +197,9 @@ public class GameScreen implements Screen {
         rayHandler.dispose();
         batch.dispose();
         hud.dispose();
+        for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
+            otherPlayer.getFootsteps().stop();
+            otherPlayer.getFootsteps().dispose();
+        }
     }
 }

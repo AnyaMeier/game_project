@@ -4,6 +4,7 @@ package objects.other_players;
 import animations.SurvivorAnimations;
 import com.badlogic.gdx.Gdx;
 
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -29,6 +30,8 @@ public class OtherSurvivor extends OtherPlayer {
         this.idleRightAnimation = SurvivorAnimations.getIdleRightAnimation();
         this.idleLeftAnimation = SurvivorAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
+        this.footsteps = Gdx.audio.newSound(Gdx.files.internal("Sound/mixkit-monster-footstep-1975-2.wav"));
+        this.id = footsteps.loop();
     }
 
     @Override
@@ -51,6 +54,15 @@ public class OtherSurvivor extends OtherPlayer {
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 19, y - 19, 40, 40);
                 break;
+        }
+        setFootsteps();
+    }
+
+    public void setFootsteps() {
+        if (animationMovement.equals("runningRight") || animationMovement.equals("runningLeft")) {
+            footsteps.setVolume(id, 0.5f);
+        } else {
+            footsteps.setVolume(id, 0);
         }
     }
 }

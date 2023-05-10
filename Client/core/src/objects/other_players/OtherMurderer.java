@@ -24,6 +24,8 @@ public class OtherMurderer  extends OtherPlayer {
         this.killingRightAnimation = MurdererAnimations.getKillingRightAnimation();
         this.killingLeftAnimation = MurdererAnimations.getKillingLeftAnimation();
         this.stateTime = 0f;
+        this.footsteps = Gdx.audio.newSound(Gdx.files.internal("Sound/mixkit-monster-footstep-1975-2.wav"));
+        this.id = footsteps.loop();
     }
 
     @Override
@@ -46,6 +48,14 @@ public class OtherMurderer  extends OtherPlayer {
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, x - 48, y - 20);
                 break;
+        }
+        setFootsteps();
+    }
+    public void setFootsteps() {
+        if (animationMovement.equals("runningRight") || animationMovement.equals("runningLeft")) {
+            footsteps.setVolume(id, 0.5f);
+        } else {
+            footsteps.setVolume(id, 0);
         }
     }
 }
