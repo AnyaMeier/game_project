@@ -77,7 +77,6 @@ public class ClientSurvivor extends ClientPlayer {
 
         x = body.getPosition().x * PPM - 19;
         y = body.getPosition().y * PPM - 19;
-
         switch (animationMovement) {
             case "runningRight":
                 currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);

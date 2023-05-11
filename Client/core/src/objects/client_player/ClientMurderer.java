@@ -1,6 +1,7 @@
 package objects.client_player;
 
 import animations.MurdererAnimations;
+import com.badlogic.gdx.math.Vector2;
 import network.NetworkMain;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -8,6 +9,10 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.physics.box2d.Body;
+import objects.other_players.OtherPlayer;
+
+import java.util.List;
+import java.util.Vector;
 
 import static helper.Constants.PPM;
 
@@ -61,6 +66,7 @@ public class ClientMurderer extends ClientPlayer {
                     clientNetwork.sendPlayerMovement(x, y, animationMovement);
                     break;
             }
+            checkIfSurvivorWasHit();
             isAttacking();
         } else if (isMoving.equals("yes")) {
             switch (direction) {
@@ -91,7 +97,6 @@ public class ClientMurderer extends ClientPlayer {
     @Override
     public void render(SpriteBatch batch) {
         stateTime += Gdx.graphics.getDeltaTime();
-
         x = body.getPosition().x * PPM - 48;
         y = body.getPosition().y * PPM - 20;
 
@@ -166,11 +171,23 @@ public class ClientMurderer extends ClientPlayer {
     }
 
     private void isAttacking() {
-        if (killingRightAnimation.isAnimationFinished(attackTime )
+        if (killingRightAnimation.isAnimationFinished(attackTime)
                 || killingLeftAnimation.isAnimationFinished(attackTime)) {
             attackTime = 0;
             isAttacking = false;
             isMoving = "no";
+        }
+    }
+
+    private void checkIfSurvivorWasHit() {
+        Vector2 murdererCenter = new Vector2(x, y);
+        for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
+            Vector2 otherPlayerCenter = new Vector2(otherPlayer.getX(), otherPlayer.getY());
+            if (direction.equals("left") && murdererCenter.x > otherPlayerCenter.x && murdererCenter.dst(otherPlayerCenter) < 34) {
+                System.out.println("hit1");
+            } else if (direction.equals("right") && murdererCenter.x < otherPlayerCenter.x && murdererCenter.dst(otherPlayerCenter) < 34) {
+                System.out.println("hit2");
+            }
         }
     }
 }
