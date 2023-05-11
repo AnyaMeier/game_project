@@ -6,7 +6,6 @@ public abstract class OtherPlayer {
     protected float x, y;
     protected int id;
     protected String animationMovement;
-    protected boolean alive = true;
     public OtherPlayer(float x, float y, String animationMovement, int id) {
         this.x = x;
         this.y = y;
@@ -33,10 +32,6 @@ public abstract class OtherPlayer {
 
     public int getId() {
         return id;
-    }
-
-    public void setAlive(boolean alive) {
-        this.alive = alive;
     }
 
     public void setAnimationMovement(String animationMovement) {
