@@ -86,8 +86,6 @@ public class NetworkMain {
                         Packet9Death p9 = (Packet9Death) object;
                         if (p9.id == clientId) {
                             clientAlive = false;
-                        } else if (playerIdAndPlayerInstance.containsKey(p9.id)) {
-                            playerIdAndPlayerInstance.get(p9.id).setAlive(false);
                         }
                     }
                 }
