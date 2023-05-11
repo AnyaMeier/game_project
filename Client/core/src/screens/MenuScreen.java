@@ -76,6 +76,14 @@ public class MenuScreen implements Screen {
             }
         });
 
+        optionsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                OptionsScreen optionsScreen = new OptionsScreen(game);
+                game.setScreen(optionsScreen);
+            }
+        });
+
         exitButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
