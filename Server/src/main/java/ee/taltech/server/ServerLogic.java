@@ -85,6 +85,9 @@ public class ServerLogic {
                         }
                         lobbyInfo.playersReady = numberOfReadyPlayers;
                         server.sendToAllTCP(lobbyInfo);
+                    } else if (object instanceof Packet9Death) {
+                        Packet9Death p9 = (Packet9Death) object;
+                        server.sendToAllTCP(p9);
                     }
                 }
             }

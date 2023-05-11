@@ -154,7 +154,7 @@ public class GameScreen implements Screen {
         batch.setProjectionMatrix(hud.stage.getCamera().combined);
         hud.stage.draw();
 
-        if (hud.isTimeUp()) {
+        if (hud.isTimeUp() || !clientPlayer.isAlive()) {
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }

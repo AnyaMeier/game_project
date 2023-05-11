@@ -11,17 +11,19 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class OtherSurvivor extends OtherPlayer {
 
-    Animation<TextureRegion> runningRightAnimation;
-    Animation<TextureRegion> runningLeftAnimation;
-    Animation<TextureRegion> deathRightAnimation;
-    Animation<TextureRegion> deathLeftAnimation;
-    Animation<TextureRegion> idleRightAnimation;
-    Animation<TextureRegion> idleLeftAnimation;
-    TextureRegion currentSprite;
-    float stateTime;
+    private Animation<TextureRegion> runningRightAnimation;
+    private Animation<TextureRegion> runningLeftAnimation;
+    private Animation<TextureRegion> deathRightAnimation;
+    private Animation<TextureRegion> deathLeftAnimation;
+    private Animation<TextureRegion> idleRightAnimation;
+    private Animation<TextureRegion> idleLeftAnimation;
+    private TextureRegion currentSprite;
+    private float stateTime;
 
-    public OtherSurvivor(float x, float y, String animationMovement) {
-        super(x, y, animationMovement);
+    private float deathTime;
+
+    public OtherSurvivor(float x, float y, String animationMovement, int id) {
+        super(x, y, animationMovement, id);
         this.runningRightAnimation = SurvivorAnimations.getRunningRightAnimation();
         this.runningLeftAnimation = SurvivorAnimations.getRunningLeftAnimation();
         this.deathRightAnimation = SurvivorAnimations.getDeathRightAnimation();
@@ -29,28 +31,50 @@ public class OtherSurvivor extends OtherPlayer {
         this.idleRightAnimation = SurvivorAnimations.getIdleRightAnimation();
         this.idleLeftAnimation = SurvivorAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
+        this.deathTime = 0f;
     }
 
     @Override
     public void render(SpriteBatch batch) {
-        stateTime += Gdx.graphics.getDeltaTime();
-        switch (animationMovement) {
-            case "runningRight":
-                currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 19, y - 19, 40, 40);
-                break;
-            case "runningLeft":
-                currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 19, y - 19, 40, 40);
-                break;
-            case "idleRight":
-                currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 19, y - 19, 40, 40);
-                break;
-            case "idleLeft":
-                currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, x - 19, y - 19, 40, 40);
-                break;
+        if (!isDead()) {
+            stateTime += Gdx.graphics.getDeltaTime();
+            switch (animationMovement) {
+                case "runningRight":
+                    currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x - 19, y - 19, 40, 40);
+                    break;
+                case "runningLeft":
+                    currentSprite = runningLeftAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x - 19, y - 19, 40, 40);
+                    break;
+                case "idleRight":
+                    currentSprite = idleRightAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x - 19, y - 19, 40, 40);
+                    break;
+                case "idleLeft":
+                    currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
+                    batch.draw(currentSprite, x - 19, y - 19, 40, 40);
+                    break;
+                case "deathRight":
+                    deathTime += Gdx.graphics.getDeltaTime();
+                    currentSprite = deathRightAnimation.getKeyFrame(deathTime, false);
+                    batch.draw(currentSprite, x - 19, y - 19, 40, 40);
+                    break;
+                case "deathLeft":
+                    deathTime += Gdx.graphics.getDeltaTime();
+                    currentSprite = deathLeftAnimation.getKeyFrame(deathTime, false);
+                    batch.draw(currentSprite, x - 19, y - 19, 40, 40);
+                    break;
+            }
         }
+    }
+
+    private boolean isDead() {
+        if (deathRightAnimation.isAnimationFinished(deathTime)
+                || deathLeftAnimation.isAnimationFinished(deathTime)) {
+            deathTime = 0;
+            return true;
+        }
+        return false;
     }
 }

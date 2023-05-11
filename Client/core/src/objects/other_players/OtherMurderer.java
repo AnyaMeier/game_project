@@ -20,8 +20,8 @@ public class OtherMurderer  extends OtherPlayer {
     private float sprite_x = 0;
     private float sprite_y = 0;
 
-    public OtherMurderer(float x, float y, String animationMovement) {
-        super(x, y, animationMovement);
+    public OtherMurderer(float x, float y, String animationMovement, int id) {
+        super(x, y, animationMovement, id);
         this.runningRightAnimation = MurdererAnimations.getRunningRightAnimation();
         this.runningLeftAnimation = MurdererAnimations.getRunningLeftAnimation();
         this.idleRightAnimation = MurdererAnimations.getIdleRightAnimation();

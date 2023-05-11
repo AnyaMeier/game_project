@@ -9,6 +9,8 @@ public abstract class ClientPlayer {
     protected float width, height;
     protected Body body;
 
+    protected boolean alive = true;
+
     public ClientPlayer(float width, float height, Body body) {
         this.x = body.getPosition().x;
         this.y = body.getPosition().y;
@@ -26,5 +28,9 @@ public abstract class ClientPlayer {
 
     public Body getBody() {
         return body;
+    }
+
+    public boolean isAlive() {
+        return alive;
     }
 }

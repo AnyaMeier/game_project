@@ -25,7 +25,10 @@ public class ClientSurvivor extends ClientPlayer {
     private String animationMovement;
     float stateTime;
 
+    float deathTime;
+
     private NetworkMain clientNetwork;
+
 
     public ClientSurvivor(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
@@ -38,37 +41,49 @@ public class ClientSurvivor extends ClientPlayer {
         this.idleRightAnimation = SurvivorAnimations.getIdleRightAnimation();
         this.idleLeftAnimation = SurvivorAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
+        this.deathTime = 0f;
     }
 
     @Override
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
-        if (isMoving.equals("yes")) {
-            switch (direction) {
-                case "right":
-                    animationMovement = "runningRight";
-                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
-                    break;
-                case "left":
-                    animationMovement = "runningLeft";
-                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
-                    break;
+        if (clientNetwork.isClientAlive()) {
+            if (isMoving.equals("yes")) {
+                switch (direction) {
+                    case "right":
+                        animationMovement = "runningRight";
+                        clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                        break;
+                    case "left":
+                        animationMovement = "runningLeft";
+                        clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                        break;
+                }
             }
-        }
-        if (isMoving.equals("no")) {
-            switch (direction) {
-                case "right":
-                    animationMovement = "idleRight";
-                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
-                    break;
-                case "left":
-                    animationMovement = "idleLeft";
-                    clientNetwork.sendPlayerMovement(x, y, animationMovement);
-                    break;
+            if (isMoving.equals("no")) {
+                switch (direction) {
+                    case "right":
+                        animationMovement = "idleRight";
+                        clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                        break;
+                    case "left":
+                        animationMovement = "idleLeft";
+                        clientNetwork.sendPlayerMovement(x, y, animationMovement);
+                        break;
+                }
             }
+            checkUserInput();
+        } else {
+            if (direction.equals("right")) {
+                animationMovement = "deathRight";
+                clientNetwork.sendPlayerMovement(x, y, animationMovement);
+            } else if (direction.equals("left")) {
+                animationMovement = "deathLeft";
+                clientNetwork.sendPlayerMovement(x, y, animationMovement);
+            }
+            deathAnimationChecker();
         }
-        checkUserInput();
     }
 
     @Override
@@ -92,6 +107,16 @@ public class ClientSurvivor extends ClientPlayer {
                 break;
             case "idleLeft":
                 currentSprite = idleLeftAnimation.getKeyFrame(stateTime, true);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case "deathRight":
+                deathTime += Gdx.graphics.getDeltaTime();
+                currentSprite = deathRightAnimation.getKeyFrame(deathTime, false);
+                batch.draw(currentSprite, x, y, 40, 40);
+                break;
+            case "deathLeft":
+                deathTime += Gdx.graphics.getDeltaTime();
+                currentSprite = deathLeftAnimation.getKeyFrame(deathTime, false);
                 batch.draw(currentSprite, x, y, 40, 40);
                 break;
         }
@@ -129,5 +154,11 @@ public class ClientSurvivor extends ClientPlayer {
 
         body.setLinearVelocity(velX * speed * Gdx.graphics.getDeltaTime(),
                 velY * speed * Gdx.graphics.getDeltaTime());
+    }
+
+    private void deathAnimationChecker() {
+        if (deathRightAnimation.isAnimationFinished(deathTime) || deathLeftAnimation.isAnimationFinished(deathTime)) {
+            alive = false;
+        }
     }
 }
