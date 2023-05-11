@@ -21,8 +21,9 @@ public class NetworkMain {
 
     // Default value of id that will be changed when connection is received
     private int clientId = 0;
-    private int playersReady = 0;
 
+    private boolean clientAlive = true;
+    private int playersReady = 0;
     private boolean gameCanBeStarted = false;
     private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
@@ -69,9 +70,9 @@ public class NetworkMain {
                         } else {
                             OtherPlayer player;
                             if (p3.id == 4) {
-                                player = new OtherMurderer(p3.x, p3.y, p3.animationMovement);
+                                player = new OtherMurderer(p3.x, p3.y, p3.animationMovement, p3.id);
                             } else {
-                                player = new OtherSurvivor(p3.x, p3.y, p3.animationMovement);
+                                player = new OtherSurvivor(p3.x, p3.y, p3.animationMovement, p3.id);
                             }
                             playerIdAndPlayerInstance.put(p3.id, player);
                         }
@@ -81,6 +82,13 @@ public class NetworkMain {
                         playerIdAndPlayerInstance.remove(p4.id);
                     } else if (object instanceof Packet7MatchStart) {
                         gameCanBeStarted = true;
+                    } else if (object instanceof Packet9Death) {
+                        Packet9Death p9 = (Packet9Death) object;
+                        if (p9.id == clientId) {
+                            clientAlive = false;
+                        } else if (playerIdAndPlayerInstance.containsKey(p9.id)) {
+                            playerIdAndPlayerInstance.get(p9.id).setAlive(false);
+                        }
                     }
                 }
             }
@@ -89,6 +97,10 @@ public class NetworkMain {
 
     public int getClientId() {
         return clientId;
+    }
+
+    public boolean isClientAlive() {
+        return clientAlive;
     }
 
     public List<Integer> getPlayersInLobby() {
@@ -129,5 +141,11 @@ public class NetworkMain {
         p6.playerReady = value;
         p6.id = clientId;
         client.sendTCP(p6);
+    }
+
+    public void killPlayer(OtherPlayer player) {
+        Packet9Death p9 = new Packet9Death();
+        p9.id = player.getId();
+        client.sendTCP(p9);
     }
 }

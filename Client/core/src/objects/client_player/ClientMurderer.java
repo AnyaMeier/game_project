@@ -184,9 +184,9 @@ public class ClientMurderer extends ClientPlayer {
         for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
             Vector2 otherPlayerCenter = new Vector2(otherPlayer.getX(), otherPlayer.getY());
             if (direction.equals("left") && murdererCenter.x > otherPlayerCenter.x && murdererCenter.dst(otherPlayerCenter) < 34) {
-                System.out.println("hit1");
+                clientNetwork.killPlayer(otherPlayer);
             } else if (direction.equals("right") && murdererCenter.x < otherPlayerCenter.x && murdererCenter.dst(otherPlayerCenter) < 34) {
-                System.out.println("hit2");
+                clientNetwork.killPlayer(otherPlayer);
             }
         }
     }

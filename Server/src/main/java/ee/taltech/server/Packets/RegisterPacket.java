@@ -15,6 +15,7 @@ public class RegisterPacket {
         kryo.register(Packet6PlayerReady.class);
         kryo.register(Packet7MatchStart.class);
         kryo.register(Packet8Time.class);
+        kryo.register(Packet9Death.class);
         kryo.register(java.util.ArrayList.class);
     }
 }
