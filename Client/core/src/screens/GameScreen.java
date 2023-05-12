@@ -50,6 +50,10 @@ public class GameScreen implements Screen {
     private Hud hud;
     private Viewport viewport;
 
+    // sounds
+    private Sound sound;
+    private com.badlogic.gdx.audio.Sound survivorRunning;
+
     public GameScreen(MyGdxGame game) {
         this.game = game;
         this.clientNetwork = game.getClientNetwork();
@@ -75,6 +79,9 @@ public class GameScreen implements Screen {
 
         // HUD
         this.hud = new Hud(game);
+
+        // sound
+        this.sound = Sound.getInstance();
 
         // extra
         // this.viewport = new FitViewport(512, 512);

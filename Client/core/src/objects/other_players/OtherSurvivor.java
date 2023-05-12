@@ -77,4 +77,23 @@ public class OtherSurvivor extends OtherPlayer {
         }
         return false;
     }
+
+    public boolean isMoving() {
+        return animationMovement.equals("runningRight") || animationMovement.equals("runningLeft");
+    }
+
+    public void sound(float volume) {
+        if (isMoving()) {
+            if (!runningSoundPlaying) {
+                this.runningSoundId = runningSound.loop();
+                runningSound.setVolume(runningSoundId, volume);
+                runningSoundPlaying = true;
+            }
+        } else if (!isMoving()) {
+            if (runningSoundPlaying) {
+                runningSound.stop(this.runningSoundId);
+                runningSoundPlaying = false;
+            }
+        }
+    }
 }
