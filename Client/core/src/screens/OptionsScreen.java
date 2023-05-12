@@ -1,5 +1,6 @@
 package screens;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
@@ -9,10 +10,11 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.*;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -33,6 +35,9 @@ public class OptionsScreen implements Screen {
     private Table titleTable;
     private Table optionsTable;
     private Image soundPic;
+    private int soundValue;
+
+    private float volume;
 
     public OptionsScreen(MyGdxGame game) {
         this.game = game;
@@ -47,6 +52,8 @@ public class OptionsScreen implements Screen {
         this.titleTable = new Table();
         this.optionsTable = new Table();
         this.soundPic = new Image(skin.newDrawable("sound"));
+        this.soundValue =  0;
+        this.volume = 0;
     }
 
     @Override
@@ -80,6 +87,28 @@ public class OptionsScreen implements Screen {
         container.setOrigin(container.getWidth() / 2, container.getHeight() / 2);
         container.setPosition(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2);
         container.setScale(3);
+
+        TextButton goBackButton = new TextButton("Back", skin);
+        goBackButton.getLabel().setFontScale(2F, 2F);
+
+
+        goBackButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                MenuScreen menuScreen = new MenuScreen(game);
+                ((Game) Gdx.app.getApplicationListener()).setScreen(menuScreen);
+            }
+        });
+
+        soundSlider.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent changeEvent, Actor actor) {
+                if (soundSlider.isDragging()) {
+                    soundValue = (int) soundSlider.getValue();
+                    game.getSound().setVolume(soundValue / 100F);
+                }
+            }
+        });
 
 
         titleTable.add(title);
