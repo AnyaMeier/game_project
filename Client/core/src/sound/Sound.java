@@ -9,6 +9,8 @@ public class Sound {
    private long id;
    private float volume = 0.5f;
 
+   private boolean isPlaying = false;
+
    public Sound() {
        this.menuMusic = Gdx.audio.newSound(Gdx.files.internal("Music/dark-trap-beat.mp3"));
    }
