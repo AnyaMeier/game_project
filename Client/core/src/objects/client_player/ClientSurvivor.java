@@ -178,6 +178,7 @@ public class ClientSurvivor extends ClientPlayer {
         if (isMoving.equals("yes")) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
+                runningSoundPlaying = true;
             }
         } else if (isMoving.equals("no")) {
             if (runningSoundPlaying) {
