@@ -119,7 +119,7 @@ public class GameScreen implements Screen {
                 Vector2 otherPlayerVector = new Vector2(clientPlayer.getBody().getPosition().x,
                         clientPlayer.getBody().getPosition().y);
                 float distance = clientVector.dst(otherPlayerVector);
-                if (distance < 500) {
+                if (distance <= 100) {
                     if (otherPlayer instanceof OtherSurvivor) {
                         float volume = (float) 100 / distance;
                         ((OtherSurvivor) otherPlayer).sound(volume);

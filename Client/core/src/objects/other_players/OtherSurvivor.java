@@ -97,6 +97,7 @@ public class OtherSurvivor extends OtherPlayer {
                 runningSound.setVolume(runningSoundId, volume);
                 runningSoundPlaying = true;
             }
+            runningSound.setVolume(runningSoundId, volume);
         } else if (!isMoving()) {
             if (runningSoundPlaying) {
                 runningSound.stop(this.runningSoundId);
