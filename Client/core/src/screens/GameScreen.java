@@ -113,6 +113,7 @@ public class GameScreen implements Screen {
     }
 
     private void otherPlayersSound() {
+        System.out.println((clientNetwork.getListOfOtherPlayers()).size());
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             Vector2 clientVector = new Vector2(clientPlayer.getBody().getPosition().x,
                     clientPlayer.getBody().getPosition().y);
