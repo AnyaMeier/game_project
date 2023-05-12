@@ -20,6 +20,8 @@ import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
 import objects.client_player.ClientPlayer;
 import objects.other_players.OtherPlayer;
+import objects.other_players.OtherSurvivor;
+import sound.Sound;
 
 import static helper.Constants.PPM;
 
@@ -106,6 +108,24 @@ public class GameScreen implements Screen {
 
         if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
             Gdx.app.exit();
+        }
+    }
+
+    private void otherPlayersSound() {
+        if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
+            Vector2 clientVector = new Vector2(clientPlayer.getBody().getPosition().x,
+                    clientPlayer.getBody().getPosition().y);
+            for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
+                Vector2 otherPlayerVector = new Vector2(clientPlayer.getBody().getPosition().x,
+                        clientPlayer.getBody().getPosition().y);
+                float distance = clientVector.dst(otherPlayerVector);
+                if (distance < 500) {
+                    if (otherPlayer instanceof OtherSurvivor) {
+                        float volume = (float) (1 / 500) * distance;
+                        ((OtherSurvivor) otherPlayer).sound(volume);
+                    }
+                }
+            }
         }
     }
 
