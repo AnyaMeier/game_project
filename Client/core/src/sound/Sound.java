@@ -1,6 +1,5 @@
 package sound;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 
 public class Sound {
@@ -27,10 +26,10 @@ public class Sound {
 
 
     public void playMenuMusic() {
-        if (!isPlaying) {
+        if (!menuMusicIsPlaying) {
             this.id = menuMusic.loop();
             menuMusic.setVolume(id, volume);
-            isPlaying = true;
+            menuMusicIsPlaying = true;
         }
     }
 

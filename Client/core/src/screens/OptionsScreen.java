@@ -104,7 +104,7 @@ public class OptionsScreen implements Screen {
             public void changed(ChangeEvent changeEvent, Actor actor) {
                 if (soundSlider.isDragging()) {
                     soundValue = (int) soundSlider.getValue();
-                    game.getSound().setVolume(soundValue / 100F);
+                    sound.setVolume(soundValue / 100F);
                 }
             }
         });
