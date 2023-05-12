@@ -16,8 +16,11 @@ public class Sound {
    }
 
     public void playMenuMusic() {
-        this.id = menuMusic.loop();
-        menuMusic.setVolume(id, volume);
+        if (!isPlaying) {
+            this.id = menuMusic.loop();
+            menuMusic.setVolume(id, volume);
+            isPlaying = true;
+        }
     }
 
     public void setVolume(float volume) {
