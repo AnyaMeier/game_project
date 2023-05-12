@@ -90,6 +90,7 @@ public class GameScreen implements Screen {
     }
 
     private void update() {
+        otherPlayersSound();
         world.step(1 / 60f, 6, 2);
 
         // Lights
