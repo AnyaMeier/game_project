@@ -33,7 +33,7 @@ public class OptionsScreen implements Screen {
     public static final int height = 900;
 
     private Table titleTable;
-    private Table optionsTable;
+    private Table buttonTable;
     private Image soundPic;
     private int soundValue;
 
@@ -50,7 +50,7 @@ public class OptionsScreen implements Screen {
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
 
         this.titleTable = new Table();
-        this.optionsTable = new Table();
+        this.buttonTable = new Table();
         this.soundPic = new Image(skin.newDrawable("sound"));
         this.soundValue =  0;
         this.volume = 0;
@@ -62,7 +62,7 @@ public class OptionsScreen implements Screen {
 
         titleTable.setBackground(new TextureRegionDrawable(new TextureRegion(new Texture("MainMenu/test_main_menu_bg.png"))));
         titleTable.setFillParent(true);
-//        optionsTable.setFillParent(true);
+        buttonTable.setFillParent(true);
 
         Label title = new Label("Options", skin);
         title.setFontScale(4F, 4F);
@@ -70,9 +70,6 @@ public class OptionsScreen implements Screen {
         Slider soundSlider = new Slider(0, 100, 1, false, skin);
         soundSlider.setVisualPercent(soundSlider.getPercent());
         soundSlider.setValue(50);
-
-//        Button soundButton = new Button(skin, "sound");
-//        soundButton.setDisabled(true);
 
         Container<Image> soundPicContainer = new Container<Image>(soundPic);
         soundPicContainer.setTransform(true);
@@ -115,17 +112,19 @@ public class OptionsScreen implements Screen {
         titleTable.row();
         titleTable.pad(90);
 
-//        optionsTable.add(soundSlider);
-//        optionsTable.row();
-
         titleTable.align(Align.center | Align.top);
-//        optionsTable.align(Align.center);
+
+        buttonTable.setWidth(stage.getWidth());
+        buttonTable.align(Align.center | Align.bottom);
+        buttonTable.pad(100);
+
+        buttonTable.add(goBackButton);
+        buttonTable.row();
 
         stage.addActor(titleTable);
-//        stage.addActor(soundPic);
         stage.addActor(soundPicContainer);
+        stage.addActor(buttonTable);
         stage.addActor(container);
-//        stage.addActor(optionsTable);
     }
 
     @Override
