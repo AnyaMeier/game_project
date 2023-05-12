@@ -59,6 +59,7 @@ public class ClientSurvivor extends ClientPlayer {
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
+        sound();
         if (clientNetwork.isClientAlive()) {
             if (isMoving.equals("yes")) {
                 switch (direction) {
@@ -181,6 +182,7 @@ public class ClientSurvivor extends ClientPlayer {
         } else if (isMoving.equals("no")) {
             if (runningSoundPlaying) {
                 runningSound.stop(this.runningSoundId);
+                runningSoundPlaying = false;
             }
         }
     }

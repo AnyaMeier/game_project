@@ -28,15 +28,15 @@ public class Sound {
     public void playMenuMusic() {
         if (!menuMusicIsPlaying) {
             this.id = menuMusic.loop();
-            menuMusic.setVolume(id, volume);
+            menuMusic.setVolume(id, volume * 0);
             menuMusicIsPlaying = true;
         }
     }
 
 
     public void setVolume(float volume) {
-        this.volume = volume;
-        menuMusic.setVolume(id, volume);
+        this.volume = volume * 0;
+        menuMusic.setVolume(id, this.volume);
     }
 
     public com.badlogic.gdx.audio.Sound getSurvivorRunning() {
