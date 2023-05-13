@@ -170,6 +170,7 @@ public class ClientMurderer extends ClientPlayer {
             if (Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
                 direction = lastDirection;
                 isAttacking = true;
+                isMoving = "no";
             }
             if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
                 isMoving = "no";
