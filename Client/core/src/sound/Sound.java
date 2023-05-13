@@ -10,7 +10,7 @@ public class Sound {
     private com.badlogic.gdx.audio.Sound murdererAttack;
 
     private long menuMusicId;
-    private float volume = 0.5f;
+    private float volume = 1f;
     private boolean menuMusicIsPlaying = false;
 
     private Sound() {
@@ -30,7 +30,7 @@ public class Sound {
     public void playMenuMusic() {
         if (!menuMusicIsPlaying) {
             this.menuMusicId = menuMusic.loop();
-            menuMusic.setVolume(menuMusicId, volume);
+            menuMusic.setVolume(menuMusicId, 0.5f * volume);
             menuMusicIsPlaying = true;
         }
     }
@@ -43,8 +43,8 @@ public class Sound {
     }
 
     public void setVolume(float volume) {
-        this.volume = volume;
-        menuMusic.setVolume(menuMusicId, this.volume);
+        this.volume = volume * 2;
+        menuMusic.setVolume(menuMusicId, 0.5f * this.volume);
     }
 
     public float getVolumePercentage() {

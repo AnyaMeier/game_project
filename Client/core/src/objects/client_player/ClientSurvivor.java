@@ -178,7 +178,7 @@ public class ClientSurvivor extends ClientPlayer {
         if (isMoving.equals("yes")) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
-                runningSound.setVolume(runningSoundId, sound.getVolumePercentage());
+                runningSound.setVolume(runningSoundId,0.5f *  sound.getVolumePercentage());
                 runningSoundPlaying = true;
             }
         } else if (isMoving.equals("no")) {
