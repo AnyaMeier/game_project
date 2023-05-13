@@ -2,39 +2,52 @@ package objects.items;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.physics.box2d.BodyDef;
-import com.badlogic.gdx.physics.box2d.CircleShape;
-import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.physics.box2d.*;
 import screens.GameScreen;
 
 import static helper.Constants.PPM;
 
-public class Candle extends Item {
+public class Candle {
+
+    private GameScreen gameScreen;
+    private Texture texture;
+    private float x, y;
+    private World world;
+    private boolean pickedUp;
+    private boolean toPickUp;
 
     public Candle(GameScreen gameScreen, float x, float y) {
-        super(gameScreen, x, y);
+        this.gameScreen = gameScreen;
+        this.world = gameScreen.getWorld();
+        this.x = x;
+        this.y = y;
+        this.pickedUp = false;
+        this.toPickUp = false;
         texture = new Texture(Gdx.files.internal("Images/item.png"));
-        setRegion(texture);
     }
 
-    @Override
-    public void defineItem() {
-        BodyDef bdef = new BodyDef();
-        bdef.position.set(getX(), getY());
-        bdef.type = BodyDef.BodyType.StaticBody;
-        body = world.createBody(bdef);
-
-        FixtureDef fdef = new FixtureDef();
-        CircleShape shape = new CircleShape();
-        shape.setRadius(6 / PPM);
-
-        fdef.shape = shape;
-        body.createFixture(fdef).setUserData(this);
+    public void update() {
+        if (toPickUp  && !pickedUp) {
+            pickedUp = true;
+        }
     }
 
-    @Override
-    public void update(float dt) {
-        super.update(dt);
-        setCenter(body.getPosition().x, body.getPosition().y);
+    public void draw(SpriteBatch batch) {
+        if (!pickedUp) {
+            batch.draw(texture, x - 16, y - 16, 28, 28);
+        }
+    }
+
+    public float getX() {
+        return x;
+    }
+
+    public float getY() {
+        return y;
+    }
+
+    public void setToPickUp(boolean toPickUp) {
+        this.toPickUp = toPickUp;
     }
 }

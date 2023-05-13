@@ -38,6 +38,8 @@ public class ClientSurvivor extends ClientPlayer {
 
     private long runningSoundId;
 
+    private boolean holdingCandle;
+
 
     public ClientSurvivor(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
@@ -53,6 +55,7 @@ public class ClientSurvivor extends ClientPlayer {
         this.deathTime = 0f;
         this.sound = Sound.getInstance();
         this.runningSound = sound.getSurvivorRunningSound();
+        this.holdingCandle = false;
     }
 
     @Override
@@ -187,5 +190,13 @@ public class ClientSurvivor extends ClientPlayer {
                 runningSoundPlaying = false;
             }
         }
+    }
+
+    public boolean isHoldingCandle() {
+        return holdingCandle;
+    }
+
+    public void setHoldingCandle(boolean holdingCandle) {
+        this.holdingCandle = holdingCandle;
     }
 }
