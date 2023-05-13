@@ -16,17 +16,17 @@ public class ClientSurvivor extends ClientPlayer {
     private String direction = "right";
     private String lastDirection = "right";
     private String isMoving = "no";
-    Animation<TextureRegion> runningRightAnimation;
-    Animation<TextureRegion> runningLeftAnimation;
-    Animation<TextureRegion> deathRightAnimation;
-    Animation<TextureRegion> deathLeftAnimation;
-    Animation<TextureRegion> idleRightAnimation;
-    Animation<TextureRegion> idleLeftAnimation;
-    TextureRegion currentSprite;
+    private Animation<TextureRegion> runningRightAnimation;
+    private Animation<TextureRegion> runningLeftAnimation;
+    private Animation<TextureRegion> deathRightAnimation;
+    private Animation<TextureRegion> deathLeftAnimation;
+    private Animation<TextureRegion> idleRightAnimation;
+    private Animation<TextureRegion> idleLeftAnimation;
+    private TextureRegion currentSprite;
     private String animationMovement;
-    float stateTime;
+    private float stateTime;
 
-    float deathTime;
+    private float deathTime;
 
     private NetworkMain clientNetwork;
 
@@ -52,7 +52,7 @@ public class ClientSurvivor extends ClientPlayer {
         this.stateTime = 0f;
         this.deathTime = 0f;
         this.sound = Sound.getInstance();
-        this.runningSound = sound.getSurvivorRunning();
+        this.runningSound = sound.getSurvivorRunningSound();
     }
 
     @Override
@@ -178,6 +178,7 @@ public class ClientSurvivor extends ClientPlayer {
         if (isMoving.equals("yes")) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
+                runningSound.setVolume(runningSoundId, sound.getVolumePercentage());
                 runningSoundPlaying = true;
             }
         } else if (isMoving.equals("no")) {

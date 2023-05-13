@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
+import sound.Sound;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +44,9 @@ public class LobbyScreen implements Screen {
 
     private List<Integer> players;
 
-    Label playerCounterLabel;
+    private Label playerCounterLabel;
+
+    private Sound sound;
 
     public LobbyScreen(MyGdxGame game) {
         this.game = game;
@@ -60,6 +63,8 @@ public class LobbyScreen implements Screen {
         this.counterTable = new Table();
 
         this.players = new ArrayList<>();
+
+        this.sound = Sound.getInstance();
     }
 
     @Override
@@ -177,6 +182,7 @@ public class LobbyScreen implements Screen {
         stage.draw();
         updateTables();
         if (game.getClientNetwork().isGameCanBeStarted()) {
+            sound.stopMenuMusic();
             GameScreen gameScreen = new GameScreen(game);
             game.setScreen(gameScreen);
         }

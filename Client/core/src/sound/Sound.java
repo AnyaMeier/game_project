@@ -6,15 +6,15 @@ public class Sound {
     private static Sound instance;
     private com.badlogic.gdx.audio.Sound menuMusic;
     private com.badlogic.gdx.audio.Sound survivorRunning;
-
-    private long id;
+    private com.badlogic.gdx.audio.Sound murdererRunning;
+    private long menuMusicId;
     private float volume = 0.5f;
-
     private boolean menuMusicIsPlaying = false;
 
     private Sound() {
         this.menuMusic = Gdx.audio.newSound(Gdx.files.internal("Music/dark-trap-beat.mp3"));
-        this.survivorRunning =  Gdx.audio.newSound(Gdx.files.internal("Sound/running-1.mp3"));
+        this.survivorRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/running-1.mp3"));
+        this.murdererRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/Footsteps-on-metal.mp3"));
     }
 
     public static Sound getInstance() {
@@ -24,22 +24,35 @@ public class Sound {
         return instance;
     }
 
-
     public void playMenuMusic() {
         if (!menuMusicIsPlaying) {
-            this.id = menuMusic.loop();
-            menuMusic.setVolume(id, volume * 0);
+            this.menuMusicId = menuMusic.loop();
+            menuMusic.setVolume(menuMusicId, volume);
             menuMusicIsPlaying = true;
         }
     }
 
-
-    public void setVolume(float volume) {
-        this.volume = volume * 0;
-        menuMusic.setVolume(id, this.volume);
+    public void stopMenuMusic() {
+        if (menuMusicIsPlaying) {
+            menuMusic.stop(menuMusicId);
+            menuMusicIsPlaying = false;
+        }
     }
 
-    public com.badlogic.gdx.audio.Sound getSurvivorRunning() {
+    public void setVolume(float volume) {
+        this.volume = volume;
+        menuMusic.setVolume(menuMusicId, this.volume);
+    }
+
+    public float getVolumePercentage() {
+        return volume;
+    }
+
+    public com.badlogic.gdx.audio.Sound getSurvivorRunningSound() {
         return survivorRunning;
+    }
+
+    public com.badlogic.gdx.audio.Sound getMurdererRunningSound() {
+        return murdererRunning;
     }
 }

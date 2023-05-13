@@ -39,7 +39,7 @@ public class OtherSurvivor extends OtherPlayer {
         this.stateTime = 0f;
         this.deathTime = 0f;
         this.sound = Sound.getInstance();
-        this.runningSound = sound.getSurvivorRunning();
+        this.runningSound = sound.getSurvivorRunningSound();
     }
 
     @Override
@@ -96,7 +96,7 @@ public class OtherSurvivor extends OtherPlayer {
                 this.runningSoundId = runningSound.loop();
                 runningSoundPlaying = true;
             }
-            runningSound.setVolume(runningSoundId, volume);
+            runningSound.setVolume(runningSoundId, volume * sound.getVolumePercentage());
         } else if (!isMoving()) {
             if (runningSoundPlaying) {
                 runningSound.stop(this.runningSoundId);

@@ -19,6 +19,7 @@ import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
 import objects.client_player.ClientPlayer;
+import objects.other_players.OtherMurderer;
 import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
 import sound.Sound;
@@ -118,11 +119,12 @@ public class GameScreen implements Screen {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
                 Vector2 otherPlayerVector = new Vector2(otherPlayer.getX(), otherPlayer.getY());
                 float distance = clientVector.dst(otherPlayerVector);
-                if (distance <= 500) {
-                    if (otherPlayer instanceof OtherSurvivor) {
-                        float volume = ((-1f/500f) * distance + 1);
-                        ((OtherSurvivor) otherPlayer).sound(volume);
-                    }
+                if (distance <= 500 && otherPlayer instanceof OtherSurvivor) {
+                    float volume = ((-1f / 500f) * distance + 1);
+                    ((OtherSurvivor) otherPlayer).sound(volume);
+                } else if (distance <= 800 && otherPlayer instanceof OtherMurderer) {
+                    float volume = ((-1f / 800f) * distance + 1);
+                    ((OtherMurderer) otherPlayer).sound(volume);
                 }
             }
         }
