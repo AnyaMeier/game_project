@@ -20,6 +20,8 @@ import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
 import objects.client_player.ClientPlayer;
 import objects.other_players.OtherPlayer;
+import objects.other_players.OtherSurvivor;
+import sound.Sound;
 
 import static helper.Constants.PPM;
 
@@ -50,6 +52,10 @@ public class GameScreen implements Screen {
     private Hud hud;
     private Viewport viewport;
 
+    // sounds
+    private Sound sound;
+    private com.badlogic.gdx.audio.Sound survivorRunning;
+
     public GameScreen(MyGdxGame game) {
         this.game = game;
         this.clientNetwork = game.getClientNetwork();
@@ -76,11 +82,15 @@ public class GameScreen implements Screen {
         // HUD
         this.hud = new Hud(game);
 
+        // sound
+        this.sound = Sound.getInstance();
+
         // extra
         // this.viewport = new FitViewport(512, 512);
     }
 
     private void update() {
+        otherPlayersSound();
         world.step(1 / 60f, 6, 2);
 
         // Lights
@@ -99,6 +109,22 @@ public class GameScreen implements Screen {
 
         if (Gdx.input.isKeyPressed(Input.Keys.ESCAPE)) {
             Gdx.app.exit();
+        }
+    }
+
+    private void otherPlayersSound() {
+        if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
+            Vector2 clientVector = new Vector2(clientPlayer.getX(), clientPlayer.getY());
+            for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {
+                Vector2 otherPlayerVector = new Vector2(otherPlayer.getX(), otherPlayer.getY());
+                float distance = clientVector.dst(otherPlayerVector);
+                if (distance <= 500) {
+                    if (otherPlayer instanceof OtherSurvivor) {
+                        float volume = ((-1f/500f) * distance + 1);
+                        ((OtherSurvivor) otherPlayer).sound(volume);
+                    }
+                }
+            }
         }
     }
 

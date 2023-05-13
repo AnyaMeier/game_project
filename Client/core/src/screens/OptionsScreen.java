@@ -19,6 +19,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
+import sound.Sound;
 
 public class OptionsScreen implements Screen {
 
@@ -35,8 +36,8 @@ public class OptionsScreen implements Screen {
     private Table titleTable;
     private Table buttonTable;
     private Image soundPic;
+    private Sound sound;
     private int soundValue;
-
     private float volume;
 
     public OptionsScreen(MyGdxGame game) {
@@ -54,6 +55,7 @@ public class OptionsScreen implements Screen {
         this.soundPic = new Image(skin.newDrawable("sound"));
         this.soundValue =  0;
         this.volume = 0;
+        this.sound = Sound.getInstance();
     }
 
     @Override
@@ -102,7 +104,7 @@ public class OptionsScreen implements Screen {
             public void changed(ChangeEvent changeEvent, Actor actor) {
                 if (soundSlider.isDragging()) {
                     soundValue = (int) soundSlider.getValue();
-                    game.getSound().setVolume(soundValue / 100F);
+                    sound.setVolume(soundValue / 100F);
                 }
             }
         });

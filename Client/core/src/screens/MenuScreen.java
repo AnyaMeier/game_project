@@ -21,6 +21,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.game.MyGdxGame;
 import network.NetworkMain;
+import sound.Sound;
 
 public class MenuScreen implements Screen {
     private final MyGdxGame game;
@@ -33,6 +34,8 @@ public class MenuScreen implements Screen {
     public static final int width = 1440;
     public static final int height = 900;
 
+    private Sound sound;
+
     public MenuScreen(MyGdxGame game) {
         this.game = game;
         camera = new OrthographicCamera();
@@ -42,7 +45,8 @@ public class MenuScreen implements Screen {
 
         textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
         skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
-        game.getSound().playMenuMusic();
+        sound = Sound.getInstance();
+        sound.playMenuMusic();
     }
 
     @Override

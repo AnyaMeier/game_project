@@ -33,4 +33,12 @@ public abstract class ClientPlayer {
     public boolean isAlive() {
         return alive;
     }
+
+    public float getX() {
+        return x;
+    }
+
+    public float getY() {
+        return y;
+    }
 }

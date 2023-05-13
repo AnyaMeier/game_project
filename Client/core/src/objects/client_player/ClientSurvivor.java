@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.physics.box2d.Body;
+import sound.Sound;
 
 import static helper.Constants.PPM;
 
@@ -29,6 +30,14 @@ public class ClientSurvivor extends ClientPlayer {
 
     private NetworkMain clientNetwork;
 
+    private Sound sound;
+
+    private com.badlogic.gdx.audio.Sound runningSound;
+
+    private boolean runningSoundPlaying = false;
+
+    private long runningSoundId;
+
 
     public ClientSurvivor(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
@@ -42,12 +51,15 @@ public class ClientSurvivor extends ClientPlayer {
         this.idleLeftAnimation = SurvivorAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
         this.deathTime = 0f;
+        this.sound = Sound.getInstance();
+        this.runningSound = sound.getSurvivorRunning();
     }
 
     @Override
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
+        sound();
         if (clientNetwork.isClientAlive()) {
             if (isMoving.equals("yes")) {
                 switch (direction) {
@@ -159,6 +171,20 @@ public class ClientSurvivor extends ClientPlayer {
     private void deathAnimationChecker() {
         if (deathRightAnimation.isAnimationFinished(deathTime) || deathLeftAnimation.isAnimationFinished(deathTime)) {
             alive = false;
+        }
+    }
+
+    private void sound() {
+        if (isMoving.equals("yes")) {
+            if (!runningSoundPlaying) {
+                this.runningSoundId = runningSound.loop();
+                runningSoundPlaying = true;
+            }
+        } else if (isMoving.equals("no")) {
+            if (runningSoundPlaying) {
+                runningSound.stop(this.runningSoundId);
+                runningSoundPlaying = false;
+            }
         }
     }
 }

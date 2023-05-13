@@ -7,6 +7,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import sound.Sound;
 
 
 public class OtherSurvivor extends OtherPlayer {
@@ -22,6 +23,11 @@ public class OtherSurvivor extends OtherPlayer {
 
     private float deathTime;
 
+    private Sound sound;
+    private com.badlogic.gdx.audio.Sound runningSound;
+    private boolean runningSoundPlaying;
+    private long runningSoundId;
+
     public OtherSurvivor(float x, float y, String animationMovement, int id) {
         super(x, y, animationMovement, id);
         this.runningRightAnimation = SurvivorAnimations.getRunningRightAnimation();
@@ -32,6 +38,8 @@ public class OtherSurvivor extends OtherPlayer {
         this.idleLeftAnimation = SurvivorAnimations.getIdleLeftAnimation();
         this.stateTime = 0f;
         this.deathTime = 0f;
+        this.sound = Sound.getInstance();
+        this.runningSound = sound.getSurvivorRunning();
     }
 
     @Override
@@ -76,5 +84,24 @@ public class OtherSurvivor extends OtherPlayer {
             return true;
         }
         return false;
+    }
+
+    public boolean isMoving() {
+        return animationMovement.equals("runningRight") || animationMovement.equals("runningLeft");
+    }
+
+    public void sound(float volume) {
+        if (isMoving()) {
+            if (!runningSoundPlaying) {
+                this.runningSoundId = runningSound.loop();
+                runningSoundPlaying = true;
+            }
+            runningSound.setVolume(runningSoundId, volume);
+        } else if (!isMoving()) {
+            if (runningSoundPlaying) {
+                runningSound.stop(this.runningSoundId);
+                runningSoundPlaying = false;
+            }
+        }
     }
 }

@@ -22,7 +22,6 @@ public class MyGdxGame extends Game {
     @Override
     public void create() {
         this.batch = new SpriteBatch();
-        this.sound = new Sound();
         // Initialize moving animations
         SurvivorAnimations.createRunningAnimations();
         MurdererAnimations.createRunningAnimations();
@@ -35,10 +34,6 @@ public class MyGdxGame extends Game {
 
     public SpriteBatch getBatch() {
         return batch;
-    }
-
-    public Sound getSound() {
-        return sound;
     }
 
     public void setClientNetwork(NetworkMain clientNetwork) {
