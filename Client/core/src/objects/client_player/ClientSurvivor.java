@@ -34,9 +34,13 @@ public class ClientSurvivor extends ClientPlayer {
 
     private com.badlogic.gdx.audio.Sound runningSound;
 
+    private com.badlogic.gdx.audio.Sound deathSound;
+
     private boolean runningSoundPlaying = false;
 
     private long runningSoundId;
+
+    private boolean deathSoundPlaying = false;
 
 
     public ClientSurvivor(float width, float height, Body body, NetworkMain clientNetwork) {
@@ -53,13 +57,13 @@ public class ClientSurvivor extends ClientPlayer {
         this.deathTime = 0f;
         this.sound = Sound.getInstance();
         this.runningSound = sound.getSurvivorRunningSound();
+        this.deathSound = sound.getSurvivorDeathSound();
     }
 
     @Override
     public void update() {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
-        sound();
         if (clientNetwork.isClientAlive()) {
             if (isMoving.equals("yes")) {
                 switch (direction) {
@@ -100,6 +104,7 @@ public class ClientSurvivor extends ClientPlayer {
 
     @Override
     public void render(SpriteBatch batch) {
+        sound();
         stateTime += Gdx.graphics.getDeltaTime();
 
         x = body.getPosition().x * PPM - 19;
@@ -174,8 +179,17 @@ public class ClientSurvivor extends ClientPlayer {
         }
     }
 
+    private boolean isDying() {
+        return animationMovement.equals("deathRight") || animationMovement.equals("deathLeft");
+    }
+
     private void sound() {
-        if (isMoving.equals("yes")) {
+        if (!deathSoundPlaying & isDying()) {
+            long deathSoundId = deathSound.loop();
+            deathSound.setLooping(deathSoundId, false);
+            deathSound.setVolume(deathSoundId, 0.5f * sound.getVolumePercentage());
+            deathSoundPlaying = true;
+        } else if (isMoving.equals("yes")) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
                 runningSound.setVolume(runningSoundId,0.5f *  sound.getVolumePercentage());
