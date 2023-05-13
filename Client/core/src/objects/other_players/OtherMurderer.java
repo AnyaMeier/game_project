@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import sound.Sound;
 
-public class OtherMurderer  extends OtherPlayer {
+public class OtherMurderer extends OtherPlayer {
     private Animation<TextureRegion> runningRightAnimation;
     private Animation<TextureRegion> runningLeftAnimation;
     private Animation<TextureRegion> idleRightAnimation;
@@ -24,8 +24,14 @@ public class OtherMurderer  extends OtherPlayer {
 
     private Sound sound;
     private com.badlogic.gdx.audio.Sound runningSound;
+
+    private com.badlogic.gdx.audio.Sound attackingSound;
+
     private boolean runningSoundPlaying;
+    private boolean attackingSoundPlaying;
     private long runningSoundId;
+
+    private long attackSoundId;
 
     public OtherMurderer(float x, float y, String animationMovement, int id) {
         super(x, y, animationMovement, id);
@@ -39,11 +45,12 @@ public class OtherMurderer  extends OtherPlayer {
         this.attackTime = 0f;
         this.sound = Sound.getInstance();
         this.runningSound = sound.getMurdererRunningSound();
+        this.attackingSound = sound.getMurdererAttackSound();
     }
 
     @Override
     public void render(SpriteBatch batch) {
-        isAttacking();
+        isAttackFinished();
         stateTime += Gdx.graphics.getDeltaTime();
         sprite_x = x - 48;
         sprite_y = y - 20;
@@ -77,8 +84,8 @@ public class OtherMurderer  extends OtherPlayer {
         }
     }
 
-    private void isAttacking() {
-        if (killingRightAnimation.isAnimationFinished(attackTime )
+    private void isAttackFinished() {
+        if (killingRightAnimation.isAnimationFinished(attackTime)
                 || killingLeftAnimation.isAnimationFinished(attackTime)) {
             attackTime = 0;
         }
@@ -86,6 +93,10 @@ public class OtherMurderer  extends OtherPlayer {
 
     public boolean isMoving() {
         return animationMovement.equals("runningRight") || animationMovement.equals("runningLeft");
+    }
+
+    public boolean isAttacking() {
+        return animationMovement.equals("swingRight") || animationMovement.equals("swingLeft");
     }
 
     public void sound(float volume) {
@@ -100,6 +111,14 @@ public class OtherMurderer  extends OtherPlayer {
                 runningSound.stop(this.runningSoundId);
                 runningSoundPlaying = false;
             }
+        }
+        if (isAttacking() && !attackingSoundPlaying) {
+            attackSoundId = attackingSound.play();
+            attackingSound.setVolume(attackSoundId, volume * sound.getVolumePercentage());
+            attackingSoundPlaying = true;
+        } else if (!isAttacking() && attackingSoundPlaying) {
+            attackingSound.stop(attackSoundId);
+            attackingSoundPlaying = false;
         }
     }
 }
