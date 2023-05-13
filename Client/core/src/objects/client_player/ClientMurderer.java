@@ -12,9 +12,6 @@ import com.badlogic.gdx.physics.box2d.Body;
 import objects.other_players.OtherPlayer;
 import sound.Sound;
 
-import java.util.List;
-import java.util.Vector;
-
 import static helper.Constants.PPM;
 
 public class ClientMurderer extends ClientPlayer {
@@ -41,6 +38,12 @@ public class ClientMurderer extends ClientPlayer {
     private com.badlogic.gdx.audio.Sound runningSound;
     private boolean runningSoundPlaying = false;
     private long runningSoundId;
+    private com.badlogic.gdx.audio.Sound attackSound;
+
+    private boolean attackingSoundPlaying = false;
+
+    private long attackSoundId;
+
 
     public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
@@ -58,6 +61,7 @@ public class ClientMurderer extends ClientPlayer {
 
         this.sound = Sound.getInstance();
         this.runningSound = sound.getMurdererRunningSound();
+        this.attackSound = sound.getMurdererAttackSound();
     }
 
     @Override
@@ -214,6 +218,13 @@ public class ClientMurderer extends ClientPlayer {
                 runningSound.stop(this.runningSoundId);
                 runningSoundPlaying = false;
             }
+        }
+        if (isAttacking && !attackingSoundPlaying) {
+            attackSoundId = attackSound.play();
+            attackingSoundPlaying = true;
+        } else if (!isAttacking && attackingSoundPlaying) {
+            attackSound.stop(attackSoundId);
+            attackingSoundPlaying = false;
         }
     }
 }
