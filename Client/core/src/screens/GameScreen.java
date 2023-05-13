@@ -1,6 +1,7 @@
 package screens;
 
 import com.badlogic.gdx.*;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import network.NetworkMain;
@@ -19,10 +20,15 @@ import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
 import objects.client_player.ClientPlayer;
+import objects.items.Candle;
+import objects.items.Item;
+import objects.items.ItemDef;
 import objects.other_players.OtherMurderer;
 import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
 import sound.Sound;
+
+import java.util.concurrent.LinkedBlockingQueue;
 
 import static helper.Constants.PPM;
 
@@ -57,6 +63,10 @@ public class GameScreen implements Screen {
     private Sound sound;
     private com.badlogic.gdx.audio.Sound survivorRunning;
 
+    // Items
+    private Array<Item> items;
+    private LinkedBlockingQueue<ItemDef> itemsToSpawn;
+
     public GameScreen(MyGdxGame game) {
         this.game = game;
         this.clientNetwork = game.getClientNetwork();
@@ -86,12 +96,34 @@ public class GameScreen implements Screen {
         // sound
         this.sound = Sound.getInstance();
 
+        // Items
+        this.items = new Array<Item>();
+        this.itemsToSpawn = new LinkedBlockingQueue<ItemDef>();
+        spawnItems(new ItemDef(new Vector2(960, 768), Candle.class));
+        spawnItems(new ItemDef(new Vector2(960, 640), Candle.class));
+        spawnItems(new ItemDef(new Vector2(928, 704), Candle.class));
+
         // extra
         // this.viewport = new FitViewport(512, 512);
     }
 
+    public void spawnItems(ItemDef idef) {
+        itemsToSpawn.add(idef);
+    }
+
+    public void handleSpawningItems() {
+        if (!itemsToSpawn.isEmpty()) {
+            ItemDef idef = itemsToSpawn.poll();
+            if (idef.type == Candle.class) {
+                items.add(new Candle(this, idef.position.x, idef.position.y));
+            }
+        }
+    }
+
     private void update() {
         otherPlayersSound();
+        handleSpawningItems();
+
         world.step(1 / 60f, 6, 2);
 
         // Lights
@@ -105,6 +137,11 @@ public class GameScreen implements Screen {
 
         orthogonalTiledMapRenderer.setView(camera);
         clientPlayer.update();
+
+        // Items
+        for (Item item : items) {
+            item.update(Gdx.graphics.getDeltaTime());
+        }
 
         hud.update(Gdx.graphics.getDeltaTime());
 
@@ -160,6 +197,11 @@ public class GameScreen implements Screen {
 
         // render all the objects
         batch.begin();
+
+        // Items
+        for (Item item : items) {
+            item.draw(batch);
+        }
 
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
