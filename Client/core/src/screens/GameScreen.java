@@ -95,9 +95,7 @@ public class GameScreen implements Screen {
         this.sound = Sound.getInstance();
 
         // Items
-        this.candles = Arrays.asList(new Candle(this, 1045, 2500),
-                new Candle(this, 1150, 2450),
-                new Candle(this, 1081, 2350));
+        this.candles = clientNetwork.getCandles();
 
         // extra
         // this.viewport = new FitViewport(512, 512);

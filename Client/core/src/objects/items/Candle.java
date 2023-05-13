@@ -8,18 +8,14 @@ import screens.GameScreen;
 
 public class Candle {
 
-    private GameScreen gameScreen;
     private Texture texture;
     private float x, y;
-    private World world;
     private boolean pickedUp;
     private boolean toPickUp;
     private static int nextID = 0;
     private int id;
 
-    public Candle(GameScreen gameScreen, float x, float y) {
-        this.gameScreen = gameScreen;
-        this.world = gameScreen.getWorld();
+    public Candle(float x, float y) {
         this.x = x;
         this.y = y;
         this.pickedUp = false;

@@ -88,6 +88,9 @@ public class ServerLogic {
                     } else if (object instanceof Packet9Death) {
                         Packet9Death p9 = (Packet9Death) object;
                         server.sendToAllTCP(p9);
+                    } else if (object instanceof Packet10CandlePickedUp) {
+                        Packet10CandlePickedUp p10 = (Packet10CandlePickedUp) object;
+                        server.sendToAllExceptTCP(connection.getID(), p10);
                     }
                 }
             }

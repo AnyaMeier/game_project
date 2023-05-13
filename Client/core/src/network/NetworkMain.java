@@ -5,6 +5,7 @@ import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.mygdx.game.MyGdxGame;
+import objects.items.Candle;
 import objects.other_players.OtherMurderer;
 import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
@@ -27,6 +28,11 @@ public class NetworkMain {
     private boolean gameCanBeStarted = false;
     private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
+    private Map<Integer, Candle> candles = new HashMap<Integer, Candle>() {{
+        put(0, new Candle(1045, 2500));
+        put(1, new Candle(1150, 2450));
+        put(2, new Candle(1081, 2350));
+    }};
 
 
     public NetworkMain(MyGdxGame game) {
@@ -87,6 +93,9 @@ public class NetworkMain {
                         if (p9.id == clientId) {
                             clientAlive = false;
                         }
+                    } else if (object instanceof Packet10CandlePickedUp) {
+                        Packet10CandlePickedUp p10 = (Packet10CandlePickedUp) object;
+                        candles.remove(p10.id);
                     }
                 }
             }
@@ -151,5 +160,11 @@ public class NetworkMain {
         Packet10CandlePickedUp p10 = new Packet10CandlePickedUp();
         p10.id = id;
         client.sendTCP(p10);
+    }
+
+    public List<Candle> getCandles() {
+        List<Candle> candleList = new ArrayList<>();
+        candleList.addAll(candles.values());
+        return candleList;
     }
 }
