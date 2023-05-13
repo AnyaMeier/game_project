@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.physics.box2d.Body;
 import objects.other_players.OtherPlayer;
+import sound.Sound;
 
 import java.util.List;
 import java.util.Vector;
@@ -20,14 +21,14 @@ public class ClientMurderer extends ClientPlayer {
     private String direction = "right";
     private String lastDirection = "right";
     private String isMoving = "no";
-    Animation<TextureRegion> runningRightAnimation;
-    Animation<TextureRegion> runningLeftAnimation;
-    Animation<TextureRegion> idleRightAnimation;
-    Animation<TextureRegion> idleLeftAnimation;
-    Animation<TextureRegion> killingRightAnimation;
-    Animation<TextureRegion> killingLeftAnimation;
+    private Animation<TextureRegion> runningRightAnimation;
+    private Animation<TextureRegion> runningLeftAnimation;
+    private Animation<TextureRegion> idleRightAnimation;
+    private Animation<TextureRegion> idleLeftAnimation;
+    private Animation<TextureRegion> killingRightAnimation;
+    private Animation<TextureRegion> killingLeftAnimation;
 
-    TextureRegion currentSprite;
+    private TextureRegion currentSprite;
     private String animationMovement;
     private float stateTime;
 
@@ -35,6 +36,11 @@ public class ClientMurderer extends ClientPlayer {
 
     private float attackTime;
     private NetworkMain clientNetwork;
+
+    private Sound sound;
+    private com.badlogic.gdx.audio.Sound runningSound;
+    private boolean runningSoundPlaying = false;
+    private long runningSoundId;
 
     public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
@@ -49,6 +55,9 @@ public class ClientMurderer extends ClientPlayer {
 
         this.attackTime = 0f;
         this.stateTime = 0f;
+
+        this.sound = Sound.getInstance();
+        this.runningSound = sound.getMurdererRunningSound();
     }
 
     @Override
@@ -99,6 +108,7 @@ public class ClientMurderer extends ClientPlayer {
         stateTime += Gdx.graphics.getDeltaTime();
         x = body.getPosition().x * PPM - 48;
         y = body.getPosition().y * PPM - 20;
+        sound();
 
         switch (animationMovement) {
             case "runningRight":
@@ -187,6 +197,21 @@ public class ClientMurderer extends ClientPlayer {
                 clientNetwork.killPlayer(otherPlayer);
             } else if (direction.equals("right") && murdererCenter.x < otherPlayerCenter.x && murdererCenter.dst(otherPlayerCenter) < 34) {
                 clientNetwork.killPlayer(otherPlayer);
+            }
+        }
+    }
+
+    private void sound() {
+        if (isMoving.equals("yes")) {
+            if (!runningSoundPlaying) {
+                this.runningSoundId = runningSound.loop();
+                runningSound.setVolume(runningSoundId, sound.getVolumePercentage());
+                runningSoundPlaying = true;
+            }
+        } else if (isMoving.equals("no")) {
+            if (runningSoundPlaying) {
+                runningSound.stop(this.runningSoundId);
+                runningSoundPlaying = false;
             }
         }
     }
