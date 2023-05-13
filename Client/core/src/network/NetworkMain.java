@@ -146,4 +146,10 @@ public class NetworkMain {
         p9.id = player.getId();
         client.sendTCP(p9);
     }
+
+    public void pickUpCandle(int id) {
+        Packet10CandlePickedUp p10 = new Packet10CandlePickedUp();
+        p10.id = id;
+        client.sendTCP(p10);
+    }
 }

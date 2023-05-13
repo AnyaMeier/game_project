@@ -6,8 +6,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.physics.box2d.*;
 import screens.GameScreen;
 
-import static helper.Constants.PPM;
-
 public class Candle {
 
     private GameScreen gameScreen;
@@ -16,6 +14,8 @@ public class Candle {
     private World world;
     private boolean pickedUp;
     private boolean toPickUp;
+    private static int nextID = 0;
+    private int id;
 
     public Candle(GameScreen gameScreen, float x, float y) {
         this.gameScreen = gameScreen;
@@ -24,7 +24,12 @@ public class Candle {
         this.y = y;
         this.pickedUp = false;
         this.toPickUp = false;
+        this.id = getAndIncrementNextID();
         texture = new Texture(Gdx.files.internal("Images/item.png"));
+    }
+
+    private static int getAndIncrementNextID() {
+        return nextID++;
     }
 
     public void update() {
@@ -49,5 +54,9 @@ public class Candle {
 
     public void setToPickUp(boolean toPickUp) {
         this.toPickUp = toPickUp;
+    }
+
+    public int getCandleId() {
+        return id;
     }
 }

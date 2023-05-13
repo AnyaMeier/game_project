@@ -143,6 +143,7 @@ public class GameScreen implements Screen {
             if (distance < 15) {
                 candle.setToPickUp(true);
                 ((ClientSurvivor) clientPlayer).setHoldingCandle(true);
+                clientNetwork.pickUpCandle(candle.getCandleId());
             }
         }
 
