@@ -18,7 +18,9 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
+import objects.client_player.ClientMurderer;
 import objects.client_player.ClientPlayer;
+import objects.client_player.ClientSurvivor;
 import objects.other_players.OtherMurderer;
 import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
@@ -31,7 +33,6 @@ public class GameScreen implements Screen {
     private final MyGdxGame game;
     private OrthographicCamera camera;
     private SpriteBatch batch;
-    private Texture img;
     private World world;
     private Box2DDebugRenderer box2DDebugRenderer;
     // extra
@@ -47,7 +48,9 @@ public class GameScreen implements Screen {
 
     // Ray handler and point light for lights.
     private RayHandler rayHandler;
-    private PointLight spriteLight;
+    private PointLight survivorLight;
+    private PointLight murdererLight;
+
 
     // HUD
     private Hud hud;
@@ -75,9 +78,17 @@ public class GameScreen implements Screen {
         rayHandler.setAmbientLight(0f);
         rayHandler.useDiffuseLight(true);
 
-        spriteLight = new PointLight(rayHandler, 50, Color.WHITE, 6, 0, 0);
-        spriteLight.setSoftnessLength(5f);
-        spriteLight.attachToBody(clientPlayer.getBody());
+        if (clientPlayer instanceof ClientSurvivor) {
+            survivorLight = new PointLight(rayHandler, 50, Color.WHITE, 6, 0, 0);
+            survivorLight.setSoftnessLength(5f);
+            survivorLight.attachToBody(clientPlayer.getBody());
+        }
+
+        if (clientPlayer instanceof ClientMurderer) {
+            murdererLight = new PointLight(rayHandler, 50, Color.WHITE, 10, 0, 0);
+            murdererLight.setSoftnessLength(5f);
+            murdererLight.attachToBody(clientPlayer.getBody());
+        }
 
         // HUD
         this.hud = new Hud(game);
