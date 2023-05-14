@@ -76,4 +76,5 @@ public class GhostAnimations {
     public static Animation<TextureRegion> getAttackingLeftAnimation() {
         return attackingLeftAnimation;
     }
+
 }
