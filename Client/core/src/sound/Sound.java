@@ -7,14 +7,25 @@ public class Sound {
     private com.badlogic.gdx.audio.Sound menuMusic;
     private com.badlogic.gdx.audio.Sound survivorRunning;
     private com.badlogic.gdx.audio.Sound murdererRunning;
+    private com.badlogic.gdx.audio.Sound murdererAttack;
+    private com.badlogic.gdx.audio.Sound survivorDeath;
+    private com.badlogic.gdx.audio.Sound gameMusic;
+
+
+
     private long menuMusicId;
-    private float volume = 0.5f;
+    private long gameMusicId;
+    private float volume = 1f;
     private boolean menuMusicIsPlaying = false;
+    private boolean gameMusicIsPlaying = false;
 
     private Sound() {
         this.menuMusic = Gdx.audio.newSound(Gdx.files.internal("Music/dark-trap-beat.mp3"));
         this.survivorRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/running-1.mp3"));
+        this.survivorDeath = Gdx.audio.newSound(Gdx.files.internal("Sound/bonk.mp3"));
         this.murdererRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/Footsteps-on-metal.mp3"));
+        this.murdererAttack =  Gdx.audio.newSound(Gdx.files.internal("Sound/whoosh.mp3"));
+        this.gameMusic = Gdx.audio.newSound(Gdx.files.internal("Music/caves-of-dawn.mp3"));
     }
 
     public static Sound getInstance() {
@@ -27,7 +38,7 @@ public class Sound {
     public void playMenuMusic() {
         if (!menuMusicIsPlaying) {
             this.menuMusicId = menuMusic.loop();
-            menuMusic.setVolume(menuMusicId, volume);
+            menuMusic.setVolume(menuMusicId, 0.5f * volume);
             menuMusicIsPlaying = true;
         }
     }
@@ -39,9 +50,24 @@ public class Sound {
         }
     }
 
+    public void playGameMusic() {
+        if (!gameMusicIsPlaying) {
+            this.gameMusicId = gameMusic.loop();
+            gameMusic.setVolume(gameMusicId, 0.3f * volume);
+            gameMusicIsPlaying = true;
+        }
+    }
+
+    public void stopGameMusic() {
+        if (gameMusicIsPlaying) {
+            gameMusic.stop(gameMusicId);
+            gameMusicIsPlaying = false;
+        }
+    }
+
     public void setVolume(float volume) {
-        this.volume = volume;
-        menuMusic.setVolume(menuMusicId, this.volume);
+        this.volume = volume * 2;
+        menuMusic.setVolume(menuMusicId, 0.5f * this.volume);
     }
 
     public float getVolumePercentage() {
@@ -54,5 +80,13 @@ public class Sound {
 
     public com.badlogic.gdx.audio.Sound getMurdererRunningSound() {
         return murdererRunning;
+    }
+
+    public com.badlogic.gdx.audio.Sound getMurdererAttackSound() {
+        return murdererAttack;
+    }
+
+    public com.badlogic.gdx.audio.Sound getSurvivorDeathSound() {
+        return survivorDeath;
     }
 }

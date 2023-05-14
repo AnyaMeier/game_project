@@ -12,9 +12,6 @@ import com.badlogic.gdx.physics.box2d.Body;
 import objects.other_players.OtherPlayer;
 import sound.Sound;
 
-import java.util.List;
-import java.util.Vector;
-
 import static helper.Constants.PPM;
 
 public class ClientMurderer extends ClientPlayer {
@@ -41,6 +38,12 @@ public class ClientMurderer extends ClientPlayer {
     private com.badlogic.gdx.audio.Sound runningSound;
     private boolean runningSoundPlaying = false;
     private long runningSoundId;
+    private com.badlogic.gdx.audio.Sound attackSound;
+
+    private boolean attackingSoundPlaying = false;
+    private long attackSoundId;
+
+
 
     public ClientMurderer(float width, float height, Body body, NetworkMain clientNetwork) {
         super(width, height, body);
@@ -58,6 +61,8 @@ public class ClientMurderer extends ClientPlayer {
 
         this.sound = Sound.getInstance();
         this.runningSound = sound.getMurdererRunningSound();
+        this.attackSound = sound.getMurdererAttackSound();
+
     }
 
     @Override
@@ -65,6 +70,7 @@ public class ClientMurderer extends ClientPlayer {
         x = body.getPosition().x * PPM;
         y = body.getPosition().y * PPM;
         if (isAttacking) {
+            isAttackFinished();
             switch (direction) {
                 case "right":
                     animationMovement = "swingRight";
@@ -76,7 +82,6 @@ public class ClientMurderer extends ClientPlayer {
                     break;
             }
             checkIfSurvivorWasHit();
-            isAttacking();
         } else if (isMoving.equals("yes")) {
             switch (direction) {
                 case "right":
@@ -105,6 +110,7 @@ public class ClientMurderer extends ClientPlayer {
 
     @Override
     public void render(SpriteBatch batch) {
+        System.out.println(attackTime);
         stateTime += Gdx.graphics.getDeltaTime();
         x = body.getPosition().x * PPM - 48;
         y = body.getPosition().y * PPM - 20;
@@ -170,6 +176,7 @@ public class ClientMurderer extends ClientPlayer {
             if (Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
                 direction = lastDirection;
                 isAttacking = true;
+                isMoving = "no";
             }
             if (!Gdx.input.isKeyPressed(Input.Keys.ANY_KEY)) {
                 isMoving = "no";
@@ -180,11 +187,13 @@ public class ClientMurderer extends ClientPlayer {
                 velY * speed * Gdx.graphics.getDeltaTime());
     }
 
-    private void isAttacking() {
+    private void isAttackFinished() {
         if (killingRightAnimation.isAnimationFinished(attackTime)
                 || killingLeftAnimation.isAnimationFinished(attackTime)) {
+            System.out.println("time set 0");
             attackTime = 0;
             isAttacking = false;
+            sound();
             isMoving = "no";
         }
     }
@@ -205,7 +214,7 @@ public class ClientMurderer extends ClientPlayer {
         if (isMoving.equals("yes")) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
-                runningSound.setVolume(runningSoundId, sound.getVolumePercentage());
+                runningSound.setVolume(runningSoundId, 0.5f * sound.getVolumePercentage());
                 runningSoundPlaying = true;
             }
         } else if (isMoving.equals("no")) {
@@ -214,5 +223,15 @@ public class ClientMurderer extends ClientPlayer {
                 runningSoundPlaying = false;
             }
         }
+        if (isAttacking && !attackingSoundPlaying) {
+            attackSoundId = attackSound.play();
+            attackSound.setVolume(attackSoundId, 0.5f * sound.getVolumePercentage());
+            attackingSoundPlaying = true;
+        } else if (!isAttacking && attackingSoundPlaying) {
+            attackSound.stop(attackSoundId);
+            attackingSoundPlaying = false;
+        }
     }
+
+
 }

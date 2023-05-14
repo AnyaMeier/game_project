@@ -25,8 +25,12 @@ public class OtherSurvivor extends OtherPlayer {
 
     private Sound sound;
     private com.badlogic.gdx.audio.Sound runningSound;
+    private com.badlogic.gdx.audio.Sound deathSound;
     private boolean runningSoundPlaying;
+    private boolean deathSoundPlaying = false;
     private long runningSoundId;
+    private long deathSoundId;
+
 
     public OtherSurvivor(float x, float y, String animationMovement, int id) {
         super(x, y, animationMovement, id);
@@ -40,11 +44,12 @@ public class OtherSurvivor extends OtherPlayer {
         this.deathTime = 0f;
         this.sound = Sound.getInstance();
         this.runningSound = sound.getSurvivorRunningSound();
+        this.deathSound = sound.getSurvivorDeathSound();
     }
 
     @Override
     public void render(SpriteBatch batch) {
-        if (!isDead()) {
+        if (!isDeathAnimationFinished()) {
             stateTime += Gdx.graphics.getDeltaTime();
             switch (animationMovement) {
                 case "runningRight":
@@ -77,7 +82,7 @@ public class OtherSurvivor extends OtherPlayer {
         }
     }
 
-    private boolean isDead() {
+    private boolean isDeathAnimationFinished() {
         if (deathRightAnimation.isAnimationFinished(deathTime)
                 || deathLeftAnimation.isAnimationFinished(deathTime)) {
             deathTime = 0;
@@ -90,8 +95,17 @@ public class OtherSurvivor extends OtherPlayer {
         return animationMovement.equals("runningRight") || animationMovement.equals("runningLeft");
     }
 
+    public boolean isDying() {
+        return animationMovement.equals("deathRight") || animationMovement.equals("deathLeft");
+    }
+
     public void sound(float volume) {
-        if (isMoving()) {
+        if (isDying() && !deathSoundPlaying) {
+            deathSoundId = deathSound.loop();
+            deathSound.setLooping(deathSoundId, false);
+            deathSound.setVolume(deathSoundId, 0.5f * sound.getVolumePercentage());
+            deathSoundPlaying = true;
+        } else if (isMoving()) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
                 runningSoundPlaying = true;

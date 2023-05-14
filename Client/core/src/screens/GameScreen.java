@@ -18,6 +18,7 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.game.MyGdxGame;
 import helper.TiledMapHelper;
+import objects.client_player.ClientMurderer;
 import objects.client_player.ClientPlayer;
 import objects.client_player.ClientSurvivor;
 import objects.items.Candle;
@@ -33,7 +34,6 @@ public class GameScreen implements Screen {
     private final MyGdxGame game;
     private OrthographicCamera camera;
     private SpriteBatch batch;
-    private Texture img;
     private World world;
     private Box2DDebugRenderer box2DDebugRenderer;
     // extra
@@ -49,7 +49,9 @@ public class GameScreen implements Screen {
 
     // Ray handler and point light for lights.
     private RayHandler rayHandler;
-    private PointLight spriteLight;
+    private PointLight survivorLight;
+    private PointLight murdererLight;
+
 
     // HUD
     private Hud hud;
@@ -57,7 +59,7 @@ public class GameScreen implements Screen {
 
     // sounds
     private Sound sound;
-    private com.badlogic.gdx.audio.Sound survivorRunning;
+    private com.badlogic.gdx.audio.Sound gameMusic;
 
     public GameScreen(MyGdxGame game) {
         this.game = game;
@@ -66,7 +68,6 @@ public class GameScreen implements Screen {
         this.camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         this.viewport = new ExtendViewport(350, 350, camera);
         this.batch = game.getBatch();
-        this.img = new Texture("Images/test_sprite_panda_no_bg.png");
         this.world = new World(new Vector2(0, 0), false);
         this.box2DDebugRenderer = new Box2DDebugRenderer();
 
@@ -78,15 +79,25 @@ public class GameScreen implements Screen {
         rayHandler.setAmbientLight(0f);
         rayHandler.useDiffuseLight(true);
 
-        spriteLight = new PointLight(rayHandler, 50, Color.WHITE, 6, 0, 0);
-        spriteLight.setSoftnessLength(5f);
-        spriteLight.attachToBody(clientPlayer.getBody());
+        if (clientPlayer instanceof ClientSurvivor) {
+            survivorLight = new PointLight(rayHandler, 50, Color.WHITE, 6, 0, 0);
+            survivorLight.setSoftnessLength(5f);
+            survivorLight.attachToBody(clientPlayer.getBody());
+        }
+
+        if (clientPlayer instanceof ClientMurderer) {
+            murdererLight = new PointLight(rayHandler, 50, Color.WHITE, 10, 0, 0);
+            murdererLight.setSoftnessLength(5f);
+            murdererLight.attachToBody(clientPlayer.getBody());
+        }
 
         // HUD
         this.hud = new Hud(game);
 
         // sound
         this.sound = Sound.getInstance();
+
+        sound.playGameMusic();
 
         // extra
         // this.viewport = new FitViewport(512, 512);
