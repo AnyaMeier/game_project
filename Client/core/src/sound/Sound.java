@@ -38,7 +38,7 @@ public class Sound {
     public void playMenuMusic() {
         if (!menuMusicIsPlaying) {
             this.menuMusicId = menuMusic.loop();
-            menuMusic.setVolume(menuMusicId, 0.5f * volume);
+            menuMusic.setVolume(menuMusicId, 0.3f * volume);
             menuMusicIsPlaying = true;
         }
     }
