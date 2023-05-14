@@ -28,11 +28,23 @@ public class NetworkMain {
     private boolean gameCanBeStarted = false;
     private List<Integer> playersInLobby = new ArrayList<>();
     private Map<Integer, OtherPlayer> playerIdAndPlayerInstance = new HashMap<>();
-    private Map<Integer, Candle> candles = new HashMap<Integer, Candle>() {{
-        put(0, new Candle(1045, 2500));
-        put(1, new Candle(1150, 2450));
-        put(2, new Candle(1081, 2350));
+    private Map<Integer, Candle> allCandles = new HashMap<Integer, Candle>() {{
+        put(0, new Candle(1397, 1468, 0));
+        put(1, new Candle(2297, 1496, 1));
+        put(2, new Candle(1966, 2012, 2));
+        put(3, new Candle(1800, 2590, 3));
+        put(4, new Candle(345, 2527, 4));
+        put(5, new Candle(687, 1000, 5));
+        put(6, new Candle(1264, 1026, 6));
+        put(7, new Candle(1450, 2000, 7));
+        put(8, new Candle(900, 1928, 8));
+        put(9, new Candle(361, 2320, 9));
+        put(10, new Candle(673, 2160, 10));
+        put(11, new Candle(323, 1431, 11));
+        put(12, new Candle(1919, 1147, 12));
+        put(13, new Candle(1962, 915, 13));
     }};
+    private Map<Integer, Candle> inGameCandles = new HashMap<Integer, Candle>();
 
 
     public NetworkMain(MyGdxGame game) {
@@ -45,9 +57,9 @@ public class NetworkMain {
         try {
             //"127.0.0.1"
             //"193.40.156.184"
-            client.connect(5000, "193.40.156.184", 8080, 8090);
+            client.connect(5000, "127.0.0.1", 8080, 8090);
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(null, "Can not connect to server!");
+            JOptionPane.showMessageDialog(null, "Cannot connect to server!");
             return;
         }
 
@@ -95,7 +107,12 @@ public class NetworkMain {
                         }
                     } else if (object instanceof Packet10CandlePickedUp) {
                         Packet10CandlePickedUp p10 = (Packet10CandlePickedUp) object;
-                        candles.remove(p10.id);
+                        inGameCandles.remove(p10.id);
+                    } else if (object instanceof Packet11SelectedCandles) {
+                        Packet11SelectedCandles p11 = (Packet11SelectedCandles) object;
+                        for (Integer id : p11.selectedCandlesIDs) {
+                            inGameCandles.put(id, allCandles.get(id));
+                        }
                     }
                 }
             }
@@ -162,9 +179,9 @@ public class NetworkMain {
         client.sendTCP(p10);
     }
 
-    public List<Candle> getCandles() {
+    public List<Candle> getInGameCandlesList() {
         List<Candle> candleList = new ArrayList<>();
-        candleList.addAll(candles.values());
+        candleList.addAll(inGameCandles.values());
         return candleList;
     }
 }

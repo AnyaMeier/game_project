@@ -26,9 +26,6 @@ import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
 import sound.Sound;
 
-import java.util.Arrays;
-import java.util.List;
-
 import static helper.Constants.PPM;
 
 public class GameScreen implements Screen {
@@ -62,9 +59,6 @@ public class GameScreen implements Screen {
     private Sound sound;
     private com.badlogic.gdx.audio.Sound survivorRunning;
 
-    // Items
-    private List<Candle> candles;
-
     public GameScreen(MyGdxGame game) {
         this.game = game;
         this.clientNetwork = game.getClientNetwork();
@@ -94,9 +88,6 @@ public class GameScreen implements Screen {
         // sound
         this.sound = Sound.getInstance();
 
-        // Items
-        this.candles = clientNetwork.getCandles();
-
         // extra
         // this.viewport = new FitViewport(512, 512);
     }
@@ -119,7 +110,7 @@ public class GameScreen implements Screen {
         clientPlayer.update();
 
         // Items
-        for (Candle candle : candles) {
+        for (Candle candle : clientNetwork.getInGameCandlesList()) {
             candle.update();
             if (clientPlayer instanceof ClientSurvivor) {
                 checkCandleCollision(candle);
@@ -137,14 +128,10 @@ public class GameScreen implements Screen {
         Vector2 clientPlayerVector = new Vector2(clientPlayer.getX(), clientPlayer.getY());
         Vector2 itemVector = new Vector2(candle.getX(), candle.getY());
         float distance = clientPlayerVector.dst(itemVector);
-        if (!((ClientSurvivor) clientPlayer).isHoldingCandle()) {
-            if (distance < 15) {
-                candle.setToPickUp(true);
-                ((ClientSurvivor) clientPlayer).setHoldingCandle(true);
-                clientNetwork.pickUpCandle(candle.getCandleId());
-            }
+        if (distance < 15) {
+            candle.setToPickUp(true);
+            clientNetwork.pickUpCandle(candle.getCandleId());
         }
-
     }
 
     private void otherPlayersSound() {
@@ -195,6 +182,14 @@ public class GameScreen implements Screen {
         // render all the objects
         batch.begin();
 
+        // Items
+        if (clientPlayer instanceof ClientSurvivor) {
+            for (Candle candle : clientNetwork.getInGameCandlesList()) {
+                candle.draw(batch);
+            }
+        }
+
+        System.out.println(String.valueOf(clientNetwork.getInGameCandlesList().size()));
 
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
@@ -206,11 +201,8 @@ public class GameScreen implements Screen {
         // render client player
         clientPlayer.render(batch);
 
-        // Items
-        for (Candle candle : candles) {
-            candle.draw(batch);
-        }
         batch.end();
+
         orthogonalTiledMapRenderer.render(upperLayers);
 
         // Lights
@@ -222,7 +214,7 @@ public class GameScreen implements Screen {
         batch.setProjectionMatrix(hud.stage.getCamera().combined);
         hud.stage.draw();
 
-        if (hud.isTimeUp() || !clientPlayer.isAlive()) {
+        if (hud.isTimeUp() || !clientPlayer.isAlive() || clientNetwork.getInGameCandlesList().isEmpty()) {
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }

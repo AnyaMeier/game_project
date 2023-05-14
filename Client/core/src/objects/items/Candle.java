@@ -3,29 +3,22 @@ package objects.items;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.physics.box2d.*;
-import screens.GameScreen;
 
 public class Candle {
 
     private Texture texture;
     private float x, y;
+    private int id;
     private boolean pickedUp;
     private boolean toPickUp;
-    private static int nextID = 0;
-    private int id;
 
-    public Candle(float x, float y) {
+    public Candle(float x, float y, int id) {
         this.x = x;
         this.y = y;
+        this.id = id;
         this.pickedUp = false;
         this.toPickUp = false;
-        this.id = getAndIncrementNextID();
         texture = new Texture(Gdx.files.internal("Images/item.png"));
-    }
-
-    private static int getAndIncrementNextID() {
-        return nextID++;
     }
 
     public void update() {

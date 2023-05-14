@@ -6,10 +6,7 @@ import com.esotericsoftware.kryonet.Server;
 import ee.taltech.server.Packets.*;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 
 public class ServerLogic {
@@ -90,7 +87,7 @@ public class ServerLogic {
                         server.sendToAllTCP(p9);
                     } else if (object instanceof Packet10CandlePickedUp) {
                         Packet10CandlePickedUp p10 = (Packet10CandlePickedUp) object;
-                        server.sendToAllExceptTCP(connection.getID(), p10);
+                        server.sendToAllTCP(p10);
                     }
                 }
             }
@@ -120,6 +117,9 @@ public class ServerLogic {
     }
 
     public void startMatch() {
+        Packet11SelectedCandles p11 = new Packet11SelectedCandles();
+        p11.selectedCandlesIDs = selectedCandleIDs();
+        server.sendToAllTCP(p11);
         Packet7MatchStart p7 = new Packet7MatchStart();
         server.sendToAllTCP(p7);
     }
@@ -128,4 +128,15 @@ public class ServerLogic {
         return Collections.frequency(playersReadyStatus.values(), true);
     }
 
+    public List<Integer> selectedCandleIDs() {
+        List<Integer> selectedCandles = new ArrayList<>();
+        Random random = new Random();
+        while (selectedCandles.size() < 8) {
+            int randomID = random.nextInt(14);
+            if (!selectedCandles.contains(randomID)) {
+                selectedCandles.add(randomID);
+            }
+        }
+        return selectedCandles;
+    }
 }
