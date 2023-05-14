@@ -5,9 +5,9 @@ import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.mygdx.game.MyGdxGame;
-import objects.other_entities.OtherMurderer;
-import objects.other_entities.OtherPlayer;
-import objects.other_entities.OtherSurvivor;
+import objects.other_players.OtherMurderer;
+import objects.other_players.OtherPlayer;
+import objects.other_players.OtherSurvivor;
 
 import java.io.IOException;
 import java.util.*;

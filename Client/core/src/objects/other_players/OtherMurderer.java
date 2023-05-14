@@ -1,4 +1,4 @@
-package objects.other_entities;
+package objects.other_players;
 
 import animations.MurdererAnimations;
 import com.badlogic.gdx.Gdx;
@@ -18,6 +18,9 @@ public class OtherMurderer extends OtherPlayer {
     private float stateTime;
 
     private float attackTime;
+
+    private float sprite_x = 0;
+    private float sprite_y = 0;
 
     private Sound sound;
     private com.badlogic.gdx.audio.Sound runningSound;
@@ -49,8 +52,8 @@ public class OtherMurderer extends OtherPlayer {
     public void render(SpriteBatch batch) {
         isAttackFinished();
         stateTime += Gdx.graphics.getDeltaTime();
-        float sprite_x = x - 48;
-        float sprite_y = y - 20;
+        sprite_x = x - 48;
+        sprite_y = y - 20;
         switch (animationMovement) {
             case "runningRight":
                 currentSprite = runningRightAnimation.getKeyFrame(stateTime, true);
