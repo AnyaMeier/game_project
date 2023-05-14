@@ -1,4 +1,4 @@
-package objects.other_players;
+package objects.other_entities;
 
 
 import animations.SurvivorAnimations;

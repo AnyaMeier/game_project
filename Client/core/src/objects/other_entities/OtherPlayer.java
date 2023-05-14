@@ -1,4 +1,4 @@
-package objects.other_players;
+package objects.other_entities;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
