@@ -9,11 +9,15 @@ public class Sound {
     private com.badlogic.gdx.audio.Sound murdererRunning;
     private com.badlogic.gdx.audio.Sound murdererAttack;
     private com.badlogic.gdx.audio.Sound survivorDeath;
+    private com.badlogic.gdx.audio.Sound gameMusic;
+
 
 
     private long menuMusicId;
+    private long gameMusicId;
     private float volume = 1f;
     private boolean menuMusicIsPlaying = false;
+    private boolean gameMusicIsPlaying = false;
 
     private Sound() {
         this.menuMusic = Gdx.audio.newSound(Gdx.files.internal("Music/dark-trap-beat.mp3"));
@@ -21,6 +25,7 @@ public class Sound {
         this.survivorDeath = Gdx.audio.newSound(Gdx.files.internal("Sound/bonk.mp3"));
         this.murdererRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/Footsteps-on-metal.mp3"));
         this.murdererAttack =  Gdx.audio.newSound(Gdx.files.internal("Sound/whoosh.mp3"));
+        this.gameMusic = Gdx.audio.newSound(Gdx.files.internal("Music/caves-of-dawn.mp3"));
     }
 
     public static Sound getInstance() {
@@ -42,6 +47,21 @@ public class Sound {
         if (menuMusicIsPlaying) {
             menuMusic.stop(menuMusicId);
             menuMusicIsPlaying = false;
+        }
+    }
+
+    public void playGameMusic() {
+        if (!gameMusicIsPlaying) {
+            this.gameMusicId = gameMusic.loop();
+            gameMusic.setVolume(gameMusicId, 0.3f * volume);
+            gameMusicIsPlaying = true;
+        }
+    }
+
+    public void stopGameMusic() {
+        if (gameMusicIsPlaying) {
+            gameMusic.stop(gameMusicId);
+            gameMusicIsPlaying = false;
         }
     }
 

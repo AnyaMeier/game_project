@@ -55,7 +55,7 @@ public class GameScreen implements Screen {
 
     // sounds
     private Sound sound;
-    private com.badlogic.gdx.audio.Sound survivorRunning;
+    private com.badlogic.gdx.audio.Sound gameMusic;
 
     public GameScreen(MyGdxGame game) {
         this.game = game;
@@ -64,7 +64,6 @@ public class GameScreen implements Screen {
         this.camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         this.viewport = new ExtendViewport(350, 350, camera);
         this.batch = game.getBatch();
-        this.img = new Texture("Images/test_sprite_panda_no_bg.png");
         this.world = new World(new Vector2(0, 0), false);
         this.box2DDebugRenderer = new Box2DDebugRenderer();
 
@@ -85,6 +84,8 @@ public class GameScreen implements Screen {
 
         // sound
         this.sound = Sound.getInstance();
+
+        sound.playGameMusic();
 
         // extra
         // this.viewport = new FitViewport(512, 512);
@@ -183,6 +184,7 @@ public class GameScreen implements Screen {
         hud.stage.draw();
 
         if (hud.isTimeUp() || !clientPlayer.isAlive()) {
+            sound.stopGameMusic();
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }
