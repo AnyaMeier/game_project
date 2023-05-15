@@ -92,15 +92,12 @@ public class GameScreen implements Screen {
         }
 
         // HUD
-        this.hud = new Hud(game);
+        this.hud = new Hud(game, this);
 
         // sound
         this.sound = Sound.getInstance();
 
         sound.playGameMusic();
-
-        // extra
-        // this.viewport = new FitViewport(512, 512);
     }
 
     private void update() {
@@ -162,6 +159,10 @@ public class GameScreen implements Screen {
         }
     }
 
+    public NetworkMain getClientNetwork() {
+        return clientNetwork;
+    }
+
     private void cameraUpdate() {
         Vector3 position = camera.position;
         position.x = Math.round(clientPlayer.getBody().getPosition().x * PPM * 10) / 10f;
@@ -199,8 +200,6 @@ public class GameScreen implements Screen {
                 candle.draw(batch);
             }
         }
-
-        System.out.println(String.valueOf(clientNetwork.getInGameCandlesList().size()));
 
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
