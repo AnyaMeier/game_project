@@ -9,7 +9,6 @@ import box2dLight.RayHandler;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Vector2;
@@ -224,7 +223,9 @@ public class GameScreen implements Screen {
         batch.setProjectionMatrix(hud.stage.getCamera().combined);
         hud.stage.draw();
 
-        if (hud.isTimeUp() || !clientPlayer.isAlive() || clientNetwork.getInGameCandlesList().isEmpty()) {
+        if (clientNetwork.getInGameCandlesList().isEmpty()) {
+            game.setScreen(new SurvivorVictoryScreen(game));
+        } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }
