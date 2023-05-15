@@ -45,9 +45,6 @@ public class GhostAI {
                     current_x = (float) (current_x - Math.cos(angle));
                     current_y = (float) (current_y - Math.sin(angle));
                 }
-                System.out.println("distance: " + distance);
-                System.out.println("Ghost X: " + current_x + " y: " + current_y);
-                System.out.println("Survivor X: " + survivorWithMostCandles.getX() + " y: " + survivorWithMostCandles.getY());
 
                 if (previous_x <= current_x) {
                     animationMovement = "flyingRight";
