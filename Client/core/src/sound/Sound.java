@@ -10,7 +10,7 @@ public class Sound {
     private com.badlogic.gdx.audio.Sound murdererAttack;
     private com.badlogic.gdx.audio.Sound survivorDeath;
     private com.badlogic.gdx.audio.Sound gameMusic;
-
+    private com.badlogic.gdx.audio.Sound candleSound;
 
 
     private long menuMusicId;
@@ -26,6 +26,7 @@ public class Sound {
         this.murdererRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/Footsteps-on-metal.mp3"));
         this.murdererAttack =  Gdx.audio.newSound(Gdx.files.internal("Sound/whoosh.mp3"));
         this.gameMusic = Gdx.audio.newSound(Gdx.files.internal("Music/caves-of-dawn.mp3"));
+        this.candleSound = Gdx.audio.newSound(Gdx.files.internal("Sound/blowing_out_candle.mp3"));
     }
 
     public static Sound getInstance() {
@@ -53,7 +54,7 @@ public class Sound {
     public void playGameMusic() {
         if (!gameMusicIsPlaying) {
             this.gameMusicId = gameMusic.loop();
-            gameMusic.setVolume(gameMusicId, 0.3f * volume);
+            gameMusic.setVolume(gameMusicId, 0.1f * volume);
             gameMusicIsPlaying = true;
         }
     }
@@ -88,5 +89,9 @@ public class Sound {
 
     public com.badlogic.gdx.audio.Sound getSurvivorDeathSound() {
         return survivorDeath;
+    }
+
+    public com.badlogic.gdx.audio.Sound getCandleSound() {
+        return candleSound;
     }
 }

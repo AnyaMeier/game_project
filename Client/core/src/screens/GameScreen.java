@@ -58,7 +58,7 @@ public class GameScreen implements Screen {
 
     // sounds
     private Sound sound;
-    private com.badlogic.gdx.audio.Sound gameMusic;
+    private com.badlogic.gdx.audio.Sound candleSound;
 
     public GameScreen(MyGdxGame game) {
         this.game = game;
@@ -95,7 +95,7 @@ public class GameScreen implements Screen {
 
         // sound
         this.sound = Sound.getInstance();
-
+        this.candleSound = sound.getCandleSound();
         sound.playGameMusic();
     }
 
@@ -137,6 +137,9 @@ public class GameScreen implements Screen {
         float distance = clientPlayerVector.dst(itemVector);
         if (distance < 15) {
             candle.setToPickUp(true);
+            long candleSoundID = candleSound.loop();
+            candleSound.setLooping(candleSoundID, false);
+            candleSound.setVolume(candleSoundID, sound.getVolumePercentage());
             clientNetwork.pickUpCandle(candle.getCandleId());
         }
     }
@@ -224,8 +227,20 @@ public class GameScreen implements Screen {
         hud.stage.draw();
 
         if (clientNetwork.getInGameCandlesList().isEmpty()) {
+            sound.stopGameMusic();
+            if (clientPlayer instanceof ClientMurderer) {
+                ((ClientMurderer) clientPlayer).getRunningSound().stop(((ClientMurderer) clientPlayer).getRunningSoundId());
+            } else if (clientPlayer instanceof ClientSurvivor) {
+                ((ClientSurvivor) clientPlayer).getRunningSound().stop(((ClientSurvivor) clientPlayer).getRunningSoundId());
+            }
             game.setScreen(new SurvivorVictoryScreen(game));
         } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
+            sound.stopGameMusic();
+            if (clientPlayer instanceof ClientMurderer) {
+                ((ClientMurderer) clientPlayer).getRunningSound().stop(((ClientMurderer) clientPlayer).getRunningSoundId());
+            } else if (clientPlayer instanceof ClientSurvivor) {
+                ((ClientSurvivor) clientPlayer).getRunningSound().stop(((ClientSurvivor) clientPlayer).getRunningSoundId());
+            }
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }

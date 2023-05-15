@@ -192,7 +192,7 @@ public class ClientSurvivor extends ClientPlayer {
         } else if (isMoving.equals("yes")) {
             if (!runningSoundPlaying) {
                 this.runningSoundId = runningSound.loop();
-                runningSound.setVolume(runningSoundId,0.5f *  sound.getVolumePercentage());
+                runningSound.setVolume(runningSoundId,0.8f *  sound.getVolumePercentage());
                 runningSoundPlaying = true;
             }
         } else if (isMoving.equals("no")) {
@@ -201,5 +201,13 @@ public class ClientSurvivor extends ClientPlayer {
                 runningSoundPlaying = false;
             }
         }
+    }
+
+    public com.badlogic.gdx.audio.Sound getRunningSound() {
+        return runningSound;
+    }
+
+    public long getRunningSoundId() {
+        return runningSoundId;
     }
 }
