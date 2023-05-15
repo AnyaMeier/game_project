@@ -224,7 +224,9 @@ public class GameScreen implements Screen {
         batch.setProjectionMatrix(hud.stage.getCamera().combined);
         hud.stage.draw();
 
-        if (hud.isTimeUp() || !clientPlayer.isAlive() || clientNetwork.getInGameCandlesList().isEmpty()) {
+        if (clientNetwork.getInGameCandlesList().isEmpty()) {
+            game.setScreen(new SurvivorVictoryScreen(game));
+        } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }

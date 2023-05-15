@@ -104,8 +104,6 @@ public class TimeOutEndingScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         viewport.update(width, (int) (width * ((float) height / (float) width)));
-//        camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);
-//        camera.update();
     }
 
     @Override
