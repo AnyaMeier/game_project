@@ -37,7 +37,7 @@ public class OptionsScreen implements Screen {
     private Table buttonTable;
     private Image soundPic;
     private Sound sound;
-    private int soundValue;
+    private static int soundValue = 50;
     private float volume;
 
     public OptionsScreen(MyGdxGame game) {
@@ -53,7 +53,6 @@ public class OptionsScreen implements Screen {
         this.titleTable = new Table();
         this.buttonTable = new Table();
         this.soundPic = new Image(skin.newDrawable("sound"));
-        this.soundValue =  0;
         this.volume = 0;
         this.sound = Sound.getInstance();
     }
@@ -70,8 +69,8 @@ public class OptionsScreen implements Screen {
         title.setFontScale(4F, 4F);
 
         Slider soundSlider = new Slider(0, 100, 1, false, skin);
+        soundSlider.setValue(soundValue);
         soundSlider.setVisualPercent(soundSlider.getPercent());
-        soundSlider.setValue(50);
 
         Container<Image> soundPicContainer = new Container<Image>(soundPic);
         soundPicContainer.setTransform(true);
