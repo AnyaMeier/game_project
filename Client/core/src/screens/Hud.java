@@ -1,6 +1,5 @@
 package screens;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -16,6 +15,7 @@ import com.mygdx.game.MyGdxGame;
 
 public class Hud implements Screen {
     private MyGdxGame game;
+    private GameScreen screen;
     private SpriteBatch batchHUD;
     public Stage stage;
     public Viewport viewport;
@@ -24,12 +24,15 @@ public class Hud implements Screen {
     private float timeCount;
     private boolean timeUp = false;
     private Label time;
+    private Label items;
     private OrthographicCamera camera;
-    private Table table;
+    private Table timeTable;
+    private Table itemsTable;
 
 
-    public Hud(MyGdxGame game) {
+    public Hud(MyGdxGame game, GameScreen screen) {
         this.game = game;
+        this.screen = screen;
         this.batchHUD = new SpriteBatch();
         this.camera = new OrthographicCamera();
         this.viewport = new ExtendViewport(350, 350, camera);
@@ -37,16 +40,25 @@ public class Hud implements Screen {
 
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
         this.timeLimit = 180;
-        this.table = new Table();
+        this.timeTable = new Table();
         this.time = new Label(String.valueOf(timeLimit), skin);
-        table.setFillParent(true);
+        timeTable.setFillParent(true);
+        this.itemsTable = new Table();
+        this.items = new Label("Candles: " + String.valueOf(8 - screen.getClientNetwork().getInGameCandlesList().size()) + "/8", skin);
+        itemsTable.setFillParent(true);
 
-        time.setFontScale(1F, 1F);
-        table.add(time);
-        table.align(Align.top | Align.center);
-        table.padTop(10);
+        items.setFontScale(0.5F, 0.5F);
+        itemsTable.add(items);
+        itemsTable.align(Align.topLeft);
+        itemsTable.padTop(10);
+        itemsTable.padLeft(10);
+        time.setFontScale(0.8F, 0.8F);
+        timeTable.add(time);
+        timeTable.align(Align.top | Align.center);
+        timeTable.padTop(10);
 
-        stage.addActor(table);
+        stage.addActor(itemsTable);
+        stage.addActor(timeTable);
     }
 
     public boolean isTimeUp() {
@@ -65,6 +77,7 @@ public class Hud implements Screen {
                 timeUp = true;
             }
         }
+        items.setText((CharSequence) "Candles: " + String.valueOf(8 - screen.getClientNetwork().getInGameCandlesList().size()) + "/8");
     }
 
     @Override
