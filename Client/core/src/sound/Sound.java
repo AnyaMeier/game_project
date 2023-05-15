@@ -54,7 +54,7 @@ public class Sound {
     public void playGameMusic() {
         if (!gameMusicIsPlaying) {
             this.gameMusicId = gameMusic.loop();
-            gameMusic.setVolume(gameMusicId, 0.3f * volume);
+            gameMusic.setVolume(gameMusicId, 0.1f * volume);
             gameMusicIsPlaying = true;
         }
     }
@@ -89,5 +89,9 @@ public class Sound {
 
     public com.badlogic.gdx.audio.Sound getSurvivorDeathSound() {
         return survivorDeath;
+    }
+
+    public com.badlogic.gdx.audio.Sound getCandleSound() {
+        return candleSound;
     }
 }

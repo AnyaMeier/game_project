@@ -227,6 +227,7 @@ public class GameScreen implements Screen {
             sound.stopGameMusic();
             game.setScreen(new SurvivorVictoryScreen(game));
         } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
+            sound.stopGameMusic();
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }
