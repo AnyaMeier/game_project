@@ -15,7 +15,7 @@ public class Sound {
 
     private long menuMusicId;
     private long gameMusicId;
-    private float volume = 0f;
+    private float volume = 1f;
     private boolean menuMusicIsPlaying = false;
     private boolean gameMusicIsPlaying = false;
 
