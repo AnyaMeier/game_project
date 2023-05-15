@@ -6,6 +6,7 @@ import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.mygdx.game.MyGdxGame;
 import objects.items.Candle;
+import objects.other_players.Ghost;
 import objects.other_players.OtherMurderer;
 import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
@@ -63,10 +64,6 @@ public class NetworkMain {
             return;
         }
 
-        // send request to server
-        Packet1Connection p1 = new Packet1Connection();
-        client.sendTCP(p1);
-
 
         client.addListener(new Listener() {
             public void received(Connection connection, Object object) {
@@ -89,6 +86,8 @@ public class NetworkMain {
                             OtherPlayer player;
                             if (p3.id == 4) {
                                 player = new OtherMurderer(p3.x, p3.y, p3.animationMovement, p3.id);
+                            } else if (p3.id == 5) {
+                                player = new Ghost(p3.x, p3.y, p3.animationMovement, p3.id);
                             } else {
                                 player = new OtherSurvivor(p3.x, p3.y, p3.animationMovement, p3.id);
                             }
@@ -107,7 +106,7 @@ public class NetworkMain {
                         }
                     } else if (object instanceof Packet10CandlePickedUp) {
                         Packet10CandlePickedUp p10 = (Packet10CandlePickedUp) object;
-                        inGameCandles.remove(p10.id);
+                        inGameCandles.remove(p10.candleId);
                     } else if (object instanceof Packet11SelectedCandles) {
                         Packet11SelectedCandles p11 = (Packet11SelectedCandles) object;
                         for (Integer id : p11.selectedCandlesIDs) {
@@ -157,6 +156,7 @@ public class NetworkMain {
     public void disconnectPlayer() {
         playerIdAndPlayerInstance.clear();
         playersInLobby.clear();
+        clientId = 0;
         client.stop();
     }
 
@@ -173,9 +173,10 @@ public class NetworkMain {
         client.sendTCP(p9);
     }
 
-    public void pickUpCandle(int id) {
+    public void pickUpCandle(int candleId) {
         Packet10CandlePickedUp p10 = new Packet10CandlePickedUp();
-        p10.id = id;
+        p10.candleId = candleId;
+        p10.playerId = clientId;
         client.sendTCP(p10);
     }
 
@@ -183,5 +184,10 @@ public class NetworkMain {
         List<Candle> candleList = new ArrayList<>();
         candleList.addAll(inGameCandles.values());
         return candleList;
+    }
+
+    public void requestClientId() {
+        Packet1Connection p1 = new Packet1Connection();
+        client.sendTCP(p1);
     }
 }

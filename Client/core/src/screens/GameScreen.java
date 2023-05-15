@@ -200,8 +200,6 @@ public class GameScreen implements Screen {
             }
         }
 
-        System.out.println(String.valueOf(clientNetwork.getInGameCandlesList().size()));
-
         // render other players
         if (!clientNetwork.getListOfOtherPlayers().isEmpty()) {
             for (OtherPlayer otherPlayer : clientNetwork.getListOfOtherPlayers()) {

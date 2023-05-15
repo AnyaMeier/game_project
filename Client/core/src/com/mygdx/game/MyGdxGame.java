@@ -1,5 +1,6 @@
 package com.mygdx.game;
 
+import animations.GhostAnimations;
 import animations.SurvivorAnimations;
 import animations.MurdererAnimations;
 import network.NetworkMain;
@@ -14,7 +15,6 @@ public class MyGdxGame extends Game {
 
     private NetworkMain clientNetwork;
 
-    private Sound sound;
     private SpriteBatch batch;
     public static final int width = 1440;
     public static final int height = 900;
@@ -25,6 +25,7 @@ public class MyGdxGame extends Game {
         // Initialize moving animations
         SurvivorAnimations.createRunningAnimations();
         MurdererAnimations.createRunningAnimations();
+        GhostAnimations.createRunningAnimations();
         setScreen(new MenuScreen(this));
     }
 
