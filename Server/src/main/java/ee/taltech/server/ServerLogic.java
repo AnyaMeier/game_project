@@ -11,8 +11,16 @@ import java.util.*;
 
 public class ServerLogic {
     // Hashmap for username and connection.
+
     private Server server;
+    private boolean gameIsOn = false;
+
+    private int candlesCollected;
+
+    private GhostAI ghost = new GhostAI(this);
     private static HashMap<Integer, Connection> connections = new HashMap<>();
+
+    private HashMap<Integer, SurvivorData> survivorDataMap = new HashMap<>();
 
     private static Map<Integer, Boolean> playersReadyStatus = new HashMap<>() {{
         put(1, false);
@@ -49,7 +57,6 @@ public class ServerLogic {
                 if (object instanceof Packet) {
                     if (object instanceof Packet1Connection) {
                         Packet1Connection p1 = (Packet1Connection) object;
-                        System.out.println("p1 received");
                         // Give connection unique id
                         int newId = getIdCounter();
                         if (newId == 0) {
@@ -57,20 +64,29 @@ public class ServerLogic {
                         }
                         Packet2ClientIdConfirmed p2 = new Packet2ClientIdConfirmed();
                         p2.id = newId;
-                        connections.put(p2.id, connection);
                         server.sendToTCP(connection.getID(), p2);
+                        connections.put(p2.id, connection);
                         // Send new lobby state
                         lobbyInfo.ids = new ArrayList<>(connections.keySet());
                         server.sendToAllTCP(lobbyInfo);
                     } else if (object instanceof Packet3ClientConnected) {
-                        System.out.println("p3 received");
                         Packet3ClientConnected p3 = (Packet3ClientConnected) object;
-                        System.out.println(p3.x + "   " + p3.y);
+                        if (survivorDataMap.containsKey(p3.id)) {
+                            survivorDataMap.get(p3.id).setX(p3.x);
+                            survivorDataMap.get(p3.id).setY(p3.y);
+                        } else {
+                            survivorDataMap.put(p3.id, new SurvivorData(p3.id, p3.x, p3.y));
+                        }
                         server.sendToAllExceptTCP(connection.getID(), p3);
                     } else if (object instanceof Packet4ClientDisconnected) {
                         Packet4ClientDisconnected p4 = (Packet4ClientDisconnected) object;
                         connections.remove(p4.id);
+                        survivorDataMap.remove(p4.id);
                         server.sendToAllExceptTCP(connection.getID(), p4);
+                        if (connections.size() == 0) {
+                            gameIsOn = false;
+                            ghost.stopGhost();
+                        }
                         lobbyInfo.ids = new ArrayList<>(connections.keySet());
                         server.sendToAllTCP(lobbyInfo);
                     } else if (object instanceof Packet6PlayerReady) {
@@ -78,6 +94,7 @@ public class ServerLogic {
                         playersReadyStatus.put(p6.id, p6.playerReady);
                         int numberOfReadyPlayers = getNumberOfReadyPlayers();
                         if (numberOfReadyPlayers == 4) {
+                            gameIsOn = true;
                             startMatch();
                         }
                         lobbyInfo.playersReady = numberOfReadyPlayers;
@@ -87,6 +104,13 @@ public class ServerLogic {
                         server.sendToAllTCP(p9);
                     } else if (object instanceof Packet10CandlePickedUp) {
                         Packet10CandlePickedUp p10 = (Packet10CandlePickedUp) object;
+                        if (survivorDataMap.containsKey(p10.playerId)) {
+                            survivorDataMap.get(p10.playerId).incrementCollectedCandles();
+                            candlesCollected++;
+                            if (candlesCollected == 2) {
+                                ghost.startGhost();
+                            }
+                        }
                         server.sendToAllTCP(p10);
                     }
                 }
@@ -111,6 +135,10 @@ public class ServerLogic {
                     connections.remove(p4.id);
                     lobbyInfo.ids = new ArrayList<>(connections.keySet());
                     server.sendToAllTCP(lobbyInfo);
+                    if (connections.size() == 0) {
+                        gameIsOn = false;
+                        ghost.stopGhost();
+                    }
                 }
             }
         });
@@ -139,4 +167,22 @@ public class ServerLogic {
         }
         return selectedCandles;
     }
+
+    public void sendGhostData(float x, float y, String animationMovement){
+        Packet3ClientConnected p3 = new Packet3ClientConnected();
+        p3.id = 5;
+        p3.x = x;
+        p3.y = y;
+        p3.animationMovement = animationMovement;
+        server.sendToAllTCP(p3);
+    }
+
+    public boolean isGameIsOn() {
+        return gameIsOn;
+    }
+
+    public SurvivorData findSurvivorWithMostCandles() {
+        return survivorDataMap.values().stream().max(Comparator.comparing(SurvivorData::getCandlesCollected)).get();
+    }
+
 }

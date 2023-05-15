@@ -74,11 +74,12 @@ public class MenuScreen implements Screen {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 game.setClientNetwork(new NetworkMain(game));
-                LobbyScreen lobbyScreen = new LobbyScreen(game);
+                game.getClientNetwork().requestClientId();
+//                LobbyScreen lobbyScreen = new LobbyScreen(game);
                 // Lobby screen is set
-                if (game.getClientNetwork().getClientId() != 0) {
-                    ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
-                }
+//                if (game.getClientNetwork().getClientId() != 0) {
+//                    ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
+//                }
             }
         });
 
@@ -116,6 +117,11 @@ public class MenuScreen implements Screen {
 
         stage.act();
         stage.draw();
+        // Lobby screen is set
+        if (game.getClientNetwork() != null && game.getClientNetwork().getClientId() != 0) {
+            LobbyScreen lobbyScreen = new LobbyScreen(game);
+            ((Game) Gdx.app.getApplicationListener()).setScreen(lobbyScreen);
+        }
     }
 
     @Override

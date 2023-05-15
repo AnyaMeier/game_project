@@ -110,7 +110,6 @@ public class ClientMurderer extends ClientPlayer {
 
     @Override
     public void render(SpriteBatch batch) {
-        System.out.println(attackTime);
         stateTime += Gdx.graphics.getDeltaTime();
         x = body.getPosition().x * PPM - 48;
         y = body.getPosition().y * PPM - 20;
