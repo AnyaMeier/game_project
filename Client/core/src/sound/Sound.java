@@ -10,7 +10,7 @@ public class Sound {
     private com.badlogic.gdx.audio.Sound murdererAttack;
     private com.badlogic.gdx.audio.Sound survivorDeath;
     private com.badlogic.gdx.audio.Sound gameMusic;
-
+    private com.badlogic.gdx.audio.Sound candleSound;
 
 
     private long menuMusicId;
@@ -26,6 +26,7 @@ public class Sound {
         this.murdererRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/Footsteps-on-metal.mp3"));
         this.murdererAttack =  Gdx.audio.newSound(Gdx.files.internal("Sound/whoosh.mp3"));
         this.gameMusic = Gdx.audio.newSound(Gdx.files.internal("Music/caves-of-dawn.mp3"));
+        this.candleSound = Gdx.audio.newSound(Gdx.files.internal("Sound/blowing_out_candle.mp3"));
     }
 
     public static Sound getInstance() {

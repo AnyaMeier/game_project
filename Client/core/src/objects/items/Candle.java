@@ -3,6 +3,7 @@ package objects.items;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import sound.Sound;
 
 public class Candle {
 
@@ -11,6 +12,8 @@ public class Candle {
     private int id;
     private boolean pickedUp;
     private boolean toPickUp;
+    private Sound sound;
+    private com.badlogic.gdx.audio.Sound candleSound;
 
     public Candle(float x, float y, int id) {
         this.x = x;
@@ -19,11 +22,16 @@ public class Candle {
         this.pickedUp = false;
         this.toPickUp = false;
         texture = new Texture(Gdx.files.internal("Images/item.png"));
+        this.sound = Sound.getInstance();
+        this.candleSound = sound.getCandleSound();
     }
 
     public void update() {
         if (toPickUp  && !pickedUp) {
             pickedUp = true;
+            long candleSoundID = candleSound.loop();
+            candleSound.setLooping(candleSoundID, false);
+            candleSound.setVolume(candleSoundID, 0.5f * sound.getVolumePercentage());
         }
     }
 

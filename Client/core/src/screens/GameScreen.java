@@ -224,6 +224,7 @@ public class GameScreen implements Screen {
         hud.stage.draw();
 
         if (clientNetwork.getInGameCandlesList().isEmpty()) {
+            sound.stopGameMusic();
             game.setScreen(new SurvivorVictoryScreen(game));
         } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
             game.setScreen(new TimeOutEndingScreen(game));
