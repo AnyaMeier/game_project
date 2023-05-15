@@ -202,4 +202,12 @@ public class ClientSurvivor extends ClientPlayer {
             }
         }
     }
+
+    public com.badlogic.gdx.audio.Sound getRunningSound() {
+        return runningSound;
+    }
+
+    public long getRunningSoundId() {
+        return runningSoundId;
+    }
 }
