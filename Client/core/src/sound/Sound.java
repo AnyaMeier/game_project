@@ -20,7 +20,7 @@ public class Sound {
     private boolean gameMusicIsPlaying = false;
 
     private Sound() {
-        this.menuMusic = Gdx.audio.newSound(Gdx.files.internal("Music/dark-trap-beat.mp3"));
+        this.menuMusic = Gdx.audio.newSound(Gdx.files.internal("Music/ambient-piano-check-link-in-description-prod-by-blackpybeats.mp3"));
         this.survivorRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/running-1.mp3"));
         this.survivorDeath = Gdx.audio.newSound(Gdx.files.internal("Sound/bonk.mp3"));
         this.murdererRunning = Gdx.audio.newSound(Gdx.files.internal("Sound/Footsteps-on-metal.mp3"));
