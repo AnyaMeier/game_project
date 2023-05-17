@@ -47,21 +47,21 @@ public class Ghost extends OtherPlayer {
         switch (animationMovement) {
             case "flyingRight":
                 currentSprite = flyingRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, sprite_x, sprite_y);
+                batch.draw(currentSprite, sprite_x, sprite_y, 40, 40);
                 break;
             case "flyingLeft":
                 currentSprite = flyingLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, sprite_x, sprite_y);
+                batch.draw(currentSprite, sprite_x, sprite_y, 40, 40);
                 break;
             case "attackingRight":
                 attackTime += Gdx.graphics.getDeltaTime();
                 currentSprite = attackingRightAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, sprite_x, sprite_y);
+                batch.draw(currentSprite, sprite_x, sprite_y, 40, 40);
                 break;
             case "attackingLeft":
                 attackTime += Gdx.graphics.getDeltaTime();
                 currentSprite = attackingLeftAnimation.getKeyFrame(stateTime, true);
-                batch.draw(currentSprite, sprite_x, sprite_y);
+                batch.draw(currentSprite, sprite_x, sprite_y, 40, 40);
                 break;
         }
     }
