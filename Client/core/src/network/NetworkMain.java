@@ -110,7 +110,9 @@ public class NetworkMain {
                     } else if (object instanceof Packet11SelectedCandles) {
                         Packet11SelectedCandles p11 = (Packet11SelectedCandles) object;
                         for (Integer id : p11.selectedCandlesIDs) {
-                            inGameCandles.put(id, allCandles.get(id));
+                            if (inGameCandles.size() != 8) {
+                                inGameCandles.put(id, allCandles.get(id));
+                            }
                         }
                     }
                 }

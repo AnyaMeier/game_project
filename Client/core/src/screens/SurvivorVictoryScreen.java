@@ -39,6 +39,7 @@ public class SurvivorVictoryScreen implements Screen {
 
         this.textureAtlas = new TextureAtlas("MainMenu/uiskin.atlas");
         this.skin = new Skin(Gdx.files.internal("MainMenu/uiskin.json"));
+        game.getClientNetwork().disconnectPlayer();
     }
 
     @Override
