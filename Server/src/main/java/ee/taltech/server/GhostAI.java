@@ -72,6 +72,8 @@ public class GhostAI {
     public void stopGhost() {
         current_x = 300;
         current_y = 2700;
-        timer.cancel();
+        if (timer != null) {
+            timer.cancel();
+        }
     }
 }
