@@ -58,10 +58,12 @@ public class Ghost extends OtherPlayer {
                 batch.draw(currentSprite, sprite_x, sprite_y);
                 break;
             case "attackingRight":
+                attackTime += Gdx.graphics.getDeltaTime();
                 currentSprite = attackingRightAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, sprite_x, sprite_y);
                 break;
             case "attackingLeft":
+                attackTime += Gdx.graphics.getDeltaTime();
                 currentSprite = attackingLeftAnimation.getKeyFrame(stateTime, true);
                 batch.draw(currentSprite, sprite_x, sprite_y);
                 break;

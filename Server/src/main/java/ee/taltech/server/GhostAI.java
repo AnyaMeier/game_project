@@ -14,11 +14,7 @@ public class GhostAI {
     private float previous_x = 300;
     private float previous_y = 2700;
     private Timer timer;
-    private int tick;
     private String animationMovement = "flyingRight";
-    private long previousTime;
-
-    private long currentTime;
 
     private ServerLogic serverLogic;
 
@@ -26,10 +22,9 @@ public class GhostAI {
 
     public GhostAI(ServerLogic serverLogic) {
         this.serverLogic = serverLogic;
-        this.previousTime = System.currentTimeMillis();
     }
 
-    public void calculatePath() {
+    private void calculatePath() {
         if (serverLogic.isGameIsOn()) {
             survivorWithMostCandles = serverLogic.findSurvivorWithMostCandles();
             double distance = Math.sqrt(Math.pow((survivorWithMostCandles.getY() - current_y), 2)
@@ -51,6 +46,12 @@ public class GhostAI {
                 } else {
                     animationMovement = "flyingLeft";
                 }
+            } else if (previous_x <= current_x) {
+                animationMovement = "attackingRight";
+                serverLogic.killPlayer(survivorWithMostCandles.getId());
+            } else {
+                animationMovement = "attackingLeft";
+                serverLogic.killPlayer(survivorWithMostCandles.getId());
             }
             serverLogic.sendGhostData(current_x, current_y, animationMovement);
         }
@@ -73,6 +74,4 @@ public class GhostAI {
         current_y = 2700;
         timer.cancel();
     }
-
-
 }
