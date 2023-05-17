@@ -85,6 +85,8 @@ public class ServerLogic {
                         server.sendToAllExceptTCP(connection.getID(), p4);
                         if (connections.size() == 0) {
                             gameIsOn = false;
+                            survivorDataMap.clear();
+                            candlesCollected = 0;
                             ghost.stopGhost();
                         }
                         lobbyInfo.ids = new ArrayList<>(connections.keySet());
@@ -130,6 +132,7 @@ public class ServerLogic {
                 if (disconnectedClientId != 0) {
                     p4.id = disconnectedClientId;
                     playersReadyStatus.put(p4.id, false);
+                    survivorDataMap.remove(p4.id);
                     lobbyInfo.playersReady = getNumberOfReadyPlayers();
                     server.sendToAllExceptTCP(connection.getID(), p4);
                     connections.remove(p4.id);
@@ -137,6 +140,8 @@ public class ServerLogic {
                     server.sendToAllTCP(lobbyInfo);
                     if (connections.size() == 0) {
                         gameIsOn = false;
+                        candlesCollected = 0;
+                        survivorDataMap.clear();
                         ghost.stopGhost();
                     }
                 }
