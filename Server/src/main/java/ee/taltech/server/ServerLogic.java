@@ -190,4 +190,11 @@ public class ServerLogic {
         return survivorDataMap.values().stream().max(Comparator.comparing(SurvivorData::getCandlesCollected)).get();
     }
 
+    public void killPlayer(int playerId) {
+        Packet9Death p9 = new Packet9Death();
+        p9.id = playerId;
+        survivorDataMap.remove(playerId);
+        server.sendToAllTCP(p9);
+    }
+
 }

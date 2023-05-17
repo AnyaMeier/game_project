@@ -35,4 +35,8 @@ public class SurvivorData {
     public void setY(float y) {
         this.y = y;
     }
+
+    public int getId() {
+        return id;
+    }
 }
