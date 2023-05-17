@@ -12,6 +12,9 @@ public class Sound {
     private com.badlogic.gdx.audio.Sound gameMusic;
     private com.badlogic.gdx.audio.Sound candleSound;
 
+    private com.badlogic.gdx.audio.Sound ghostBreathing;
+    private com.badlogic.gdx.audio.Sound ghostBite;
+
 
     private long menuMusicId;
     private long gameMusicId;
@@ -27,6 +30,8 @@ public class Sound {
         this.murdererAttack =  Gdx.audio.newSound(Gdx.files.internal("Sound/whoosh.mp3"));
         this.gameMusic = Gdx.audio.newSound(Gdx.files.internal("Music/caves-of-dawn.mp3"));
         this.candleSound = Gdx.audio.newSound(Gdx.files.internal("Sound/blowing_out_candle.mp3"));
+        this.ghostBreathing = Gdx.audio.newSound(Gdx.files.internal("Sound/ghost-whispers.mp3"));
+        this.ghostBite = Gdx.audio.newSound(Gdx.files.internal("Sound/zombie-bite.mp3"));
     }
 
     public static Sound getInstance() {
@@ -93,5 +98,13 @@ public class Sound {
 
     public com.badlogic.gdx.audio.Sound getCandleSound() {
         return candleSound;
+    }
+
+    public com.badlogic.gdx.audio.Sound getGhostBreathing() {
+        return ghostBreathing;
+    }
+
+    public com.badlogic.gdx.audio.Sound getGhostBite() {
+        return ghostBite;
     }
 }

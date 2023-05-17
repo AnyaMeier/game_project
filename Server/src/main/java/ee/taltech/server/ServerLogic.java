@@ -74,7 +74,7 @@ public class ServerLogic {
                         if (survivorDataMap.containsKey(p3.id)) {
                             survivorDataMap.get(p3.id).setX(p3.x);
                             survivorDataMap.get(p3.id).setY(p3.y);
-                        } else {
+                        } else if (p3.id != 4) {
                             survivorDataMap.put(p3.id, new SurvivorData(p3.id, p3.x, p3.y));
                         }
                         server.sendToAllExceptTCP(connection.getID(), p3);

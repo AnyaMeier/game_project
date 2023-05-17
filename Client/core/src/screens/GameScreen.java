@@ -21,6 +21,7 @@ import objects.client_player.ClientMurderer;
 import objects.client_player.ClientPlayer;
 import objects.client_player.ClientSurvivor;
 import objects.items.Candle;
+import objects.other_players.Ghost;
 import objects.other_players.OtherMurderer;
 import objects.other_players.OtherPlayer;
 import objects.other_players.OtherSurvivor;
@@ -159,6 +160,9 @@ public class GameScreen implements Screen {
                 } else if (distance <= 800 && otherPlayer instanceof OtherMurderer) {
                     float volume = ((-1f / 800f) * distance + 1);
                     ((OtherMurderer) otherPlayer).sound(volume);
+                } else if (distance <= 800 && otherPlayer instanceof Ghost) {
+                    float volume = ((-1f / 800f) * distance + 1);
+                    ((Ghost) otherPlayer).sound(volume);
                 }
             }
         }
