@@ -59,6 +59,7 @@ public class GameScreen implements Screen {
     // sounds
     private Sound sound;
     private com.badlogic.gdx.audio.Sound candleSound;
+    private float gameTime;
 
     public GameScreen(MyGdxGame game) {
         this.game = game;
@@ -97,6 +98,8 @@ public class GameScreen implements Screen {
         this.sound = Sound.getInstance();
         this.candleSound = sound.getCandleSound();
         sound.playGameMusic();
+
+        this.gameTime = 0;
     }
 
     private void update() {
@@ -193,6 +196,8 @@ public class GameScreen implements Screen {
         orthogonalTiledMapRenderer.render(floorLayer);
         orthogonalTiledMapRenderer.render(playerLayer);
 
+        gameTime += delta;
+
         // render all the objects
         batch.begin();
 
@@ -234,6 +239,12 @@ public class GameScreen implements Screen {
                 ((ClientSurvivor) clientPlayer).getRunningSound().stop(((ClientSurvivor) clientPlayer).getRunningSoundId());
             }
             game.setScreen(new SurvivorVictoryScreen(game));
+        } else if (clientNetwork.getListOfOtherPlayers().isEmpty() && gameTime > 2) {
+            if (clientPlayer instanceof ClientMurderer) {
+                sound.stopGameMusic();
+                ((ClientMurderer) clientPlayer).getRunningSound().stop(((ClientMurderer) clientPlayer).getRunningSoundId());
+                game.setScreen(new MurdererVictoryScreen(game));
+            }
         } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
             sound.stopGameMusic();
             if (clientPlayer instanceof ClientMurderer) {
