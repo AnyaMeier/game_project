@@ -80,6 +80,17 @@ public class Sound {
         return volume;
     }
 
+    public void stopAllSounds() {
+        menuMusic.stop();
+        survivorRunning.stop();
+        murdererRunning.stop();
+        murdererAttack.stop();
+        survivorDeath.stop();
+        gameMusic.stop();
+        candleSound.stop();
+        ghostBreathing.stop();
+        ghostBite.stop();
+    }
     public com.badlogic.gdx.audio.Sound getSurvivorRunningSound() {
         return survivorRunning;
     }

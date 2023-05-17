@@ -84,10 +84,12 @@ public class ServerLogic {
                         survivorDataMap.remove(p4.id);
                         server.sendToAllExceptTCP(connection.getID(), p4);
                         if (connections.size() == 0) {
+                            if (gameIsOn) {
+                                ghost.stopGhost();
+                            }
                             gameIsOn = false;
                             survivorDataMap.clear();
                             candlesCollected = 0;
-                            ghost.stopGhost();
                         }
                         lobbyInfo.ids = new ArrayList<>(connections.keySet());
                         server.sendToAllTCP(lobbyInfo);
@@ -139,10 +141,12 @@ public class ServerLogic {
                     lobbyInfo.ids = new ArrayList<>(connections.keySet());
                     server.sendToAllTCP(lobbyInfo);
                     if (connections.size() == 0) {
+                        if (gameIsOn) {
+                            ghost.stopGhost();
+                        }
                         gameIsOn = false;
                         candlesCollected = 0;
                         survivorDataMap.clear();
-                        ghost.stopGhost();
                     }
                 }
             }
@@ -173,7 +177,7 @@ public class ServerLogic {
         return selectedCandles;
     }
 
-    public void sendGhostData(float x, float y, String animationMovement){
+    public void sendGhostData(float x, float y, String animationMovement) {
         Packet3ClientConnected p3 = new Packet3ClientConnected();
         p3.id = 5;
         p3.x = x;

@@ -236,26 +236,21 @@ public class GameScreen implements Screen {
         hud.stage.draw();
 
         if (clientNetwork.getInGameCandlesList().isEmpty()) {
+            sound.stopAllSounds();
             sound.stopGameMusic();
-            if (clientPlayer instanceof ClientMurderer) {
-                ((ClientMurderer) clientPlayer).getRunningSound().stop(((ClientMurderer) clientPlayer).getRunningSoundId());
-            } else if (clientPlayer instanceof ClientSurvivor) {
-                ((ClientSurvivor) clientPlayer).getRunningSound().stop(((ClientSurvivor) clientPlayer).getRunningSoundId());
-            }
+
             game.setScreen(new SurvivorVictoryScreen(game));
-        } else if (clientNetwork.getListOfOtherPlayers().isEmpty() && gameTime > 2) {
+        } else if (clientNetwork.getListOfOtherPlayers().isEmpty() && gameTime > 2
+                || clientNetwork.getListOfOtherPlayers().size() == 1
+                && clientNetwork.getListOfOtherPlayers().get(0) instanceof Ghost) {
             if (clientPlayer instanceof ClientMurderer) {
                 sound.stopGameMusic();
-                ((ClientMurderer) clientPlayer).getRunningSound().stop(((ClientMurderer) clientPlayer).getRunningSoundId());
+                sound.stopAllSounds();
                 game.setScreen(new MurdererVictoryScreen(game));
             }
         } else if (hud.isTimeUp() || !clientPlayer.isAlive()) {
             sound.stopGameMusic();
-            if (clientPlayer instanceof ClientMurderer) {
-                ((ClientMurderer) clientPlayer).getRunningSound().stop(((ClientMurderer) clientPlayer).getRunningSoundId());
-            } else if (clientPlayer instanceof ClientSurvivor) {
-                ((ClientSurvivor) clientPlayer).getRunningSound().stop(((ClientSurvivor) clientPlayer).getRunningSoundId());
-            }
+            sound.stopAllSounds();
             game.setScreen(new TimeOutEndingScreen(game));
         }
     }
